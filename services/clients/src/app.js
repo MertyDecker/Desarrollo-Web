@@ -14,7 +14,7 @@ const DIRECCION = {
   type: 'object',
   required: ['direccion', 'comuna', 'region'],
   additionalProperties: false,
-  properties: { direccion: texto(5, 150), comuna: texto(2, 60), region: texto(2, 60) }
+  properties: { direccion: texto(5, 150), comuna: texto(2, 60), provincia: texto(2, 60), region: texto(2, 60) }
 };
 const TELEFONO = { type: 'string', pattern: '^\\+?[0-9 ]{8,16}$' };
 
@@ -32,6 +32,11 @@ function aPerfil(c) {
     estado: c.estado,
     direcciones: c.direcciones || []
   };
+}
+
+// Vista del mantenedor de clientes (RF10), solo para el administrador.
+function aFichaAdmin(c) {
+  return { ...aPerfil(c), registradoPor: c.registradoPor || 'web', creadoEn: c.createdAt ?? c.creadoEn ?? null };
 }
 
 /**
@@ -90,6 +95,7 @@ function buildApp({ repo, authClient, mailer, serviceTokens, ahora = () => Date.
             nombre: texto(2, 100),
             direccion: texto(5, 150),
             comuna: texto(2, 60),
+            provincia: texto(2, 60),
             region: texto(2, 60),
             correo: { type: 'string', format: 'email', maxLength: 120 },
             telefono: TELEFONO,
@@ -113,8 +119,17 @@ function buildApp({ repo, authClient, mailer, serviceTokens, ahora = () => Date.
           correo,
           telefono: b.telefono.trim(),
           estado: 'pendiente_validacion',
+          // RF6: el registro puede hacerlo el cliente en la web o el administrador
+          // en el restaurante. En ambos casos se valida el correo con el código.
+          registradoPor: request.headers['x-user-role'] === 'admin' ? 'admin' : 'web',
           direcciones: [
-            { id: crypto.randomUUID(), direccion: b.direccion, comuna: b.comuna, region: b.region }
+            {
+              id: crypto.randomUUID(),
+              direccion: b.direccion,
+              comuna: b.comuna,
+              ...(b.provincia ? { provincia: b.provincia } : {}),
+              region: b.region
+            }
           ]
         });
       } catch (err) {
@@ -257,6 +272,63 @@ function buildApp({ repo, authClient, mailer, serviceTokens, ahora = () => Date.
     return c.direcciones || [];
   });
 
+  // ---- Mantenedor de clientes (RF10, solo administrador) -----------------------
+  async function requiereAdmin(request, reply) {
+    if (request.headers['x-user-role'] !== 'admin') return reply.code(403).send({ error: 'Acceso denegado' });
+  }
+  const paramsCliente = { type: 'object', required: ['id'], properties: { id: { type: 'string', pattern: '^[a-f0-9]{24}$' } } };
+
+  app.get(
+    '/admin/clients',
+    {
+      preHandler: [soloGateway, requiereAdmin],
+      schema: {
+        querystring: {
+          type: 'object',
+          additionalProperties: false,
+          properties: {
+            limit: { type: 'integer', minimum: 1, maximum: 50, default: 20 },
+            offset: { type: 'integer', minimum: 0, maximum: 10000, default: 0 },
+            estado: { type: 'string', enum: ['pendiente_validacion', 'activo', 'bloqueado'] },
+            q: { type: 'string', minLength: 2, maxLength: 60 }
+          }
+        }
+      }
+    },
+    async (request) => (await repo.listar(request.query)).map(aFichaAdmin)
+  );
+
+  app.get('/admin/clients/:id', { preHandler: [soloGateway, requiereAdmin], schema: { params: paramsCliente } }, async (request, reply) => {
+    const c = await repo.buscarPorId(request.params.id);
+    if (!c) return reply.code(404).send({ error: 'Cliente no encontrado' });
+    return aFichaAdmin(c);
+  });
+
+  // Bloquear o reactivar una cuenta: cambia el estado aquí y en auth (login).
+  app.patch(
+    '/admin/clients/:id',
+    {
+      preHandler: [soloGateway, requiereAdmin],
+      schema: {
+        params: paramsCliente,
+        body: { type: 'object', required: ['estado'], additionalProperties: false, properties: { estado: { type: 'string', enum: ['activo', 'bloqueado'] } } }
+      }
+    },
+    async (request, reply) => {
+      const c = await repo.buscarPorId(request.params.id);
+      if (!c) return reply.code(404).send({ error: 'Cliente no encontrado' });
+      if (c.estado === 'pendiente_validacion') return reply.code(409).send({ error: 'La cuenta aún no valida su correo' });
+      try {
+        await authClient.cambiarEstado(c.id, request.body.estado);
+      } catch (err) {
+        request.log.error({ err }, 'auth no disponible al cambiar el estado');
+        return reply.code(503).send({ error: 'Servicio temporalmente no disponible' });
+      }
+      const act = await repo.cambiarEstado(c.id, request.body.estado);
+      return aFichaAdmin(act);
+    }
+  );
+
   // ---- Contratos internos ----------------------------------------------------
   // orders confirma que la dirección de despacho pertenece al cliente del pedido.
   app.get(
@@ -270,9 +342,9 @@ function buildApp({ repo, authClient, mailer, serviceTokens, ahora = () => Date.
     }
   );
 
-  // GraphQL Gateway: datos de contacto para el resumen del pedido. La decisión
-  // de qué campos ve cada rol la toma el gateway GraphQL por campo.
-  app.get('/internal/clients/:id', { preHandler: soloLlamadores('graphql') }, async (request, reply) => {
+  // Datos de contacto: GraphQL (resumen del pedido; decide por campo qué ve cada
+  // rol) y orders (envío de la boleta y orden de despacho).
+  app.get('/internal/clients/:id', { preHandler: soloLlamadores('graphql', 'orders') }, async (request, reply) => {
     const c = await repo.buscarPorId(request.params.id);
     if (!c) return reply.code(404).send({ error: 'Cliente no encontrado' });
     return { id: c.id, nombre: c.nombre, correo: c.correo, telefono: c.telefono, run: c.run };

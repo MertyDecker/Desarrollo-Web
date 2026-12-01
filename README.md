@@ -57,7 +57,7 @@ Los códigos de verificación de correo quedan en `local-data/correos.log` (modo
 | Comando | Qué hace |
 |---|---|
 | `npm run pruebas` | Pruebas automatizadas de los 7 servicios (no necesita el backend en marcha) |
-| `npm run seguridad` | 51 pruebas de integración y ataque contra el backend en marcha; deja la evidencia en `docs/evidencias/resultado-pruebas.md` |
+| `npm run seguridad` | 65 pruebas de integración y ataque contra el backend en marcha; deja la evidencia en `docs/evidencias/resultado-pruebas.md` |
 | `npm run carga` | Prueba de carga (arrancar antes con `PRUEBA_CARGA=true npm run local`); reporte en `docs/evidencias/prueba-carga.md` |
 | `npm run pago -- <pagoId> <monto>` | Simula el aviso firmado del proveedor de pagos |
 
@@ -68,6 +68,7 @@ Los códigos de verificación de correo quedan en `local-data/correos.log` (modo
 | 7 | Diseño base, servicio `inventory`, borrador del Módulo 1 | `avance-7-diseno-base` |
 | 8 | Dominio y sistemas (M2, M3), seguridad y API Gateway (M4, M5, M6): `auth`, `clients`, gateway y secretos | `avance-8-seguridad-gateway` |
 | 9 | `orders`, `payments`, GraphQL Gateway, arranque sin Docker, pruebas de seguridad y carga, M7–M10 y modelo C4 | `avance-9-pedidos-pagos-local` |
+| 10 | Requisitos del Caso 19 pendientes: local en Maipú y despacho solo en 3 km, perfiles dueño/cajero/despacho, mantenedores de usuarios y clientes, anulación con motivo, venta y boleta por correo, reporte de ventas, órdenes de despacho, ofertas y disponibilidad | `avance-10-requisitos-caso19` |
 
 ## Documentación
 
@@ -85,6 +86,19 @@ Los códigos de verificación de correo quedan en `local-data/correos.log` (modo
 | 10 Backend completo e integración verificable | `docs/modulo-10-integracion.md` |
 | Modelo C4 (Structurizr DSL: C1, C2, C3, dinámicas y despliegue) | `docs/c4/fukusuke.dsl` |
 | Evidencias de ejecución | `docs/evidencias/` |
+
+## Perfiles
+
+| Perfil | Qué puede hacer |
+|---|---|
+| Visitante | Ver el catálogo, registrarse e iniciar sesión |
+| Cliente | Comprar, pagar, anular con motivo, ver sus pedidos y boletas |
+| Administrador | Productos, usuarios internos, clientes, estados y anulaciones |
+| Dueño | Reporte de ventas, boletas y disponibilidad de productos |
+| Cajero | Consultar pedidos y boletas, reenviar boletas |
+| Encargado de despacho | Cola e impresión de órdenes de despacho, avanzar estados |
+
+El administrador inicial se crea al arrancar (`admin@fukusuke.cl`); los demás perfiles los crea él con `POST /api/v1/users`.
 
 ## Seguridad (resumen)
 

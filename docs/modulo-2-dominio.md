@@ -196,3 +196,14 @@ classDiagram
 | ClientService.miPerfil / editarPerfil / agregarDireccion / misDirecciones | S12–S15 | Implementado (clients) |
 | OrderService.* | S16–S20 | Implementado |
 | PaymentService.* | S21–S23 | Implementado |
+
+## Actualización del avance 10 (requisitos del Caso 19)
+
+- **Perfiles:** `Credencial.rol` admite `cliente`, `admin`, `dueno`, `cajero` y `despacho` (RF12). Los usuarios
+  internos (no clientes) guardan su nombre en auth; sus datos no pasan por clients.
+- **Venta y Boleta (RF4, RF8):** se modelan dentro del agregado `Pedido` de orders, porque nacen y mueren con él:
+  `venta {caja, cajero, fecha}` (1 — 0..1) y `boleta {folio, neto, iva, total, estado, envío}` (1 — 0..1). El folio
+  sale de un contador atómico (`Contador`, colección propia de orders). Una boleta anulada se conserva.
+- **Anulación (RF3):** `Pedido.anulacion {motivo, por, fecha, reembolso}` (1 — 0..1).
+- **Cliente:** `estado` agrega `bloqueado` y `registradoPor` (`web` | `admin`, RF6); `Direccion.provincia` opcional.
+- **Producto:** `precioOferta` opcional (RF5), siempre menor que `precio`.

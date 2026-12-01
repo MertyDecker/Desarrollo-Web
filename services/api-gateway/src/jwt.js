@@ -4,7 +4,7 @@ const crypto = require('node:crypto');
 
 const ISSUER = 'fukusuke-auth';
 const AUDIENCE = 'fukusuke-gateway';
-const ROLES = ['cliente', 'admin'];
+const ROLES = ['cliente', 'admin', 'dueno', 'cajero', 'despacho']; // perfiles del Caso 19 (RF12)
 
 const json = (b64) => JSON.parse(Buffer.from(b64, 'base64url').toString('utf8'));
 

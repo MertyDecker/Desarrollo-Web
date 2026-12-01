@@ -6,9 +6,11 @@
 |---|---|---|---|
 | Visitante | Ver el menú y precios | `anonimo` | Consulta el catálogo público (S01, S02); puede registrarse e iniciar sesión |
 | Cliente registrado | Comprar y seguir sus pedidos | `cliente` | Sus propios datos, direcciones y pedidos |
-| Administrador del local | Mantener la carta y gestionar pedidos | `admin` | Administra productos y cambia estados de pedidos |
-| Dueño de Fukusuke | Ventas y operación del negocio | **sin permisos operativos** | Recibe reportes que prepara el administrador (listado de pedidos por estado); no invoca servicios |
-| Repartidor | Saber qué entregar y dónde | **sin permisos operativos** | Recibe del administrador la dirección y el detalle del pedido a despachar; no tiene cuenta en el sistema |
+| Administrador del local | Mantener la carta, usuarios y clientes | `admin` | Administra productos, usuarios internos (S29–S31) y clientes (S25–S28), cambia estados y anula pedidos con motivo |
+| Dueño de Fukusuke | Ventas y operación del negocio | `dueno` | Consulta el reporte de ventas por período (S35), las boletas y actualiza la disponibilidad de productos (S32) |
+| Cajero (funcionario) | Operar las ventas web | `cajero` | Consulta pedidos y boletas y reenvía boletas (S33, S34). El "cajero virtual" del caso es el sistema, que registra la venta al confirmarse el pago |
+| Encargado de despacho | Preparar y despachar en orden de llegada | `despacho` | Ve la cola de órdenes, las imprime (S36, S37) y avanza los estados de preparación y entrega (S20) |
+| Chofer / repartidor | Saber qué entregar y dónde | **sin cuenta** | Recibe la orden de despacho impresa por el encargado |
 | Proveedor de pagos (Webpay/Servipag) | Informar el resultado del cobro | identidad técnica `proveedor-pagos` (firma HMAC) | Solo puede invocar el aviso de pago, con firma verificable |
 | Docente / evaluador | Revisar la solución | **sin permisos operativos** | Usa cuentas de prueba ficticias y el informe |
 
@@ -43,7 +45,17 @@ y vuelve a revisar el rol.
 | Administrador | S04 | `/api/v1/products/{id}` | PUT | Permitido | Reemplaza la representación completa | Gateway + inventory |
 | Administrador | S05 | `/api/v1/products/{id}` | DELETE | Permitido | Baja lógica: conserva el historial | Gateway + inventory |
 | Administrador | S12–S15 | `/api/v1/clients/me...` | todos | **Denegado (403)** | El administrador no tiene perfil de cliente | Gateway |
-| Administrador | S20 | `/api/v1/orders/{id}/status` | PATCH | Permitido | Solo transiciones válidas del ciclo de vida | orders |
+| Administrador | S20 | `/api/v1/orders/{id}/status` | PATCH | Permitido | Solo transiciones válidas; anular exige motivo | orders |
+| Administrador | S25–S31 | `/api/v1/admin/clients...`, `/api/v1/users...` | GET, POST, PATCH | Permitido | Solo crea perfiles internos (no "cliente"); no puede cambiar su propio rol o estado | Gateway + clients / auth |
+| Dueño | S35 | `/api/v1/reports/sales` | GET | Permitido | Período máximo de un año | Gateway + orders |
+| Dueño | S32 | `/api/v1/products/{id}/stock` | PATCH | Permitido | Solo el stock; no crea ni da de baja productos | Gateway + inventory |
+| Dueño | S29–S31 | `/api/v1/users...` | todos | **Denegado (403)** | Administrar usuarios es solo del administrador | Gateway |
+| Cajero | S33, S34 | `/api/v1/orders/{id}/boleta[/resend]` | GET, POST | Permitido | Consulta y reenvío de boletas | Gateway + orders |
+| Cajero | S32, S35 | stock, reportes | PATCH, GET | **Denegado (403)** | — | Gateway |
+| Encargado de despacho | S36, S37 | `/api/v1/dispatch/orders[/{id}/print]` | GET | Permitido | Solo pedidos pagados y no entregados | Gateway + orders |
+| Encargado de despacho | S20 | `/api/v1/orders/{id}/status` | PATCH | Permitido parcialmente | Preparar, despachar, entregar; **no** anular (403) | orders |
+| Cliente | S19 | `/api/v1/orders/{id}/cancel` | POST | Permitido | Con motivo; solo propio y antes de entrar a preparación | orders |
+| Cliente | S25–S37 (salvo S33 propia) | mantenedores, reportes, despacho | todos | **Denegado (403)** | — | Gateway |
 | Cliente | S16 | `/api/v1/orders` | POST | Permitido | Exige `Idempotency-Key`; dirección propia; precios y totales los calcula orders | Gateway + orders |
 | Cliente | S21, S22 | `/api/v1/orders/{id}/payments`, `/api/v1/payments/{id}` | POST, GET | Permitido | Solo sobre pedidos y pagos propios (ajeno → 404); el monto lo fija el servidor | payments |
 | Cliente | S24 | `/api/v1/graphql` | POST | Permitido | Solo sus pedidos; campo `run` denegado | graphql-gateway |

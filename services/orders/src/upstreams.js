@@ -62,6 +62,13 @@ function crearClientsClient({ baseUrl, token, timeoutMs = 3000 }) {
       if (res.status === 404) return null;
       if (!res.ok) throw dependencia(`clients respondió ${res.status}`);
       return res.json();
+    },
+    // Nombre, correo y teléfono del cliente: para enviar la boleta y para la orden de despacho.
+    async contacto(clienteId) {
+      const res = await llamar(`${baseUrl}/internal/clients/${encodeURIComponent(clienteId)}`, { token, timeoutMs });
+      if (res.status === 404) return null;
+      if (!res.ok) throw dependencia(`clients respondió ${res.status}`);
+      return res.json();
     }
   };
 }

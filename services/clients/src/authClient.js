@@ -28,6 +28,10 @@ function crearAuthClient({ baseUrl, token, timeoutMs = 5000 }) {
       const status = await llamar('POST', `/internal/credentials/${encodeURIComponent(clienteId)}/activate`);
       if (status !== 204) throw new Error(`auth respondió ${status}`);
     },
+    async cambiarEstado(clienteId, estado) {
+      const status = await llamar('POST', `/internal/credentials/${encodeURIComponent(clienteId)}/estado`, { estado });
+      if (status !== 204) throw new Error(`auth respondió ${status}`);
+    },
     async eliminar(clienteId) {
       await llamar('DELETE', `/internal/credentials/${encodeURIComponent(clienteId)}`);
     }

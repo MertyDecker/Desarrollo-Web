@@ -178,7 +178,11 @@ async function buildApp({ config, logger = false, ahora = () => Date.now() }) {
       if (replay) reply.header('idempotent-replay', replay);
       if (res.status === 204) return reply.code(204).send();
       const texto = await res.text();
-      reply.code(res.status).type('application/json; charset=utf-8');
+      // Documentos imprimibles (boleta, orden de despacho) llegan como HTML;
+      // todo lo demás se entrega como JSON.
+      const html = (res.headers.get('content-type') || '').startsWith('text/html');
+      reply.code(res.status).type(html ? 'text/html; charset=utf-8' : 'application/json; charset=utf-8');
+      if (html) reply.header('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'");
       return reply.send(texto);
     };
   }

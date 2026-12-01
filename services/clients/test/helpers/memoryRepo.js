@@ -44,6 +44,14 @@ function repoMemoria() {
     },
     async agregarDireccion(id, dir) {
       items.get(id).direcciones.push(dir);
+    },
+    async listar({ estado, q } = {}) {
+      return [...items.values()].filter((c) => (!estado || c.estado === estado) && (!q || `${c.nombre} ${c.correo} ${c.run}`.toLowerCase().includes(q.toLowerCase())));
+    },
+    async cambiarEstado(id, estado) {
+      const c = items.get(id);
+      c.estado = estado;
+      return c;
     }
   };
 }

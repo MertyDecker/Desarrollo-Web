@@ -44,10 +44,10 @@ function servicioFalso(responder) {
     req.on('end', async () => {
       const r = { metodo: req.method, url: req.url, headers: req.headers, cuerpo };
       recibidas.push(r);
-      const { status = 200, json, demoraMs = 0 } = (await responder(r)) || {};
+      const { status = 200, json, html, demoraMs = 0 } = (await responder(r)) || {};
       setTimeout(() => {
-        res.writeHead(status, { 'content-type': 'application/json', 'x-interno': 'no-debe-salir' });
-        res.end(json === undefined ? '' : JSON.stringify(json));
+        res.writeHead(status, { 'content-type': html ? 'text/html; charset=utf-8' : 'application/json', 'x-interno': 'no-debe-salir' });
+        res.end(html ?? (json === undefined ? '' : JSON.stringify(json)));
       }, demoraMs);
     });
   });
@@ -69,7 +69,7 @@ async function escenario({ revocados = new Set(), authCaido = false, inventario,
     if (r.url === '/logout') return { status: 204 };
     return { json: { token: 'x', expiraEn: 900 } };
   });
-  const ord = await servicioFalso(() => ({ json: { id: 'pedido-1' } }));
+  const ord = await servicioFalso((r) => (r.url.endsWith('/print') ? { html: '<h1>Orden de despacho</h1>' } : { json: { id: 'pedido-1' } }));
   const pay = await servicioFalso((r) => (r.url === '/webhook' && r.headers['x-signature'] !== 'firma-buena' ? { status: 401, json: { error: 'Firma inválida' } } : { json: { ok: true } }));
   const gql = await servicioFalso(() => ({ json: { data: {} } }));
   const app = await buildApp({
@@ -360,5 +360,23 @@ test('Login con credenciales inválidas: el 401 de auth llega al navegador (no 5
     e.auth.server.on('request', (req, res) => { res.writeHead(401, { 'content-type': 'application/json' }); res.end('{"error":"Correo o contraseña incorrectos"}'); });
     const r = await e.app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: { correo: 'a@b.cl', password: 'x' } });
     assert.equal(r.statusCode, 401);
+  } finally { await e.cerrar(); }
+});
+
+test('Roles del caso: despacho ve la cola e imprime (HTML); dueño ve reportes; un cliente no accede a ninguno', async () => {
+  const e = await escenario();
+  try {
+    const cola = await e.app.inject({ method: 'GET', url: '/api/v1/dispatch/orders', headers: bearer(token('despacho')) });
+    assert.equal(cola.statusCode, 200);
+    const impresa = await e.app.inject({ method: 'GET', url: '/api/v1/dispatch/orders/abc/print', headers: bearer(token('despacho')) });
+    assert.match(impresa.headers['content-type'], /text\/html/);
+    assert.match(impresa.headers['content-security-policy'], /default-src 'none'/);
+    const rep = await e.app.inject({ method: 'GET', url: '/api/v1/reports/sales?desde=2026-12-01&hasta=2026-12-08', headers: bearer(token('dueno')) });
+    assert.equal(rep.statusCode, 200);
+    for (const url of ['/api/v1/dispatch/orders', '/api/v1/reports/sales?desde=2026-12-01&hasta=2026-12-08', '/api/v1/users', '/api/v1/admin/clients']) {
+      assert.equal((await e.app.inject({ method: 'GET', url, headers: bearer(token('cliente')) })).statusCode, 403, url);
+    }
+    assert.equal((await e.app.inject({ method: 'GET', url: '/api/v1/users', headers: bearer(token('dueno')) })).statusCode, 403, 'solo admin administra usuarios');
+    assert.equal((await e.app.inject({ method: 'PATCH', url: '/api/v1/products/abc/stock', payload: { stock: 1 }, headers: bearer(token('cajero')) })).statusCode, 403);
   } finally { await e.cerrar(); }
 });

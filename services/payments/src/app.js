@@ -16,7 +16,7 @@ const paramsUuid = (nombre) => ({
 // Lo que ve el dueño del pago. Nunca incluye datos del proveedor ni firmas.
 function aDto(p, rol) {
   const dto = { id: p.id, pedidoId: p.pedidoId, monto: p.monto, medio: p.medio, estado: p.estado, urlPago: p.urlPago, creadoEn: p.creadoEn };
-  if (rol === 'admin') dto.clienteId = p.clienteId;
+  if (rol !== 'cliente') dto.clienteId = p.clienteId;
   return dto;
 }
 
@@ -120,10 +120,10 @@ function buildApp({ repo, orders, webhookSecret, serviceTokens, urlProveedor = '
   // ---- S22 Estado del pago -----------------------------------------------------
   app.get(
     '/payments/:id',
-    { preHandler: [soloGateway, requiereRol('cliente', 'admin')], schema: { params: paramsUuid('id') } },
+    { preHandler: [soloGateway, requiereRol('cliente', 'admin', 'cajero', 'dueno')], schema: { params: paramsUuid('id') } },
     async (request, reply) => {
       const p = await repo.buscarPorId(request.params.id);
-      if (!p || (request.usuario.rol !== 'admin' && p.clienteId !== request.usuario.id)) {
+      if (!p || (request.usuario.rol === 'cliente' && p.clienteId !== request.usuario.id)) {
         return reply.code(404).send({ error: 'Pago no encontrado' });
       }
       return aDto(p, request.usuario.rol);

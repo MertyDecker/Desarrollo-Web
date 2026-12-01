@@ -8,6 +8,7 @@ const direccionSchema = new mongoose.Schema(
     id: { type: String, required: true },
     direccion: { type: String, required: true },
     comuna: { type: String, required: true },
+    provincia: { type: String },
     region: { type: String, required: true }
   },
   { _id: false }
@@ -19,7 +20,8 @@ const clienteSchema = new mongoose.Schema(
     nombre: { type: String, required: true },
     correo: { type: String, required: true, unique: true, lowercase: true },
     telefono: { type: String, required: true },
-    estado: { type: String, required: true, enum: ['pendiente_validacion', 'activo'] },
+    estado: { type: String, required: true, enum: ['pendiente_validacion', 'activo', 'bloqueado'] },
+    registradoPor: { type: String, enum: ['web', 'admin'], default: 'web' },
     direcciones: { type: [direccionSchema], default: [] },
     // Solo se guarda el hash del código, nunca el código.
     codigoVerificacion: {
@@ -74,6 +76,20 @@ const repoMongo = {
   },
   async agregarDireccion(id, dir) {
     await Cliente.updateOne({ _id: id }, { $push: { direcciones: dir } });
+  },
+  async listar({ estado, q, limit = 20, offset = 0 } = {}) {
+    const filtro = {};
+    if (estado) filtro.estado = estado;
+    if (q) {
+      // Búsqueda literal (se escapan los caracteres especiales de la expresión regular).
+      const patron = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      filtro.$or = [{ nombre: patron }, { correo: patron }, { run: patron }];
+    }
+    const docs = await Cliente.find(filtro, { codigoVerificacion: 0 }).sort({ createdAt: -1 }).skip(offset).limit(limit).lean();
+    return docs.map(normalizar);
+  },
+  async cambiarEstado(id, estado) {
+    return normalizar(await Cliente.findByIdAndUpdate(id, { $set: { estado } }, { new: true }).lean());
   }
 };
 

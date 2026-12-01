@@ -23,6 +23,9 @@ function authFalso({ falla = false, conflicto = false } = {}) {
     },
     async eliminar(id) {
       llamadas.eliminar.push(id);
+    },
+    async cambiarEstado(id, estado) {
+      (llamadas.estado ||= []).push({ id, estado });
     }
   };
 }
@@ -191,4 +194,45 @@ test('Seguridad: sin token de servicio del gateway responde 401', async () => {
   const s = nueva();
   const r = await s.app.inject({ method: 'GET', url: '/clients/me', headers: { 'x-user-id': 'cualquiera' } });
   assert.equal(r.statusCode, 401);
+});
+
+async function registrarYActivar(t, extra = {}, headers = {}) {
+  const r = await t.llamar({ method: 'POST', url: '/clients', payload: { ...REGISTRO, ...extra }, headers });
+  const { codigo } = t.enviados.at(-1);
+  await t.llamar({ method: 'POST', url: '/clients/verify-email', payload: { correo: (extra.correo || REGISTRO.correo), codigo } });
+  return r;
+}
+
+test('Provincia (Caso 19): se acepta en el registro y en las direcciones', async () => {
+  const t = nueva();
+  const r = await registrarYActivar(t, { provincia: 'Santiago' });
+  const perfil = (await t.llamar({ method: 'GET', url: '/clients/me' }, r.json().id)).json();
+  assert.equal(perfil.direcciones[0].provincia, 'Santiago');
+  const d = await t.llamar({ method: 'POST', url: '/clients/me/addresses', payload: { direccion: 'Av. Pajaritos 2100', comuna: 'Maipú', provincia: 'Santiago', region: 'Metropolitana' } }, r.json().id);
+  assert.equal(d.statusCode, 201);
+});
+
+test('Registro por el administrador en el restaurante (RF6): mismo flujo y validación de correo', async () => {
+  const t = nueva();
+  const r = await t.llamar({ method: 'POST', url: '/clients', payload: REGISTRO, headers: { 'x-user-id': 'admin-1', 'x-user-role': 'admin' } });
+  assert.equal(r.statusCode, 201);
+  assert.equal(r.json().estado, 'pendiente_validacion', 'también debe validar el correo');
+  assert.equal(t.enviados.length, 1);
+  assert.equal(t.repo.items.get(r.json().id).registradoPor, 'admin');
+});
+
+test('Mantenedor de clientes (RF10): solo el administrador lista, ve y bloquea; el bloqueo llega a auth', async () => {
+  const t = nueva();
+  const r = await registrarYActivar(t);
+  const id = r.json().id;
+  const admin = { 'x-user-id': 'admin-1', 'x-user-role': 'admin' };
+  const lista = await t.llamar({ method: 'GET', url: '/admin/clients?q=allende', headers: admin });
+  assert.equal(lista.statusCode, 200);
+  assert.equal(lista.json().length, 1);
+  assert.equal(lista.json()[0].codigoVerificacion, undefined);
+  assert.equal((await t.llamar({ method: 'GET', url: '/admin/clients', headers: { 'x-user-id': id, 'x-user-role': 'cliente' } })).statusCode, 403);
+  const b = await t.llamar({ method: 'PATCH', url: `/admin/clients/${id}`, payload: { estado: 'bloqueado' }, headers: admin });
+  assert.equal(b.json().estado, 'bloqueado');
+  assert.deepEqual(t.auth.llamadas.estado, [{ id, estado: 'bloqueado' }]);
+  assert.equal((await t.llamar({ method: 'GET', url: `/admin/clients/${id}`, headers: admin })).json().registradoPor, 'web');
 });

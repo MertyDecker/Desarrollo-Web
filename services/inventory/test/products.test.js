@@ -47,7 +47,7 @@ test('S01: el catálogo solo devuelve campos públicos (sin stock ni estado inte
   for (const p of lista) {
     assert.deepEqual(
       Object.keys(p).sort(),
-      ['categoria', 'descripcion', 'disponible', 'id', 'imagen', 'nombre', 'precio']
+      ['categoria', 'descripcion', 'disponible', 'enOferta', 'id', 'imagen', 'nombre', 'precio', 'precioOferta']
     );
   }
 });

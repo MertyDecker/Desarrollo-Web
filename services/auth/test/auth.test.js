@@ -193,3 +193,44 @@ test('Compensación: solo se elimina una credencial que nunca se activó', async
   await s.clients({ method: 'DELETE', url: '/internal/credentials/c-1' });
   assert.ok(s.repo.creds.has('c-1'), 'una cuenta activa no se borra');
 });
+
+// ---- Roles del caso y mantenedor de usuarios (RF10, RF12) ----------------------
+const ADMIN = { 'x-user-id': 'admin-1', 'x-user-role': 'admin' };
+
+test('El administrador crea usuarios internos con los roles del caso y pueden iniciar sesión', async () => {
+  const s = nueva();
+  for (const rol of ['dueno', 'cajero', 'despacho']) {
+    const r = await s.gateway({ method: 'POST', url: '/users', headers: ADMIN, payload: { nombre: `Usuario ${rol}`, correo: `${rol}@fukusuke.cl`, rol, password: 'Clave2026x' } });
+    assert.equal(r.statusCode, 201);
+    assert.equal(r.json().passwordHash, undefined);
+    const login = await s.gateway({ method: 'POST', url: '/login', payload: { correo: `${rol}@fukusuke.cl`, password: 'Clave2026x' } });
+    assert.equal(login.json().rol, rol);
+    assert.equal(decodificar(login.json().token).payload.rol, rol);
+  }
+  const lista = await s.gateway({ method: 'GET', url: '/users', headers: ADMIN });
+  assert.equal(lista.json().length, 3);
+  assert.ok(lista.json().every((u) => u.passwordHash === undefined));
+});
+
+test('No se pueden crear clientes ni roles inventados desde el mantenedor; solo el admin lo usa', async () => {
+  const s = nueva();
+  const cliente = await s.gateway({ method: 'POST', url: '/users', headers: ADMIN, payload: { nombre: 'X Y', correo: 'x@y.cl', rol: 'cliente', password: 'Clave2026x' } });
+  const inventado = await s.gateway({ method: 'POST', url: '/users', headers: ADMIN, payload: { nombre: 'X Y', correo: 'x@y.cl', rol: 'superadmin', password: 'Clave2026x' } });
+  const noAdmin = await s.gateway({ method: 'POST', url: '/users', headers: { 'x-user-id': 'c-1', 'x-user-role': 'cliente' }, payload: { nombre: 'X Y', correo: 'x@y.cl', rol: 'admin', password: 'Clave2026x' } });
+  const desdeClients = await s.clients({ method: 'POST', url: '/users', headers: ADMIN, payload: { nombre: 'X Y', correo: 'x@y.cl', rol: 'admin', password: 'Clave2026x' } });
+  assert.deepEqual([cliente.statusCode, inventado.statusCode, noAdmin.statusCode, desdeClients.statusCode], [400, 400, 403, 403]);
+});
+
+test('Bloquear un usuario interno o un cliente impide iniciar sesión; el admin no puede bloquearse a sí mismo', async () => {
+  const s = nueva();
+  const u = (await s.gateway({ method: 'POST', url: '/users', headers: ADMIN, payload: { nombre: 'Cajera', correo: 'caja@fukusuke.cl', rol: 'cajero', password: 'Clave2026x' } })).json();
+  await s.gateway({ method: 'PATCH', url: `/users/${u.id}`, headers: ADMIN, payload: { estado: 'bloqueado' } });
+  const r = await s.gateway({ method: 'POST', url: '/login', payload: { correo: 'caja@fukusuke.cl', password: 'Clave2026x' } });
+  assert.equal(r.statusCode, 403);
+  await crearActiva(s);
+  assert.equal((await s.clients({ method: 'POST', url: '/internal/credentials/c-1/estado', payload: { estado: 'bloqueado' } })).statusCode, 204);
+  assert.equal((await s.gateway({ method: 'POST', url: '/login', payload: { correo: CRED.correo, password: CRED.password } })).statusCode, 403);
+  assert.equal((await s.gateway({ method: 'POST', url: '/internal/credentials/c-1/estado', payload: { estado: 'activo' } })).statusCode, 403, 'solo clients');
+  await s.repo.crearCredencial({ clienteId: 'admin-1', correo: 'admin@fukusuke.cl', passwordHash: 'x', rol: 'admin', estado: 'activo' });
+  assert.equal((await s.gateway({ method: 'PATCH', url: '/users/admin-1', headers: ADMIN, payload: { estado: 'bloqueado' } })).statusCode, 409);
+});

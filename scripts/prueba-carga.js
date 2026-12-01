@@ -56,7 +56,7 @@ async function preparar() {
   const correo = `carga.${sufijo}@correo-prueba.cl`;
   const password = `Carga${sufijo}x`;
   const reg = await json('POST', '/clients', {
-    body: { run: run(Number(`2${sufijo}7`)), nombre: 'Carga Prueba', direccion: 'Av. Providencia 2000', comuna: 'Providencia', region: 'Metropolitana', correo, telefono: '+56922222222', password }
+    body: { run: run(Number(`2${sufijo}7`)), nombre: 'Carga Prueba', direccion: 'Av. Pajaritos 2000', comuna: 'Maipú', provincia: 'Santiago', region: 'Metropolitana', correo, telefono: '+56922222222', password }
   });
   if (reg.status !== 201) throw new Error(`No se pudo registrar el cliente de carga (${reg.status}). ¿Arrancaste con PRUEBA_CARGA=true?`);
   await new Promise((ok) => setTimeout(ok, 200));
