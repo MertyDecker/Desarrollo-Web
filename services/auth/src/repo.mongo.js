@@ -8,8 +8,9 @@ const credencialSchema = new mongoose.Schema(
     clienteId: { type: String, required: true, unique: true },
     correo: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true },
-    rol: { type: String, required: true, enum: ['cliente', 'admin'] },
-    estado: { type: String, required: true, enum: ['pendiente', 'activo'] },
+    nombre: { type: String }, // solo usuarios internos (los datos de clientes viven en clients)
+    rol: { type: String, required: true, enum: ['cliente', 'admin', 'dueno', 'cajero', 'despacho'] },
+    estado: { type: String, required: true, enum: ['pendiente', 'activo', 'bloqueado'] },
     intentosFallidos: { type: Number, default: 0 },
     bloqueadoHasta: { type: Number, default: null }
   },
@@ -62,6 +63,18 @@ const repoMongo = {
   },
   async estaRevocado(jti) {
     return (await TokenRevocado.exists({ jti })) !== null;
+  },
+  async cambiarEstado(clienteId, estado, { soloRol } = {}) {
+    const filtro = { clienteId, estado: { $in: ['activo', 'bloqueado'] } };
+    if (soloRol) filtro.rol = soloRol;
+    const res = await Credencial.updateOne(filtro, { $set: { estado } });
+    return res.matchedCount === 1;
+  },
+  async listarInternos(roles) {
+    return Credencial.find({ rol: { $in: roles } }, { passwordHash: 0 }).sort({ createdAt: 1 }).lean();
+  },
+  async actualizarInterno(id, cambios, roles) {
+    return Credencial.findOneAndUpdate({ clienteId: id, rol: { $in: roles } }, { $set: cambios }, { new: true, projection: { passwordHash: 0 } }).lean();
   },
   async existeAdmin() {
     return (await Credencial.exists({ rol: 'admin' })) !== null;

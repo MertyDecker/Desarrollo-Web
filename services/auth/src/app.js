@@ -19,6 +19,10 @@ const PASSWORD_SCHEMA = {
 };
 const CORREO_SCHEMA = { type: 'string', format: 'email', maxLength: 120 };
 
+// Perfiles del Caso 19 (RF12). Los funcionarios los crea el administrador;
+// "cliente" solo se obtiene registrándose (clients).
+const ROLES_INTERNOS = ['admin', 'dueno', 'cajero', 'despacho'];
+
 /**
  * Servicio de autenticación. Custodia las credenciales (hash de contraseña,
  * rol y estado) y emite los tokens de sesión. No guarda datos personales:
@@ -108,6 +112,20 @@ function buildApp({ repo, serviceTokens, privateKeyPem, ahora = () => Date.now()
     }
   );
 
+  // ---- Bloqueo o reactivación de un cliente (lo pide clients, RF10) ----------
+  app.post(
+    '/internal/credentials/:clienteId/estado',
+    {
+      preHandler: soloLlamadores('clients'),
+      schema: { body: { type: 'object', required: ['estado'], additionalProperties: false, properties: { estado: { type: 'string', enum: ['activo', 'bloqueado'] } } } }
+    },
+    async (request, reply) => {
+      const ok = await repo.cambiarEstado(request.params.clienteId, request.body.estado, { soloRol: 'cliente' });
+      if (!ok) return reply.code(404).send({ error: 'Credencial no encontrada' });
+      return reply.code(204).send();
+    }
+  );
+
   // ---- Compensación: si el registro falla a mitad de camino ---------------
   app.delete(
     '/internal/credentials/:clienteId',
@@ -158,6 +176,9 @@ function buildApp({ repo, serviceTokens, privateKeyPem, ahora = () => Date.now()
         return reply.code(401).send(invalidas);
       }
       // El estado se revela solo a quien ya demostró conocer la contraseña.
+      if (credencial.estado === 'bloqueado') {
+        return reply.code(403).send({ error: 'La cuenta está bloqueada. Contacta al restaurante.' });
+      }
       if (credencial.estado !== 'activo') {
         return reply.code(403).send({ error: 'Debes validar tu correo antes de iniciar sesión' });
       }
@@ -200,7 +221,87 @@ function buildApp({ repo, serviceTokens, privateKeyPem, ahora = () => Date.now()
     async (request) => ({ revoked: await repo.estaRevocado(request.params.jti) })
   );
 
+  // ---- Mantenedor de usuarios internos (RF10, RF12): solo el administrador ----
+  // El gateway exige rol admin y este servicio lo vuelve a comprobar.
+  async function requiereAdmin(request, reply) {
+    if (request.headers['x-user-role'] !== 'admin' || !request.headers['x-user-id']) {
+      return reply.code(403).send({ error: 'Acceso denegado' });
+    }
+  }
+  const aUsuario = (c) => ({ id: c.clienteId, nombre: c.nombre ?? null, correo: c.correo, rol: c.rol, estado: c.estado, creadoEn: c.createdAt ?? null });
+  const paramsUsuario = { type: 'object', required: ['id'], properties: { id: { type: 'string', pattern: '^usr-[0-9a-f-]{36}$|^admin-1$' } } };
+
+  app.post(
+    '/users',
+    {
+      preHandler: [soloLlamadores('gateway'), requiereAdmin],
+      schema: {
+        body: {
+          type: 'object',
+          required: ['nombre', 'correo', 'rol', 'password'],
+          additionalProperties: false,
+          properties: {
+            nombre: { type: 'string', minLength: 2, maxLength: 100 },
+            correo: CORREO_SCHEMA,
+            rol: { type: 'string', enum: ROLES_INTERNOS },
+            password: PASSWORD_SCHEMA
+          }
+        }
+      }
+    },
+    async (request, reply) => {
+      const b = request.body;
+      const usuario = {
+        clienteId: `usr-${crypto.randomUUID()}`,
+        nombre: b.nombre.trim(),
+        correo: b.correo.toLowerCase(),
+        passwordHash: await hashPassword(b.password),
+        rol: b.rol,
+        estado: 'activo'
+      };
+      try {
+        await repo.crearCredencial(usuario);
+      } catch (err) {
+        if (err.code === 'DUPLICADO') return reply.code(409).send({ error: 'Ya existe una cuenta con ese correo' });
+        throw err;
+      }
+      return reply.code(201).send(aUsuario(usuario));
+    }
+  );
+
+  app.get('/users', { preHandler: [soloLlamadores('gateway'), requiereAdmin] }, async () => (await repo.listarInternos(ROLES_INTERNOS)).map(aUsuario));
+
+  app.patch(
+    '/users/:id',
+    {
+      preHandler: [soloLlamadores('gateway'), requiereAdmin],
+      schema: {
+        params: paramsUsuario,
+        body: {
+          type: 'object',
+          minProperties: 1,
+          additionalProperties: false,
+          properties: {
+            nombre: { type: 'string', minLength: 2, maxLength: 100 },
+            rol: { type: 'string', enum: ROLES_INTERNOS },
+            estado: { type: 'string', enum: ['activo', 'bloqueado'] }
+          }
+        }
+      }
+    },
+    async (request, reply) => {
+      // Un administrador no puede quitarse el rol ni bloquearse a sí mismo
+      // (evita dejar el sistema sin administración).
+      if (request.params.id === request.headers['x-user-id'] && (request.body.rol || request.body.estado)) {
+        return reply.code(409).send({ error: 'No puedes cambiar tu propio rol o estado' });
+      }
+      const act = await repo.actualizarInterno(request.params.id, request.body, ROLES_INTERNOS);
+      if (!act) return reply.code(404).send({ error: 'Usuario no encontrado' });
+      return aUsuario(act);
+    }
+  );
+
   return app;
 }
 
-module.exports = { buildApp, TOKEN_TTL_SEG, MAX_INTENTOS };
+module.exports = { buildApp, TOKEN_TTL_SEG, MAX_INTENTOS, ROLES_INTERNOS };

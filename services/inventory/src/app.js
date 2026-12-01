@@ -18,6 +18,8 @@ const productoPublico = {
     nombre: { type: 'string' },
     descripcion: { type: 'string' },
     precio: { type: 'integer' },
+    precioOferta: { type: ['integer', 'null'] },
+    enOferta: { type: 'boolean' },
     categoria: { type: 'string' },
     imagen: { type: ['string', 'null'] },
     disponible: { type: 'boolean' }
@@ -48,6 +50,8 @@ const cuerpoProducto = {
     nombre: { type: 'string', minLength: 1, maxLength: 80 },
     descripcion: { type: 'string', maxLength: 300, default: '' },
     precio: { type: 'integer', minimum: 1, maximum: 10000000 }, // CLP, sin decimales
+    // RF5: ofertas. Si existe, es el precio que se cobra y debe ser menor que el normal.
+    precioOferta: { type: ['integer', 'null'], minimum: 1, maximum: 10000000, default: null },
     stock: { type: 'integer', minimum: 0, maximum: 100000 },
     categoria: { type: 'string', enum: CATEGORIAS },
     imagen: { type: ['string', 'null'], maxLength: 300, default: null }
@@ -68,6 +72,8 @@ function aPublico(p) {
     nombre: p.nombre,
     descripcion: p.descripcion,
     precio: p.precio,
+    precioOferta: p.precioOferta ?? null,
+    enOferta: p.precioOferta != null,
     categoria: p.categoria,
     imagen: p.imagen ?? null,
     disponible: p.activo && p.stock > 0
@@ -86,6 +92,18 @@ async function requiereAdmin(request, reply) {
     return reply.code(403).send({ error: 'Acceso denegado' });
   }
 }
+
+// RF7 / CU4: la disponibilidad la administran el administrador y el dueño.
+async function requiereAdminODueno(request, reply) {
+  if (!['admin', 'dueno'].includes(request.headers['x-user-role'])) {
+    return reply.code(403).send({ error: 'Acceso denegado' });
+  }
+}
+
+function ofertaValida(body) {
+  return body.precioOferta == null || body.precioOferta < body.precio;
+}
+const ofertaInvalida = { error: 'Solicitud inválida', detalle: 'El precio de oferta debe ser menor que el precio normal' };
 
 /**
  * Construye la aplicación Fastify.
@@ -144,6 +162,7 @@ function buildApp({ repo, serviceTokens, logger = false }) {
           additionalProperties: false, // un parámetro desconocido (p. ej. available[$ne]) -> 400
           properties: {
             available: { type: 'boolean' },
+            oferta: { type: 'boolean' },
             category: { type: 'string', enum: CATEGORIAS }
           }
         },
@@ -151,8 +170,8 @@ function buildApp({ repo, serviceTokens, logger = false }) {
       }
     },
     async (request) => {
-      const { available, category } = request.query;
-      const productos = await repo.list({ available, category });
+      const { available, category, oferta } = request.query;
+      const productos = await repo.list({ available, category, oferta });
       return productos.map(aPublico);
     }
   );
@@ -188,6 +207,7 @@ function buildApp({ repo, serviceTokens, logger = false }) {
       }
     },
     async (request, reply) => {
+      if (!ofertaValida(request.body)) return reply.code(400).send(ofertaInvalida);
       const creado = await repo.create(request.body);
       return reply.code(201).send(aAdmin(creado));
     }
@@ -205,9 +225,29 @@ function buildApp({ repo, serviceTokens, logger = false }) {
       }
     },
     async (request, reply) => {
-      const actualizado = await repo.replace(request.params.id, request.body);
+      if (!ofertaValida(request.body)) return reply.code(400).send(ofertaInvalida);
+      // PUT reemplaza la representación: si no viene oferta, se quita.
+      const actualizado = await repo.replace(request.params.id, { ...request.body, precioOferta: request.body.precioOferta ?? null });
       if (!actualizado) return reply.code(404).send({ error: 'Producto no encontrado' });
       return aAdmin(actualizado);
+    }
+  );
+
+  // ---- S32 Actualizar disponibilidad (stock) — admin o dueño (RF7) ---------
+  app.patch(
+    '/products/:id/stock',
+    {
+      preHandler: [soloGateway, requiereAdminODueno],
+      schema: {
+        params: paramsId,
+        body: { type: 'object', required: ['stock'], additionalProperties: false, properties: { stock: { type: 'integer', minimum: 0, maximum: 100000 } } },
+        response: { 200: productoAdmin, 404: errorSchema }
+      }
+    },
+    async (request, reply) => {
+      const act = await repo.setStock(request.params.id, request.body.stock);
+      if (!act) return reply.code(404).send({ error: 'Producto no encontrado' });
+      return aAdmin(act);
     }
   );
 

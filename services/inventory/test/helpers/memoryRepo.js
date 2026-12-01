@@ -14,10 +14,11 @@ function crearRepoMemoria(semilla = []) {
   }
 
   return {
-    async list({ available, category } = {}) {
+    async list({ available, category, oferta } = {}) {
       return [...items.values()].filter((p) => {
         if (!p.activo) return false;
         if (category && p.categoria !== category) return false;
+        if (oferta === true && p.precioOferta == null) return false;
         if (available === true && !(p.stock > 0)) return false;
         if (available === false && p.stock !== 0) return false;
         return true;
@@ -25,6 +26,12 @@ function crearRepoMemoria(semilla = []) {
     },
     async get(id) {
       return items.get(id) || null;
+    },
+    async setStock(id, stock) {
+      const p = items.get(id);
+      if (!p || !p.activo) return null;
+      p.stock = stock;
+      return p;
     },
     async create(datos) {
       const id = nuevoId();

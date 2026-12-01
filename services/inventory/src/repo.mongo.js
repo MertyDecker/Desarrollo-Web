@@ -10,6 +10,7 @@ const productoSchema = new mongoose.Schema(
     nombre: { type: String, required: true, trim: true, maxlength: 80 },
     descripcion: { type: String, default: '', maxlength: 300 },
     precio: { type: Number, required: true, min: 1 }, // CLP enteros
+    precioOferta: { type: Number, default: null, min: 1 },
     stock: { type: Number, required: true, min: 0 },
     categoria: { type: String, required: true, enum: CATEGORIAS },
     imagen: { type: String, default: null },
@@ -44,6 +45,7 @@ function normalizar(doc) {
     nombre: doc.nombre,
     descripcion: doc.descripcion,
     precio: doc.precio,
+    precioOferta: doc.precioOferta ?? null,
     stock: doc.stock,
     categoria: doc.categoria,
     imagen: doc.imagen ?? null,
@@ -52,14 +54,19 @@ function normalizar(doc) {
 }
 
 const repoMongo = {
-  async list({ available, category } = {}) {
+  async list({ available, category, oferta } = {}) {
     // El catálogo solo lista productos activos.
     const filtro = { activo: true };
     if (category) filtro.categoria = category;
+    if (oferta === true) filtro.precioOferta = { $ne: null };
     if (available === true) filtro.stock = { $gt: 0 };
     if (available === false) filtro.stock = 0;
     const docs = await Producto.find(filtro).sort({ nombre: 1 }).lean();
     return docs.map(normalizar);
+  },
+
+  async setStock(id, stock) {
+    return normalizar(await Producto.findOneAndUpdate({ _id: id, activo: true }, { $set: { stock } }, { new: true }).lean());
   },
 
   async get(id) {

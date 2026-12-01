@@ -39,6 +39,21 @@ function repoMemoria() {
       c.intentosFallidos = 0;
       c.bloqueadoHasta = null;
     },
+    async cambiarEstado(id, estado, { soloRol } = {}) {
+      const c = creds.get(id);
+      if (!c || !['activo', 'bloqueado'].includes(c.estado) || (soloRol && c.rol !== soloRol)) return false;
+      c.estado = estado;
+      return true;
+    },
+    async listarInternos(roles) {
+      return [...creds.values()].filter((c) => roles.includes(c.rol));
+    },
+    async actualizarInterno(id, cambios, roles) {
+      const c = creds.get(id);
+      if (!c || !roles.includes(c.rol)) return null;
+      Object.assign(c, cambios);
+      return c;
+    },
     async revocar(jti) {
       revocados.add(jti);
     },

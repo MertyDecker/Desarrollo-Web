@@ -78,6 +78,9 @@ const SERVICIOS = [
     env: {
       INVENTORY_URL: url(3001),
       CLIENTS_URL: url(3002),
+      MAIL_ADAPTER: 'dev',
+      MAIL_OUTBOX_FILE: BANDEJA,
+      ZONA_DESPACHO: process.env.ZONA_DESPACHO || 'maipu',
       SVC_TOKEN_GATEWAY_FILE: sec('svc_token_gateway_orders.txt'),
       SVC_TOKEN_PAYMENTS_FILE: sec('svc_token_payments_orders.txt'),
       SVC_TOKEN_GRAPHQL_FILE: sec('svc_token_graphql_orders.txt'),

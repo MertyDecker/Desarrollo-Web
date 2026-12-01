@@ -108,6 +108,8 @@ services:
       MONGO_URL: mongodb://${MONGO_ORDERS_USER:?falta en .env}:${MONGO_ORDERS_PASSWORD:?falta en .env}@mongo-orders:27017/${MONGO_ORDERS_DB:-orders_db}
       INVENTORY_URL: http://inventory:3001
       CLIENTS_URL: http://clients:3002
+      MAIL_ADAPTER: dev
+      ZONA_DESPACHO: ${ZONA_DESPACHO:-maipu}
       SVC_TOKEN_GATEWAY_FILE: /run/secrets/svc_token_gateway_orders
       SVC_TOKEN_PAYMENTS_FILE: /run/secrets/svc_token_payments_orders
       SVC_TOKEN_GRAPHQL_FILE: /run/secrets/svc_token_graphql_orders

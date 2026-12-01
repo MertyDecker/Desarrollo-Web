@@ -81,8 +81,9 @@ async function crearCliente(etiqueta, comuna) {
   const datos = {
     run: run(Number(`1${sufijo}${etiqueta === 'cliente.a' ? 1 : 2}`)),
     nombre: etiqueta === 'cliente.a' ? 'Ana Prueba' : 'Bruno Prueba',
-    direccion: etiqueta === 'cliente.a' ? 'Av. Providencia 1234' : 'Av. Pajaritos 4500',
+    direccion: etiqueta === 'cliente.a' ? 'Av. Pajaritos 2100' : '5 de Abril 300',
     comuna,
+    provincia: 'Santiago',
     region: 'Metropolitana',
     correo,
     telefono: '+56912345678',
@@ -124,7 +125,7 @@ async function main() {
   registrar('P02', 'M7', 'Inyección NoSQL en filtros del catálogo', 400, iny, iny.status === 400);
 
   // ---------------------------------------------------------------- registro y login
-  const A = await crearCliente('cliente.a', 'Providencia');
+  const A = await crearCliente('cliente.a', 'Maipú');
   if (A.reg.status === 429) {
     console.error('El gateway limita los registros a 5 por minuto por IP (protección activa). Espera 1 minuto y vuelve a ejecutar.');
     process.exit(1);
@@ -197,6 +198,9 @@ async function main() {
   registrar('P21', 'M7', 'Pedido con precio/total enviados por el navegador', 400, trucho, trucho.status === 400);
   const dirAjena = await pedir('POST', '/orders', { token: A.token, body: { items: [{ productoId: DRAGON, cantidad: 1 }], direccionId: B.direccionId }, headers: { 'idempotency-key': `pedido-${sufijo}-d` } });
   registrar('P22', 'M7', 'Pedido usando la dirección de otro cliente', 400, dirAjena, dirAjena.status === 400);
+  const dirLejos = await pedir('POST', '/clients/me/addresses', { token: A.token, body: { direccion: 'Av. Providencia 1234', comuna: 'Providencia', provincia: 'Santiago', region: 'Metropolitana' } });
+  const fueraZona = await pedir('POST', '/orders', { token: A.token, body: { items: [{ productoId: DRAGON, cantidad: 1 }], direccionId: dirLejos.json?.id }, headers: { 'idempotency-key': `pedido-${sufijo}-z` } });
+  registrar('P52', 'M10', 'Pedido fuera del radio de despacho de 3 km (local en Maipú)', 422, fueraZona, fueraZona.status === 422);
 
   const propio = await pedir('GET', `/orders/${PED}`, { token: A.token });
   registrar('P23', 'M10', 'Cliente A consulta su propio pedido', 200, propio, propio.status === 200 && propio.json?.id === PED);
@@ -207,12 +211,15 @@ async function main() {
   const pedG = await pedir('POST', '/orders', { token: B.token, body: { items: [{ productoId: GYO, cantidad: 2 }], direccionId: B.direccionId }, headers: { 'idempotency-key': `pedido-${sufijo}-g` } });
   const tras = await pedir('GET', `/products/${GYO}`);
   registrar('P25', 'M10', 'Pedido reserva el stock (producto queda no disponible)', 201, pedG,
-    pedG.status === 201 && tras.json?.disponible === false && pedG.json?.envio === 2990, 'envío cobrado fuera del radio');
+    pedG.status === 201 && tras.json?.disponible === false && pedG.json?.envio === 0, 'despacho gratis dentro del radio');
   const sinStock = await pedir('POST', '/orders', { token: A.token, body: { items: [{ productoId: GYO, cantidad: 1 }], direccionId: A.direccionId }, headers: { 'idempotency-key': `pedido-${sufijo}-s` } });
   registrar('P26', 'M10', 'Pedido sin stock suficiente', 409, sinStock, sinStock.status === 409);
-  const cancel = await pedir('POST', `/orders/${pedG.json?.id}/cancel`, { token: B.token });
+  const sinMotivo = await pedir('POST', `/orders/${pedG.json?.id}/cancel`, { token: B.token, body: {} });
+  registrar('P53', 'M10', 'Anular una compra sin indicar el motivo', 400, sinMotivo, sinMotivo.status === 400);
+  const cancel = await pedir('POST', `/orders/${pedG.json?.id}/cancel`, { token: B.token, body: { motivo: 'Me equivoqué de producto' } });
   const recupera = await pedir('GET', `/products/${GYO}`);
-  registrar('P27', 'M10', 'Cancelar el pedido recupera el stock', 200, cancel, cancel.status === 200 && recupera.json?.disponible === true);
+  registrar('P27', 'M10', 'Anular con motivo registra el motivo y recupera el stock', 200, cancel,
+    cancel.status === 200 && cancel.json?.anulacion?.motivo === 'Me equivoqué de producto' && recupera.json?.disponible === true);
 
   // ---------------------------------------------------------------- pagos
   const pagoTrampa = await pedir('POST', `/orders/${PED}/payments`, { token: A.token, body: { medio: 'webpay', monto: 1, estado: 'aprobado' } });
@@ -248,6 +255,65 @@ async function main() {
   registrar('P38', 'M10', 'Administrador pasa el pedido a en_preparacion', 200, prep, prep.status === 200 && prep.json?.estado === 'en_preparacion');
   const cliEstado = await pedir('PATCH', `/orders/${PED}/status`, { token: A.token, body: { estado: 'entregado' } });
   registrar('P39', 'M4', 'Cliente intenta cambiar el estado del pedido', 403, cliEstado, cliEstado.status === 403);
+
+  // ---------------------------------------------------------------- roles del caso, boleta, reporte y despacho
+  const claveStaff = `Staff${sufijo}x9`;
+  const creados = [];
+  for (const rol of ['dueno', 'cajero', 'despacho']) {
+    creados.push(await pedir('POST', '/users', { token: ADM, body: { nombre: `Usuario ${rol}`, correo: `${rol}.${sufijo}@fukusuke-prueba.cl`, rol, password: claveStaff } }));
+  }
+  registrar('P54', 'M4', 'Administrador crea usuarios dueño, cajero y encargado de despacho', 201, creados[0], creados.every((r) => r.status === 201 && !r.json?.passwordHash));
+  const DUENO = (await pedir('POST', '/auth/login', { body: { correo: `dueno.${sufijo}@fukusuke-prueba.cl`, password: claveStaff } })).json?.token;
+  const DESP = (await pedir('POST', '/auth/login', { body: { correo: `despacho.${sufijo}@fukusuke-prueba.cl`, password: claveStaff } })).json?.token;
+  const cliUsuario = await pedir('POST', '/users', { token: A.token, body: { nombre: 'Hack', correo: `hack.${sufijo}@x.cl`, rol: 'admin', password: claveStaff } });
+  registrar('P55', 'M4/M7', 'Cliente intenta crearse un usuario administrador', 403, cliUsuario, cliUsuario.status === 403);
+
+  const boleta = await pedir('GET', `/orders/${PED}/boleta`, { token: A.token });
+  const boletaAjena = await pedir('GET', `/orders/${PED}/boleta`, { token: B.token });
+  registrar('P56', 'M10', 'Boleta digital del pedido pagado (folio, neto, IVA, total); ajena 404', 200, boleta,
+    boleta.status === 200 && boleta.json?.folio >= 1 && boleta.json?.total === ped.json.total && boleta.json?.neto + boleta.json?.iva === boleta.json?.total && boletaAjena.status === 404);
+  const bandeja = fs.existsSync(BANDEJA) ? fs.readFileSync(BANDEJA, 'utf8') : '';
+  registrar('P57', 'M10', 'La boleta se envía por correo al cliente al confirmarse el pago', 'enviada', boleta,
+    boleta.json?.envio_correo === 'enviada' && bandeja.includes(`${A.correo} BOLETA-${boleta.json?.folio}`), 'bandeja local-data/correos.log');
+
+  const hoy = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
+  const reporte = await pedir('GET', `/reports/sales?desde=${hoy}&hasta=${hoy}`, { token: DUENO });
+  const reporteDesp = await pedir('GET', `/reports/sales?desde=${hoy}&hasta=${hoy}`, { token: DESP });
+  registrar('P58', 'M10', 'Dueño consulta el reporte de ventas del período; despacho no puede', 200, reporte,
+    reporte.status === 200 && reporte.json?.cantidadVentas >= 1 && reporte.json?.totalVendido >= ped.json.total && reporteDesp.status === 403);
+
+  const cola = await pedir('GET', '/dispatch/orders', { token: DESP });
+  const impresion = await fetch(`${API}/dispatch/orders/${PED}/print`, { headers: { authorization: `Bearer ${DESP}` } });
+  const htmlOrden = await impresion.text();
+  registrar('P59', 'M10', 'Encargado de despacho ve la cola en orden de llegada e imprime la orden', 200, cola,
+    cola.status === 200 && cola.json?.some((x) => x.id === PED) && impresion.status === 200 && (impresion.headers.get('content-type') || '').includes('text/html') && htmlOrden.includes('Orden de despacho'));
+  const despAnula = await pedir('PATCH', `/orders/${PED}/status`, { token: DESP, body: { estado: 'cancelado', motivo: 'Prueba de permisos' } });
+  const admSinMotivo = await pedir('PATCH', `/orders/${PED}/status`, { token: ADM, body: { estado: 'cancelado' } });
+  registrar('P60', 'M4', 'Despacho no puede anular pedidos; el admin debe indicar motivo', 403, despAnula, despAnula.status === 403 && admSinMotivo.status === 400);
+
+  const stockDueno = await pedir('PATCH', `/products/${GYO}/stock`, { token: DUENO, body: { stock: 30 } });
+  const stockDesp = await pedir('PATCH', `/products/${GYO}/stock`, { token: DESP, body: { stock: 0 } });
+  registrar('P61', 'M4', 'Dueño actualiza la disponibilidad de un producto; despacho no puede', 200, stockDueno,
+    stockDueno.status === 200 && stockDueno.json?.stock === 30 && stockDesp.status === 403);
+
+  const oferta = await pedir('POST', '/products', { token: ADM, body: { nombre: `Promo Nikkei ${sufijo}`, precio: 9990, precioOferta: 7990, stock: 10, categoria: 'promociones' } });
+  const pedOferta = await pedir('POST', '/orders', { token: A.token, body: { items: [{ productoId: oferta.json?.id, cantidad: 1 }], direccionId: A.direccionId }, headers: { 'idempotency-key': `pedido-${sufijo}-o` } });
+  registrar('P62', 'M10', 'Producto en oferta: el catálogo lo marca y el pedido cobra el precio de oferta', 201, pedOferta,
+    oferta.json?.enOferta === true && pedOferta.status === 201 && pedOferta.json?.items?.[0]?.precioUnitario === 7990);
+
+  // RF6: registro de un cliente por el administrador en el restaurante, con validación de correo.
+  const correoC = `cliente.c.${sufijo}@correo-prueba.cl`;
+  const regC = await pedir('POST', '/admin/clients', { token: ADM, body: { run: run(Number(`1${sufijo}3`)), nombre: 'Carla Prueba', direccion: 'Av. Los Pajaritos 3000', comuna: 'Maipú', provincia: 'Santiago', region: 'Metropolitana', correo: correoC, telefono: '+56987654321', password: `Clave${sufijo}c` } });
+  await new Promise((ok) => setTimeout(ok, 150));
+  const verC = await pedir('POST', '/clients/verify-email', { body: { correo: correoC, codigo: codigoDesdeBandeja(correoC) } });
+  registrar('P63', 'M1', 'Administrador registra un cliente en el restaurante; el cliente valida su correo', 201, regC, regC.status === 201 && verC.status === 200);
+  const listaClientes = await pedir('GET', `/admin/clients?q=${encodeURIComponent(correoC)}`, { token: ADM });
+  const listaCli = await pedir('GET', '/admin/clients', { token: A.token });
+  registrar('P64', 'M4/M7', 'Mantenedor de clientes: el admin lista sin datos de verificación; un cliente no', 200, listaClientes,
+    listaClientes.status === 200 && listaClientes.json?.[0]?.registradoPor === 'admin' && listaClientes.json?.[0]?.codigoVerificacion === undefined && listaCli.status === 403);
+  const bloqueo = await pedir('PATCH', `/admin/clients/${regC.json?.id}`, { token: ADM, body: { estado: 'bloqueado' } });
+  const loginC = await pedir('POST', '/auth/login', { body: { correo: correoC, password: `Clave${sufijo}c` } });
+  registrar('P65', 'M7', 'Cliente bloqueado por el administrador no puede iniciar sesión', 403, loginC, bloqueo.status === 200 && loginC.status === 403);
 
   // ---------------------------------------------------------------- GraphQL
   const Q = `query($id: ID!) { resumenPedido(id: $id) { id estado total items { cantidad nombreAlComprar producto { nombre descripcion disponible } } cliente { nombre correo } } }`;
