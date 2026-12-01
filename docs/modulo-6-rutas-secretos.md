@@ -25,11 +25,20 @@ gateway. Controles comunes a todas las filas: límite global de 120 solicitudes/
 | S17 | Externo | GET | `/api/v1/orders` | cliente, admin | orders `GET /orders` | paginación `limit ≤ 50`; el filtro por dueño lo pone orders | `svc_token_gateway_orders` |
 | S18 | Externo | GET | `/api/v1/orders/{id}` | cliente, admin | orders `GET /orders/{id}` | ajeno → 404 sin datos | `svc_token_gateway_orders` |
 | S19 | Externo | POST | `/api/v1/orders/{id}/cancel` | cliente | orders `POST /orders/{id}/cancel` | solo `pendiente_pago`; libera stock | `svc_token_gateway_orders` |
-| S20 | Externo | PATCH | `/api/v1/orders/{id}/status` | admin | orders `PATCH /orders/{id}/status` | transiciones válidas (409) | `svc_token_gateway_orders` |
+| S20 | Externo | PATCH | `/api/v1/orders/{id}/status` | admin, despacho | orders `PATCH /orders/{id}/status` | transiciones válidas (409) | `svc_token_gateway_orders` |
 | S21 | Externo | POST | `/api/v1/orders/{id}/payments` | cliente | payments `POST /orders/{id}/payments` | monto fijado por el servidor; 20/min | `svc_token_gateway_payments` |
 | S22 | Externo | GET | `/api/v1/payments/{id}` | cliente, admin | payments `GET /payments/{id}` | ajeno → 404 | `svc_token_gateway_payments` |
 | S23 | Externo | POST | `/api/v1/payments/webhook` | proveedor (sin JWT) | payments `POST /webhook` | firma HMAC + marca de tiempo en payments; reenvía solo `x-signature` y `x-timestamp`; 60/min | `svc_token_gateway_payments` |
 | S24 | Externo | POST | `/api/v1/graphql` | cliente, admin | graphql-gateway `POST /graphql` | JWT; 30/min; límites GraphQL en el servicio | `svc_token_gateway_graphql` |
+| S25 | Externo | POST | `/api/v1/admin/clients` | admin | clients `POST /clients` (marca `registradoPor: admin`) | 20/min | `svc_token_gateway_clients` |
+| S26–S28 | Externo | GET, PATCH | `/api/v1/admin/clients[/{id}]` | admin | clients `/admin/clients[/{id}]` | clients vuelve a exigir rol admin; el bloqueo se propaga a auth | `svc_token_gateway_clients` (+ `svc_token_clients_auth`) |
+| S29–S31 | Externo | POST, GET, PATCH | `/api/v1/users[/{id}]` | admin | auth `/users[/{id}]` | auth vuelve a exigir rol admin; solo perfiles internos | `svc_token_gateway_auth` |
+| S32 | Externo | PATCH | `/api/v1/products/{id}/stock` | admin, dueno | inventory `PATCH /products/{id}/stock` | inventory revisa el rol | `svc_token_gateway_inventory` |
+| S33, S34 | Externo | GET, POST | `/api/v1/orders/{id}/boleta[/resend]` | cliente (propia), admin, cajero, dueno | orders | HTML de la boleta con CSP `default-src 'none'` | `svc_token_gateway_orders` |
+| S35 | Externo | GET | `/api/v1/reports/sales` | dueno, admin | orders `GET /reports/sales` | 30/min; período máx. 1 año | `svc_token_gateway_orders` |
+| S36, S37 | Externo | GET | `/api/v1/dispatch/orders[/{id}/print]` | despacho, admin | orders | HTML con CSP restrictiva | `svc_token_gateway_orders` |
+| — | Interno | GET | *(no publicada)* | orders | clients `GET /internal/clients/{id}` | contacto para la boleta y la orden de despacho | `svc_token_orders_clients` |
+| — | Interno | POST | *(no publicada)* | solo clients | auth `POST /internal/credentials/{id}/estado` | bloquear o reactivar clientes | `svc_token_clients_auth` |
 | — | Interno | GET | *(no publicada)* | solo gateway | auth `GET /internal/tokens/{jti}` | consulta de revocación en cada ruta protegida | `svc_token_gateway_auth` |
 | — | Interno | POST/DELETE | *(no publicada)* | solo clients | auth `/internal/credentials...` | crear, activar y compensar credenciales | `svc_token_clients_auth` |
 | S06/S07 | Interno | POST/DELETE | *(no publicada)* | solo orders | inventory `/products/{id}/reservations[/{pedidoId}]` | idempotente por pedido | `svc_token_orders_inventory` |

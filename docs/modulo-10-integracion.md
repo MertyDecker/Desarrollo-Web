@@ -58,8 +58,8 @@ Solo el gateway publica un puerto (`127.0.0.1:8080`); los servicios y las 5 base
 
 | Comando | Qué ejecuta | Necesita el backend corriendo | Resultado de esta entrega |
 |---|---|---|---|
-| `npm run pruebas` | Pruebas automatizadas de los 7 servicios (contratos, reglas, permisos) | No | **87/87** aprobadas |
-| `npm run seguridad` | 51 pruebas de integración y ataque contra el backend real | Sí | **51/51** — [`evidencias/resultado-pruebas.md`](evidencias/resultado-pruebas.md) |
+| `npm run pruebas` | Pruebas automatizadas de los 7 servicios (contratos, reglas, permisos) | No | **101/101** aprobadas |
+| `npm run seguridad` | 65 pruebas de integración y ataque contra el backend real | Sí | **65/65** — [`evidencias/resultado-pruebas.md`](evidencias/resultado-pruebas.md) |
 | `npm run carga` | Prueba de carga (iniciar con `PRUEBA_CARGA=true`) | Sí | 4/4 escenarios cumplen — [`evidencias/prueba-carga.md`](evidencias/prueba-carga.md) |
 | `npm run pago -- <pagoId> <monto>` | Simula el aviso firmado del proveedor de pagos | Sí | — |
 
@@ -106,13 +106,19 @@ rol `readWrite` solo sobre esa base. Ningún servicio comparte base ni credencia
 | R05 Carrito → pedido con totales del servidor | P03 Carrito | S16 · orders + inventory + clients | P19–P22, P25, P26 | ✅ | P19–P26 |
 | R05 Reintento sin duplicar | P03 | S16 (Idempotency-Key) | P20; `orders/test` | ✅ | P20 |
 | R05 Recuperación de stock | P03, P05 | S06, S07, S19 | P25–P27; `inventory/test/reservations.test.js` | ✅ | P25–P27 |
-| R06 Envío gratis ≤ 3 km y empaque $1.200 | P03 | S16 · orders | P19 (Providencia: envío 0), P25 (Maipú: $2.990) | ✅ | P19, P25 |
+| R06 Despacho gratis solo dentro de 3 km (local en Maipú) y empaque $1.200 | P03 | S16 · orders | P19, P25 (Maipú: envío 0), P52 (Providencia: 422) | ✅ | P19, P25, P52 |
 | R07 Pago; solo el servidor decide que está pagado | P03 Pagar | S21–S23 · payments + orders | P28–P36; `payments/test` | ✅ | P28–P36 |
 | R07 Pagos duplicados | P03 | S21, S23 | P34, P35 | ✅ | P34, P35 |
 | R08 Mis pedidos, solo propios | P05 | S17, S18 · orders | P23, P24 | ✅ | P23, P24 |
 | R08 Resumen agregado | P05 | S24 · graphql-gateway | P40–P45; fallas paso 3 | ✅ | P40–P45, fallas-dependencias |
 | R08 Estados del pedido (cocina/despacho) | P06 Admin | S20 · orders | P37–P39 | ✅ | P37–P39 |
 | R09 Administrar productos | P06 Admin | S03–S05 · inventory | P15–P18; `inventory/test` | ✅ | P15–P18 |
+| R10 Anular compra con motivo | P05 | S19, S20 · orders | P27, P53, P60 | ✅ | P27, P53, P60 |
+| R11 Venta en caja virtual y boleta por correo | P03, P05 | S33, S34 · orders + clients | P56, P57 | ✅ | P56, P57 |
+| R12 Reporte de ventas por período | P06 | S35 · orders | P58 | ✅ | P58 |
+| R13 Mantenedores y perfiles | P06 | S25–S31 · clients + auth | P54, P55, P63, P64, P65 | ✅ | P54–P55, P63–P65 |
+| R14 Órdenes de despacho en orden de llegada | P06 | S36, S37 · orders | P59, P60 | ✅ | P59, P60 |
+| R09 Disponibilidad y ofertas | P01, P06 | S32 · inventory; S16 | P61, P62 | ✅ | P61, P62 |
 | Seguridad: acceso directo y rutas internas | — | Red privada + tokens de servicio | P46, P47 | ✅ | P46, P47 |
 | Indisponibilidad de dependencias | — | Gateway, orders, graphql | Ejecución con servicios congelados | ✅ | fallas-dependencias |
 | Carga | P01, P03, P05 | Todos | `npm run carga` | ✅ | prueba-carga |
