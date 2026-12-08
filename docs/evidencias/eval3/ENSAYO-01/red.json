@@ -1,0 +1,3211 @@
+[
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE01",
+    "hora": "2026-12-08T06:01:23.370Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-c519a7a25e87ed69",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE02",
+    "hora": "2026-12-08T06:01:29.274Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 504,
+    "requestId": "web-1a510884ca7ce5d2",
+    "envio": null,
+    "respuesta": {
+      "error": "El servicio tardó demasiado en responder"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE02",
+    "hora": "2026-12-08T06:01:29.815Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-feeedb36e1ac7c86",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE04",
+    "hora": "2026-12-08T06:01:32.410Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/clients",
+    "status": 201,
+    "requestId": "web-41f5c9e7dbd7e14f",
+    "envio": {
+      "run": "17883234-4",
+      "nombre": "Andrea Prueba",
+      "direccion": "Av. Pajaritos 2100",
+      "comuna": "Maipú",
+      "provincia": "Santiago",
+      "region": "Metropolitana",
+      "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+      "telefono": "+56 9 8765 4321",
+      "password": "***"
+    },
+    "respuesta": {
+      "id": "6b179d3c143083f30fba9888",
+      "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+      "estado": "pendiente_validacion"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE04",
+    "hora": "2026-12-08T06:01:32.604Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/clients/verify-email",
+    "status": 400,
+    "requestId": "web-8a2e0375c89c9120",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+      "codigo": "000000"
+    },
+    "respuesta": {
+      "error": "Código inválido o vencido"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE04",
+    "hora": "2026-12-08T06:01:33.125Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/clients/verify-email",
+    "status": 200,
+    "requestId": "web-885d03b68550e300",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+      "codigo": "283854"
+    },
+    "respuesta": {
+      "id": "6b179d3c143083f30fba9888",
+      "estado": "activo"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE05",
+    "hora": "2026-12-08T06:01:35.058Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 401,
+    "requestId": "web-013726694a00e649",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": {
+      "error": "Correo o contraseña incorrectos"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE05",
+    "hora": "2026-12-08T06:01:35.269Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "requestId": "web-e974787cd04dd48c",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE05",
+    "hora": "2026-12-08T06:01:35.444Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-ae49c6f18c2790fb",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE08",
+    "hora": "2026-12-08T06:01:36.321Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-51cbbcff6d74610a",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE08",
+    "hora": "2026-12-08T06:01:36.718Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me/addresses",
+    "status": 200,
+    "requestId": "web-415ffbb21d19584e",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+        "direccion": "Av. Pajaritos 2100",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE08",
+    "hora": "2026-12-08T06:01:36.859Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders",
+    "status": 201,
+    "requestId": "web-1a4009d697bc2717",
+    "envio": {
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c9",
+          "cantidad": 1
+        },
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c1",
+          "cantidad": 1
+        }
+      ],
+      "direccionId": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519"
+    },
+    "respuesta": {
+      "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+      "estado": "pendiente_pago",
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c9",
+          "nombre": "California Roll",
+          "precioUnitario": 5990,
+          "cantidad": 1,
+          "subtotal": 5990
+        },
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c1",
+          "nombre": "Dragon Roll",
+          "precioUnitario": 8990,
+          "cantidad": 1,
+          "subtotal": 8990
+        }
+      ],
+      "direccion": {
+        "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+        "direccion": "Av. Pajaritos 2100",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      },
+      "subtotal": 14980,
+      "envio": 0,
+      "empaque": 1200,
+      "total": 16180,
+      "pagoId": null,
+      "venta": null,
+      "boleta": null,
+      "anulacion": null,
+      "creadoEn": "2026-12-08T06:01:36.839Z",
+      "historial": [
+        {
+          "estado": "pendiente_pago",
+          "fecha": "2026-12-08T06:01:36.839Z",
+          "por": "cliente"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE09",
+    "hora": "2026-12-08T06:01:37.632Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/3dd1494d-5734-4959-a4bb-836c0233324d/payments",
+    "status": 201,
+    "requestId": "web-2fdf3f25fb421ed9",
+    "envio": {
+      "medio": "webpay"
+    },
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE09",
+    "hora": "2026-12-08T06:01:38.009Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/orders/3dd1494d-5734-4959-a4bb-836c0233324d",
+    "status": 200,
+    "requestId": "web-4460b94f8dbc8654",
+    "envio": null,
+    "respuesta": {
+      "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+      "estado": "pagado",
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c9",
+          "nombre": "California Roll",
+          "precioUnitario": 5990,
+          "cantidad": 1,
+          "subtotal": 5990
+        },
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c1",
+          "nombre": "Dragon Roll",
+          "precioUnitario": 8990,
+          "cantidad": 1,
+          "subtotal": 8990
+        }
+      ],
+      "direccion": {
+        "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+        "direccion": "Av. Pajaritos 2100",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      },
+      "subtotal": 14980,
+      "envio": 0,
+      "empaque": 1200,
+      "total": 16180,
+      "pagoId": "303c1ba3-a5af-429d-9262-54036e713536",
+      "venta": {
+        "caja": "CAJA-WEB-01",
+        "cajero": "cajero-virtual",
+        "fecha": "2026-12-08T06:01:37.794Z"
+      },
+      "boleta": {
+        "folio": 1,
+        "estado": "emitida",
+        "emitidaEn": "2026-12-08T06:01:37.800Z"
+      },
+      "anulacion": null,
+      "creadoEn": "2026-12-08T06:01:36.839Z",
+      "historial": [
+        {
+          "estado": "pendiente_pago",
+          "fecha": "2026-12-08T06:01:36.839Z",
+          "por": "cliente"
+        },
+        {
+          "estado": "pagado",
+          "fecha": "2026-12-08T06:01:37.794Z",
+          "por": "payments"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE10",
+    "hora": "2026-12-08T06:01:38.740Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-da221f3342e6add1",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE10",
+    "hora": "2026-12-08T06:01:39.094Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me/addresses",
+    "status": 200,
+    "requestId": "web-7164064ec604c7a1",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+        "direccion": "Av. Pajaritos 2100",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE10",
+    "hora": "2026-12-08T06:01:39.239Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders",
+    "status": 201,
+    "requestId": "web-32e9c936a0711306",
+    "envio": {
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c7",
+          "cantidad": 1
+        }
+      ],
+      "direccionId": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519"
+    },
+    "respuesta": {
+      "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+      "estado": "pendiente_pago",
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c7",
+          "nombre": "Rainbow Roll",
+          "precioUnitario": 9490,
+          "cantidad": 1,
+          "subtotal": 9490
+        }
+      ],
+      "direccion": {
+        "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+        "direccion": "Av. Pajaritos 2100",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      },
+      "subtotal": 9490,
+      "envio": 0,
+      "empaque": 1200,
+      "total": 10690,
+      "pagoId": null,
+      "venta": null,
+      "boleta": null,
+      "anulacion": null,
+      "creadoEn": "2026-12-08T06:01:39.222Z",
+      "historial": [
+        {
+          "estado": "pendiente_pago",
+          "fecha": "2026-12-08T06:01:39.222Z",
+          "por": "cliente"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE10",
+    "hora": "2026-12-08T06:01:39.402Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/a3e88d86-e4c3-44c8-bef7-c53636bea91b/payments",
+    "status": 201,
+    "requestId": "web-8c58fdde9ed76b50",
+    "envio": {
+      "medio": "webpay"
+    },
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE10",
+    "hora": "2026-12-08T06:01:39.748Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/orders/a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+    "status": 200,
+    "requestId": "web-140862422d7a08f8",
+    "envio": null,
+    "respuesta": {
+      "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+      "estado": "pendiente_pago",
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c7",
+          "nombre": "Rainbow Roll",
+          "precioUnitario": 9490,
+          "cantidad": 1,
+          "subtotal": 9490
+        }
+      ],
+      "direccion": {
+        "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+        "direccion": "Av. Pajaritos 2100",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      },
+      "subtotal": 9490,
+      "envio": 0,
+      "empaque": 1200,
+      "total": 10690,
+      "pagoId": null,
+      "venta": null,
+      "boleta": null,
+      "anulacion": null,
+      "creadoEn": "2026-12-08T06:01:39.222Z",
+      "historial": [
+        {
+          "estado": "pendiente_pago",
+          "fecha": "2026-12-08T06:01:39.222Z",
+          "por": "cliente"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE10",
+    "hora": "2026-12-08T06:01:39.929Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/a3e88d86-e4c3-44c8-bef7-c53636bea91b/cancel",
+    "status": 200,
+    "requestId": "web-bee3afd43bdfae62",
+    "envio": {
+      "motivo": "Me equivoqué de producto"
+    },
+    "respuesta": {
+      "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+      "estado": "cancelado",
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c7",
+          "nombre": "Rainbow Roll",
+          "precioUnitario": 9490,
+          "cantidad": 1,
+          "subtotal": 9490
+        }
+      ],
+      "direccion": {
+        "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+        "direccion": "Av. Pajaritos 2100",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      },
+      "subtotal": 9490,
+      "envio": 0,
+      "empaque": 1200,
+      "total": 10690,
+      "pagoId": null,
+      "venta": null,
+      "boleta": null,
+      "anulacion": {
+        "motivo": "Me equivoqué de producto",
+        "por": "cliente",
+        "fecha": "2026-12-08T06:01:39.905Z",
+        "reembolso": "no_aplica"
+      },
+      "creadoEn": "2026-12-08T06:01:39.222Z",
+      "historial": [
+        {
+          "estado": "pendiente_pago",
+          "fecha": "2026-12-08T06:01:39.222Z",
+          "por": "cliente"
+        },
+        {
+          "estado": "cancelado",
+          "fecha": "2026-12-08T06:01:39.905Z",
+          "por": "cliente",
+          "motivo": "Me equivoqué de producto"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE07",
+    "hora": "2026-12-08T06:01:41.174Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/clients",
+    "status": 201,
+    "requestId": "web-5874f285122f4043",
+    "envio": {
+      "run": "18992421-6",
+      "nombre": "Bruno Prueba",
+      "direccion": "Av. Providencia 1234",
+      "comuna": "Providencia",
+      "provincia": "Santiago",
+      "region": "Metropolitana",
+      "correo": "e2e-prueba-escritorio-b-0bcb1d@correo-prueba.cl",
+      "telefono": "+56 9 1111 2222",
+      "password": "***"
+    },
+    "respuesta": {
+      "id": "6b179d45143083f30fba9889",
+      "correo": "e2e-prueba-escritorio-b-0bcb1d@correo-prueba.cl",
+      "estado": "pendiente_validacion"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE07",
+    "hora": "2026-12-08T06:01:41.554Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/clients/verify-email",
+    "status": 200,
+    "requestId": "web-dae81b7c4afd7ce6",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-b-0bcb1d@correo-prueba.cl",
+      "codigo": "535089"
+    },
+    "respuesta": {
+      "id": "6b179d45143083f30fba9889",
+      "estado": "activo"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE07",
+    "hora": "2026-12-08T06:01:43.077Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "requestId": "web-0f3f7059c2f6b4bb",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-b-0bcb1d@correo-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE07",
+    "hora": "2026-12-08T06:01:43.246Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-497fc360dd5ac98c",
+    "envio": null,
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE07",
+    "hora": "2026-12-08T06:01:43.299Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-1671cafa3d573005",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE07",
+    "hora": "2026-12-08T06:01:43.555Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me/addresses",
+    "status": 200,
+    "requestId": "web-57e261bdc34312b7",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "7b33c24b-8ffd-45b6-ba49-a2138ea5c52e",
+        "direccion": "Av. Providencia 1234",
+        "comuna": "Providencia",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE07",
+    "hora": "2026-12-08T06:01:43.625Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders",
+    "status": 422,
+    "requestId": "web-535d01adc36d4d4c",
+    "envio": {
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c9",
+          "cantidad": 1
+        }
+      ],
+      "direccionId": "7b33c24b-8ffd-45b6-ba49-a2138ea5c52e"
+    },
+    "respuesta": {
+      "error": "La dirección está fuera de la zona de despacho (3 km del local en Maipú)"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE11",
+    "hora": "2026-12-08T06:01:44.407Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 200,
+    "requestId": "web-4d55a9ff7e114c8a",
+    "envio": {
+      "query": "query MisPedidos($limite: Int, $desde: Int) {\n  misPedidos(limite: $limite, desde: $desde) {\n    id estado subtotal envio empaque total creadoEn\n    direccion { direccion comuna region }\n    items { cantidad precioUnitario subtotal nombreAlComprar producto { id nombre categoria disponible } }\n    cliente { nombre correo telefono }\n  }\n}",
+      "variables": {
+        "limite": 10,
+        "desde": 0
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+            "estado": "cancelado",
+            "subtotal": 9490,
+            "envio": 0,
+            "empaque": 1200,
+            "total": 10690,
+            "creadoEn": "2026-12-08T06:01:39.222Z",
+            "direccion": {
+              "direccion": "Av. Pajaritos 2100",
+              "comuna": "Maipú",
+              "region": "Metropolitana"
+            },
+            "items": [
+              {
+                "cantidad": 1,
+                "precioUnitario": 9490,
+                "subtotal": 9490,
+                "nombreAlComprar": "Rainbow Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c7",
+                  "nombre": "Rainbow Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              }
+            ],
+            "cliente": {
+              "nombre": "Andrea Prueba",
+              "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+              "telefono": "+56 9 8765 4321"
+            }
+          },
+          {
+            "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+            "estado": "pagado",
+            "subtotal": 14980,
+            "envio": 0,
+            "empaque": 1200,
+            "total": 16180,
+            "creadoEn": "2026-12-08T06:01:36.839Z",
+            "direccion": {
+              "direccion": "Av. Pajaritos 2100",
+              "comuna": "Maipú",
+              "region": "Metropolitana"
+            },
+            "items": [
+              {
+                "cantidad": 1,
+                "precioUnitario": 5990,
+                "subtotal": 5990,
+                "nombreAlComprar": "California Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c9",
+                  "nombre": "California Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              },
+              {
+                "cantidad": 1,
+                "precioUnitario": 8990,
+                "subtotal": 8990,
+                "nombreAlComprar": "Dragon Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c1",
+                  "nombre": "Dragon Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              }
+            ],
+            "cliente": {
+              "nombre": "Andrea Prueba",
+              "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+              "telefono": "+56 9 8765 4321"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE12",
+    "hora": "2026-12-08T06:01:56.989Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 200,
+    "requestId": "web-2f4b03516ad8cd26",
+    "envio": {
+      "query": "query MisPedidos($limite: Int, $desde: Int) {\n  misPedidos(limite: $limite, desde: $desde) {\n    id estado subtotal envio empaque total creadoEn\n    direccion { direccion comuna region }\n    items { cantidad precioUnitario subtotal nombreAlComprar producto { id nombre categoria disponible } }\n    cliente { nombre correo telefono }\n  }\n}",
+      "variables": {
+        "limite": 10,
+        "desde": 0
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+            "estado": "cancelado",
+            "subtotal": 9490,
+            "envio": 0,
+            "empaque": 1200,
+            "total": 10690,
+            "creadoEn": "2026-12-08T06:01:39.222Z",
+            "direccion": {
+              "direccion": "Av. Pajaritos 2100",
+              "comuna": "Maipú",
+              "region": "Metropolitana"
+            },
+            "items": [
+              {
+                "cantidad": 1,
+                "precioUnitario": 9490,
+                "subtotal": 9490,
+                "nombreAlComprar": "Rainbow Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c7",
+                  "nombre": "Rainbow Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              }
+            ],
+            "cliente": null
+          },
+          {
+            "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+            "estado": "pagado",
+            "subtotal": 14980,
+            "envio": 0,
+            "empaque": 1200,
+            "total": 16180,
+            "creadoEn": "2026-12-08T06:01:36.839Z",
+            "direccion": {
+              "direccion": "Av. Pajaritos 2100",
+              "comuna": "Maipú",
+              "region": "Metropolitana"
+            },
+            "items": [
+              {
+                "cantidad": 1,
+                "precioUnitario": 5990,
+                "subtotal": 5990,
+                "nombreAlComprar": "California Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c9",
+                  "nombre": "California Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              },
+              {
+                "cantidad": 1,
+                "precioUnitario": 8990,
+                "subtotal": 8990,
+                "nombreAlComprar": "Dragon Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c1",
+                  "nombre": "Dragon Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              }
+            ],
+            "cliente": null
+          }
+        ]
+      },
+      "errors": [
+        {
+          "message": "Clientes no disponible: los datos de contacto no se pudieron obtener.",
+          "path": [
+            "misPedidos",
+            0,
+            "cliente"
+          ],
+          "extensions": {
+            "code": "DEPENDENCIA_NO_DISPONIBLE"
+          }
+        },
+        {
+          "message": "Clientes no disponible: los datos de contacto no se pudieron obtener.",
+          "path": [
+            "misPedidos",
+            1,
+            "cliente"
+          ],
+          "extensions": {
+            "code": "DEPENDENCIA_NO_DISPONIBLE"
+          }
+        }
+      ],
+      "extensions": {
+        "parcial": true
+      }
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE12",
+    "hora": "2026-12-08T06:01:57.501Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 200,
+    "requestId": "web-baf89f8dd67ef6b4",
+    "envio": {
+      "query": "query MisPedidos($limite: Int, $desde: Int) {\n  misPedidos(limite: $limite, desde: $desde) {\n    id estado subtotal envio empaque total creadoEn\n    direccion { direccion comuna region }\n    items { cantidad precioUnitario subtotal nombreAlComprar producto { id nombre categoria disponible } }\n    cliente { nombre correo telefono }\n  }\n}",
+      "variables": {
+        "limite": 10,
+        "desde": 0
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+            "estado": "cancelado",
+            "subtotal": 9490,
+            "envio": 0,
+            "empaque": 1200,
+            "total": 10690,
+            "creadoEn": "2026-12-08T06:01:39.222Z",
+            "direccion": {
+              "direccion": "Av. Pajaritos 2100",
+              "comuna": "Maipú",
+              "region": "Metropolitana"
+            },
+            "items": [
+              {
+                "cantidad": 1,
+                "precioUnitario": 9490,
+                "subtotal": 9490,
+                "nombreAlComprar": "Rainbow Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c7",
+                  "nombre": "Rainbow Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              }
+            ],
+            "cliente": {
+              "nombre": "Andrea Prueba",
+              "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+              "telefono": "+56 9 8765 4321"
+            }
+          },
+          {
+            "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+            "estado": "pagado",
+            "subtotal": 14980,
+            "envio": 0,
+            "empaque": 1200,
+            "total": 16180,
+            "creadoEn": "2026-12-08T06:01:36.839Z",
+            "direccion": {
+              "direccion": "Av. Pajaritos 2100",
+              "comuna": "Maipú",
+              "region": "Metropolitana"
+            },
+            "items": [
+              {
+                "cantidad": 1,
+                "precioUnitario": 5990,
+                "subtotal": 5990,
+                "nombreAlComprar": "California Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c9",
+                  "nombre": "California Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              },
+              {
+                "cantidad": 1,
+                "precioUnitario": 8990,
+                "subtotal": 8990,
+                "nombreAlComprar": "Dragon Roll",
+                "producto": {
+                  "id": "6b179c0f74ba2fd9a151f6c1",
+                  "nombre": "Dragon Roll",
+                  "categoria": "rolls",
+                  "disponible": true
+                }
+              }
+            ],
+            "cliente": {
+              "nombre": "Andrea Prueba",
+              "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+              "telefono": "+56 9 8765 4321"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE13",
+    "hora": "2026-12-08T06:01:58.035Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/orders/",
+    "status": 400,
+    "requestId": "web-e2e-a9cd163b4f06",
+    "envio": null,
+    "respuesta": {
+      "error": "Solicitud inválida",
+      "detalle": "params/id must match pattern \"^[0-9a-f-]{36}$\""
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente B",
+    "ficha": "PE13",
+    "hora": "2026-12-08T06:01:58.047Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 200,
+    "requestId": "web-e2e-5d8a1aa6a700",
+    "envio": {
+      "query": "query($id: ID!){ resumenPedido(id: $id){ id total cliente { nombre } } }",
+      "variables": {
+        "id": ""
+      }
+    },
+    "respuesta": {
+      "data": {
+        "resumenPedido": null
+      },
+      "errors": [
+        {
+          "message": "Identificador inválido.",
+          "path": [
+            "resumenPedido"
+          ],
+          "extensions": {
+            "code": "ENTRADA_INVALIDA"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE19",
+    "hora": "2026-12-08T06:01:58.551Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 400,
+    "requestId": "web-e2e-300ae7313e4d",
+    "envio": {
+      "query": "{ misPedidos(limite: 20) { c0: total c1: total c2: total c3: total c4: total c5: total c6: total c7: total c8: total c9: total c10: total c11: total c12: total c13: total c14: total c15: total c16: total c17: total c18: total c19: total c20: total c21: total c22: total c23: total c24: total c25: total c26: total c27: total c28: total c29: total c30: total c31: total c32: total c33: total c34: total c35: total c36: total c37: total c38: total c39: total c40: total c41: total c42: total c43: total c44: total c45: total c46: total c47: total c48: total c49: total c50: total c51: total c52: total c53: total c54: total c55: total c56: total c57: total c58: total c59: total c60: total c61: total c62: total c63: total c64: total c65: total c66: total c67: total c68: total c69: total c70: total c71: total c72: total c73: total c74: total c75: total c76: total c77: total c78: total c79: total c80: total c81: total c82: total c83: total c84: total c85: total c86: total c87: total c88: total c89: total c90: total c91: total c92: total c93: total c94: total c95: total c96: total c97: total c98: total c99: total c100: total c101: total c102: total c103: total c104: total c105: total c106: total c107: total c108: total c109: total c110: total c111: total c112: total c113: total c114: total c115: total c116: total c117: total c118: total c119: total c120: total c121: total c122: total c123: total c124: total c125: total c126: total c127: total c128: total c129: total } }"
+    },
+    "respuesta": {
+      "errors": [
+        {
+          "message": "La consulta supera el costo máximo (120 campos).",
+          "extensions": {
+            "code": "LIMITE_COSTO"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE15",
+    "hora": "2026-12-08T06:01:59.634Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-41b510f783139adf",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE15",
+    "hora": "2026-12-08T06:01:59.910Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/users",
+    "status": 403,
+    "requestId": "web-e2e-ae4098aa1af2",
+    "envio": null,
+    "respuesta": {
+      "error": "Acceso denegado"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE15",
+    "hora": "2026-12-08T06:01:59.920Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/products",
+    "status": 403,
+    "requestId": "web-e2e-9da49e5bad6b",
+    "envio": {
+      "nombre": "Hack",
+      "precio": 1,
+      "stock": 1,
+      "categoria": "rolls"
+    },
+    "respuesta": {
+      "error": "Acceso denegado"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE06",
+    "hora": "2026-12-08T06:02:01.128Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me",
+    "status": 401,
+    "requestId": "web-0d925d5209e0686e",
+    "envio": null,
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE06",
+    "hora": "2026-12-08T06:02:01.471Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "requestId": "web-5509fea3f8cddcdf",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": {
+      "token": "***",
+      "tipo": "Bearer",
+      "expiraEn": 900,
+      "rol": "cliente"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE06",
+    "hora": "2026-12-08T06:02:01.629Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me",
+    "status": 200,
+    "requestId": "web-06e6412123384255",
+    "envio": null,
+    "respuesta": {
+      "id": "6b179d3c143083f30fba9888",
+      "run": "17883234-4",
+      "nombre": "Andrea Prueba",
+      "correo": "e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl",
+      "telefono": "+56 9 8765 4321",
+      "estado": "activo",
+      "direcciones": [
+        {
+          "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+          "direccion": "Av. Pajaritos 2100",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente A",
+    "ficha": "PE06",
+    "hora": "2026-12-08T06:02:01.645Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me/addresses",
+    "status": 200,
+    "requestId": "web-00c1fd7ad3472dab",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+        "direccion": "Av. Pajaritos 2100",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:02.309Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "requestId": "web-e73fc561fe8f37f5",
+    "envio": {
+      "correo": "admin@fukusuke.cl",
+      "password": "***"
+    },
+    "respuesta": {
+      "token": "***",
+      "tipo": "Bearer",
+      "expiraEn": 900,
+      "rol": "admin"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:02.525Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/orders?limit=50",
+    "status": 200,
+    "requestId": "web-254a8b48840ec9ab",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+        "estado": "cancelado",
+        "items": [
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c7",
+            "nombre": "Rainbow Roll",
+            "precioUnitario": 9490,
+            "cantidad": 1,
+            "subtotal": 9490
+          }
+        ],
+        "direccion": {
+          "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+          "direccion": "Av. Pajaritos 2100",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        },
+        "subtotal": 9490,
+        "envio": 0,
+        "empaque": 1200,
+        "total": 10690,
+        "pagoId": null,
+        "venta": null,
+        "boleta": null,
+        "anulacion": {
+          "motivo": "Me equivoqué de producto",
+          "por": "cliente",
+          "fecha": "2026-12-08T06:01:39.905Z",
+          "reembolso": "no_aplica"
+        },
+        "creadoEn": "2026-12-08T06:01:39.222Z",
+        "historial": [
+          {
+            "estado": "pendiente_pago",
+            "fecha": "2026-12-08T06:01:39.222Z",
+            "por": "cliente"
+          },
+          {
+            "estado": "cancelado",
+            "fecha": "2026-12-08T06:01:39.905Z",
+            "por": "cliente",
+            "motivo": "Me equivoqué de producto"
+          }
+        ],
+        "clienteId": "6b179d3c143083f30fba9888"
+      },
+      {
+        "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+        "estado": "pagado",
+        "items": [
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c9",
+            "nombre": "California Roll",
+            "precioUnitario": 5990,
+            "cantidad": 1,
+            "subtotal": 5990
+          },
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c1",
+            "nombre": "Dragon Roll",
+            "precioUnitario": 8990,
+            "cantidad": 1,
+            "subtotal": 8990
+          }
+        ],
+        "direccion": {
+          "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+          "direccion": "Av. Pajaritos 2100",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        },
+        "subtotal": 14980,
+        "envio": 0,
+        "empaque": 1200,
+        "total": 16180,
+        "pagoId": "303c1ba3-a5af-429d-9262-54036e713536",
+        "venta": {
+          "caja": "CAJA-WEB-01",
+          "cajero": "cajero-virtual",
+          "fecha": "2026-12-08T06:01:37.794Z"
+        },
+        "boleta": {
+          "folio": 1,
+          "estado": "emitida",
+          "emitidaEn": "2026-12-08T06:01:37.800Z"
+        },
+        "anulacion": null,
+        "creadoEn": "2026-12-08T06:01:36.839Z",
+        "historial": [
+          {
+            "estado": "pendiente_pago",
+            "fecha": "2026-12-08T06:01:36.839Z",
+            "por": "cliente"
+          },
+          {
+            "estado": "pagado",
+            "fecha": "2026-12-08T06:01:37.794Z",
+            "por": "payments"
+          }
+        ],
+        "clienteId": "6b179d3c143083f30fba9888"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:02.705Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/products",
+    "status": 200,
+    "requestId": "web-e1b957d6653c9406",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 49,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 29,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 20,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true,
+        "stock": 40,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 25,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 22,
+        "activo": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:02.844Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/products",
+    "status": 201,
+    "requestId": "web-71803a6d7a03467f",
+    "envio": {
+      "nombre": "Gyozas PRUEBA escritorio",
+      "descripcion": "5 unidades, creadas por la prueba E2E",
+      "categoria": "entradas",
+      "precio": 4500,
+      "stock": 12,
+      "precioOferta": 3990
+    },
+    "respuesta": {
+      "id": "6b179d5a69fa3596c4f05ec1",
+      "nombre": "Gyozas PRUEBA escritorio",
+      "descripcion": "5 unidades, creadas por la prueba E2E",
+      "precio": 4500,
+      "precioOferta": 3990,
+      "enOferta": true,
+      "categoria": "entradas",
+      "imagen": null,
+      "disponible": true,
+      "stock": 12,
+      "activo": true
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:02.857Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/products",
+    "status": 200,
+    "requestId": "web-c4b4b5a250a3721f",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 49,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 29,
+        "activo": true
+      },
+      {
+        "id": "6b179d5a69fa3596c4f05ec1",
+        "nombre": "Gyozas PRUEBA escritorio",
+        "descripcion": "5 unidades, creadas por la prueba E2E",
+        "precio": 4500,
+        "precioOferta": 3990,
+        "enOferta": true,
+        "categoria": "entradas",
+        "imagen": null,
+        "disponible": true,
+        "stock": 12,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 20,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true,
+        "stock": 40,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 25,
+        "activo": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true,
+        "stock": 22,
+        "activo": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "visitante",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:03.437Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-700b817173073906",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179d5a69fa3596c4f05ec1",
+        "nombre": "Gyozas PRUEBA escritorio",
+        "descripcion": "5 unidades, creadas por la prueba E2E",
+        "precio": 4500,
+        "precioOferta": 3990,
+        "enOferta": true,
+        "categoria": "entradas",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "visitante",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:03.519Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products?oferta=true",
+    "status": 200,
+    "requestId": "web-b2e85add4b7bca58",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179d5a69fa3596c4f05ec1",
+        "nombre": "Gyozas PRUEBA escritorio",
+        "descripcion": "5 unidades, creadas por la prueba E2E",
+        "precio": 4500,
+        "precioOferta": 3990,
+        "enOferta": true,
+        "categoria": "entradas",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:03.754Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/users",
+    "status": 200,
+    "requestId": "web-fc530269d7d5b9f6",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "admin-1",
+        "nombre": null,
+        "correo": "admin@fukusuke.cl",
+        "rol": "admin",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T05:56:30.956Z"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:03.872Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/users",
+    "status": 201,
+    "requestId": "web-f8852e0678c3a323",
+    "envio": {
+      "nombre": "Dueña E2E",
+      "correo": "dueno.prueba.0bcb1d@fukusuke-prueba.cl",
+      "rol": "dueno",
+      "password": "***"
+    },
+    "respuesta": {
+      "id": "usr-a04f4876-38c3-4a11-85f3-a3406e63028d",
+      "nombre": "Dueña E2E",
+      "correo": "dueno.prueba.0bcb1d@fukusuke-prueba.cl",
+      "rol": "dueno",
+      "estado": "activo",
+      "creadoEn": null
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:03.882Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/users",
+    "status": 200,
+    "requestId": "web-5f0301ba561c148b",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "admin-1",
+        "nombre": null,
+        "correo": "admin@fukusuke.cl",
+        "rol": "admin",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T05:56:30.956Z"
+      },
+      {
+        "id": "usr-a04f4876-38c3-4a11-85f3-a3406e63028d",
+        "nombre": "Dueña E2E",
+        "correo": "dueno.prueba.0bcb1d@fukusuke-prueba.cl",
+        "rol": "dueno",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T06:02:03.865Z"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:04.041Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/users",
+    "status": 201,
+    "requestId": "web-63aeb506dbc83994",
+    "envio": {
+      "nombre": "Cajero E2E",
+      "correo": "cajero.prueba.0bcb1d@fukusuke-prueba.cl",
+      "rol": "cajero",
+      "password": "***"
+    },
+    "respuesta": {
+      "id": "usr-86bf3616-6493-4196-a3a5-33891943845c",
+      "nombre": "Cajero E2E",
+      "correo": "cajero.prueba.0bcb1d@fukusuke-prueba.cl",
+      "rol": "cajero",
+      "estado": "activo",
+      "creadoEn": null
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:04.051Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/users",
+    "status": 200,
+    "requestId": "web-f57d95ee2bb2e341",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "admin-1",
+        "nombre": null,
+        "correo": "admin@fukusuke.cl",
+        "rol": "admin",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T05:56:30.956Z"
+      },
+      {
+        "id": "usr-a04f4876-38c3-4a11-85f3-a3406e63028d",
+        "nombre": "Dueña E2E",
+        "correo": "dueno.prueba.0bcb1d@fukusuke-prueba.cl",
+        "rol": "dueno",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T06:02:03.865Z"
+      },
+      {
+        "id": "usr-86bf3616-6493-4196-a3a5-33891943845c",
+        "nombre": "Cajero E2E",
+        "correo": "cajero.prueba.0bcb1d@fukusuke-prueba.cl",
+        "rol": "cajero",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T06:02:04.031Z"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:04.197Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/users",
+    "status": 201,
+    "requestId": "web-f14cfa774cc9bd52",
+    "envio": {
+      "nombre": "Despacho E2E",
+      "correo": "despacho.prueba.0bcb1d@fukusuke-prueba.cl",
+      "rol": "despacho",
+      "password": "***"
+    },
+    "respuesta": {
+      "id": "usr-fc2757d3-3f1b-4844-b93d-fec4fb9dc607",
+      "nombre": "Despacho E2E",
+      "correo": "despacho.prueba.0bcb1d@fukusuke-prueba.cl",
+      "rol": "despacho",
+      "estado": "activo",
+      "creadoEn": null
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "administrador",
+    "ficha": "PE14",
+    "hora": "2026-12-08T06:02:04.207Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/users",
+    "status": 200,
+    "requestId": "web-03e856dbdeec9ea7",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "admin-1",
+        "nombre": null,
+        "correo": "admin@fukusuke.cl",
+        "rol": "admin",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T05:56:30.956Z"
+      },
+      {
+        "id": "usr-a04f4876-38c3-4a11-85f3-a3406e63028d",
+        "nombre": "Dueña E2E",
+        "correo": "dueno.prueba.0bcb1d@fukusuke-prueba.cl",
+        "rol": "dueno",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T06:02:03.865Z"
+      },
+      {
+        "id": "usr-86bf3616-6493-4196-a3a5-33891943845c",
+        "nombre": "Cajero E2E",
+        "correo": "cajero.prueba.0bcb1d@fukusuke-prueba.cl",
+        "rol": "cajero",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T06:02:04.031Z"
+      },
+      {
+        "id": "usr-fc2757d3-3f1b-4844-b93d-fec4fb9dc607",
+        "nombre": "Despacho E2E",
+        "correo": "despacho.prueba.0bcb1d@fukusuke-prueba.cl",
+        "rol": "despacho",
+        "estado": "activo",
+        "creadoEn": "2026-12-08T06:02:04.192Z"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "despacho",
+    "ficha": "PE17",
+    "hora": "2026-12-08T06:02:05.102Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "requestId": "web-9095630845b65a2a",
+    "envio": {
+      "correo": "despacho.prueba.0bcb1d@fukusuke-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "despacho",
+    "ficha": "PE17",
+    "hora": "2026-12-08T06:02:05.264Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/dispatch/orders",
+    "status": 200,
+    "requestId": "web-777ab7fba33904bf",
+    "envio": null,
+    "respuesta": [
+      {
+        "turno": 1,
+        "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+        "estado": "pagado",
+        "items": [
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c9",
+            "nombre": "California Roll",
+            "precioUnitario": 5990,
+            "cantidad": 1,
+            "subtotal": 5990
+          },
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c1",
+            "nombre": "Dragon Roll",
+            "precioUnitario": 8990,
+            "cantidad": 1,
+            "subtotal": 8990
+          }
+        ],
+        "direccion": {
+          "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+          "direccion": "Av. Pajaritos 2100",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        },
+        "subtotal": 14980,
+        "envio": 0,
+        "empaque": 1200,
+        "total": 16180,
+        "pagoId": "303c1ba3-a5af-429d-9262-54036e713536",
+        "venta": {
+          "caja": "CAJA-WEB-01",
+          "cajero": "cajero-virtual",
+          "fecha": "2026-12-08T06:01:37.794Z"
+        },
+        "boleta": {
+          "folio": 1,
+          "estado": "emitida",
+          "emitidaEn": "2026-12-08T06:01:37.800Z"
+        },
+        "anulacion": null,
+        "creadoEn": "2026-12-08T06:01:36.839Z",
+        "historial": [
+          {
+            "estado": "pendiente_pago",
+            "fecha": "2026-12-08T06:01:36.839Z",
+            "por": "cliente"
+          },
+          {
+            "estado": "pagado",
+            "fecha": "2026-12-08T06:01:37.794Z",
+            "por": "payments"
+          }
+        ],
+        "clienteId": "6b179d3c143083f30fba9888"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "dueño",
+    "ficha": "PE16",
+    "hora": "2026-12-08T06:02:36.284Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "requestId": "web-839419daf19fb714",
+    "envio": {
+      "correo": "dueno.prueba.0bcb1d@fukusuke-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": {
+      "token": "***",
+      "tipo": "Bearer",
+      "expiraEn": 900,
+      "rol": "dueno"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "dueño",
+    "ficha": "PE16",
+    "hora": "2026-12-08T06:02:36.477Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/orders?limit=50",
+    "status": 200,
+    "requestId": "web-39c7f4839511014d",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+        "estado": "cancelado",
+        "items": [
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c7",
+            "nombre": "Rainbow Roll",
+            "precioUnitario": 9490,
+            "cantidad": 1,
+            "subtotal": 9490
+          }
+        ],
+        "direccion": {
+          "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+          "direccion": "Av. Pajaritos 2100",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        },
+        "subtotal": 9490,
+        "envio": 0,
+        "empaque": 1200,
+        "total": 10690,
+        "pagoId": null,
+        "venta": null,
+        "boleta": null,
+        "anulacion": {
+          "motivo": "Me equivoqué de producto",
+          "por": "cliente",
+          "fecha": "2026-12-08T06:01:39.905Z",
+          "reembolso": "no_aplica"
+        },
+        "creadoEn": "2026-12-08T06:01:39.222Z",
+        "historial": [
+          {
+            "estado": "pendiente_pago",
+            "fecha": "2026-12-08T06:01:39.222Z",
+            "por": "cliente"
+          },
+          {
+            "estado": "cancelado",
+            "fecha": "2026-12-08T06:01:39.905Z",
+            "por": "cliente",
+            "motivo": "Me equivoqué de producto"
+          }
+        ],
+        "clienteId": "6b179d3c143083f30fba9888"
+      },
+      {
+        "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+        "estado": "pagado",
+        "items": [
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c9",
+            "nombre": "California Roll",
+            "precioUnitario": 5990,
+            "cantidad": 1,
+            "subtotal": 5990
+          },
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c1",
+            "nombre": "Dragon Roll",
+            "precioUnitario": 8990,
+            "cantidad": 1,
+            "subtotal": 8990
+          }
+        ],
+        "direccion": {
+          "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+          "direccion": "Av. Pajaritos 2100",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        },
+        "subtotal": 14980,
+        "envio": 0,
+        "empaque": 1200,
+        "total": 16180,
+        "pagoId": "303c1ba3-a5af-429d-9262-54036e713536",
+        "venta": {
+          "caja": "CAJA-WEB-01",
+          "cajero": "cajero-virtual",
+          "fecha": "2026-12-08T06:01:37.794Z"
+        },
+        "boleta": {
+          "folio": 1,
+          "estado": "emitida",
+          "emitidaEn": "2026-12-08T06:01:37.800Z"
+        },
+        "anulacion": null,
+        "creadoEn": "2026-12-08T06:01:36.839Z",
+        "historial": [
+          {
+            "estado": "pendiente_pago",
+            "fecha": "2026-12-08T06:01:36.839Z",
+            "por": "cliente"
+          },
+          {
+            "estado": "pagado",
+            "fecha": "2026-12-08T06:01:37.794Z",
+            "por": "payments"
+          }
+        ],
+        "clienteId": "6b179d3c143083f30fba9888"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "dueño",
+    "ficha": "PE16",
+    "hora": "2026-12-08T06:02:36.542Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/reports/sales?desde=2026-12-01&hasta=2026-12-08",
+    "status": 200,
+    "requestId": "web-4623ddab44767118",
+    "envio": null,
+    "respuesta": {
+      "desde": "2026-12-01",
+      "hasta": "2026-12-08",
+      "cantidadVentas": 1,
+      "totalVendido": 16180,
+      "neto": 13597,
+      "iva": 2583,
+      "ticketPromedio": 16180,
+      "porDia": [
+        {
+          "fecha": "2026-12-08",
+          "cantidad": 1,
+          "total": 16180
+        }
+      ],
+      "porProducto": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c1",
+          "nombre": "Dragon Roll",
+          "unidades": 1,
+          "total": 8990
+        },
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c9",
+          "nombre": "California Roll",
+          "unidades": 1,
+          "total": 5990
+        }
+      ],
+      "anuladas": {
+        "cantidad": 0,
+        "total": 0
+      }
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cajero",
+    "ficha": "PE16",
+    "hora": "2026-12-08T06:02:36.997Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "requestId": "web-866079f98f126066",
+    "envio": {
+      "correo": "cajero.prueba.0bcb1d@fukusuke-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cajero",
+    "ficha": "PE16",
+    "hora": "2026-12-08T06:02:37.173Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/orders?limit=50",
+    "status": 200,
+    "requestId": "web-2bd4eb375c0833b0",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "a3e88d86-e4c3-44c8-bef7-c53636bea91b",
+        "estado": "cancelado",
+        "items": [
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c7",
+            "nombre": "Rainbow Roll",
+            "precioUnitario": 9490,
+            "cantidad": 1,
+            "subtotal": 9490
+          }
+        ],
+        "direccion": {
+          "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+          "direccion": "Av. Pajaritos 2100",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        },
+        "subtotal": 9490,
+        "envio": 0,
+        "empaque": 1200,
+        "total": 10690,
+        "pagoId": null,
+        "venta": null,
+        "boleta": null,
+        "anulacion": {
+          "motivo": "Me equivoqué de producto",
+          "por": "cliente",
+          "fecha": "2026-12-08T06:01:39.905Z",
+          "reembolso": "no_aplica"
+        },
+        "creadoEn": "2026-12-08T06:01:39.222Z",
+        "historial": [
+          {
+            "estado": "pendiente_pago",
+            "fecha": "2026-12-08T06:01:39.222Z",
+            "por": "cliente"
+          },
+          {
+            "estado": "cancelado",
+            "fecha": "2026-12-08T06:01:39.905Z",
+            "por": "cliente",
+            "motivo": "Me equivoqué de producto"
+          }
+        ],
+        "clienteId": "6b179d3c143083f30fba9888"
+      },
+      {
+        "id": "3dd1494d-5734-4959-a4bb-836c0233324d",
+        "estado": "pagado",
+        "items": [
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c9",
+            "nombre": "California Roll",
+            "precioUnitario": 5990,
+            "cantidad": 1,
+            "subtotal": 5990
+          },
+          {
+            "productoId": "6b179c0f74ba2fd9a151f6c1",
+            "nombre": "Dragon Roll",
+            "precioUnitario": 8990,
+            "cantidad": 1,
+            "subtotal": 8990
+          }
+        ],
+        "direccion": {
+          "id": "ddc0e97b-780c-4e65-bed9-b4ff68d7d519",
+          "direccion": "Av. Pajaritos 2100",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        },
+        "subtotal": 14980,
+        "envio": 0,
+        "empaque": 1200,
+        "total": 16180,
+        "pagoId": "303c1ba3-a5af-429d-9262-54036e713536",
+        "venta": {
+          "caja": "CAJA-WEB-01",
+          "cajero": "cajero-virtual",
+          "fecha": "2026-12-08T06:01:37.794Z"
+        },
+        "boleta": {
+          "folio": 1,
+          "estado": "emitida",
+          "emitidaEn": "2026-12-08T06:01:37.800Z"
+        },
+        "anulacion": null,
+        "creadoEn": "2026-12-08T06:01:36.839Z",
+        "historial": [
+          {
+            "estado": "pendiente_pago",
+            "fecha": "2026-12-08T06:01:36.839Z",
+            "por": "cliente"
+          },
+          {
+            "estado": "pagado",
+            "fecha": "2026-12-08T06:01:37.794Z",
+            "por": "payments"
+          }
+        ],
+        "clienteId": "6b179d3c143083f30fba9888"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:48.287Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/clients",
+    "status": 201,
+    "requestId": "web-493b275ee0466a6f",
+    "envio": {
+      "run": "18980945-K",
+      "nombre": "Carla Borrable",
+      "direccion": "5 de Abril 300",
+      "comuna": "Maipú",
+      "provincia": "Santiago",
+      "region": "Metropolitana",
+      "correo": "e2e-prueba-escritorio-c-0bcb1d@correo-prueba.cl",
+      "telefono": "+56 9 2222 3333",
+      "password": "***"
+    },
+    "respuesta": {
+      "id": "6b179d88143083f30fba988a",
+      "correo": "e2e-prueba-escritorio-c-0bcb1d@correo-prueba.cl",
+      "estado": "pendiente_validacion"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:48.665Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/clients/verify-email",
+    "status": 200,
+    "requestId": "web-f0af74f271d9cb8b",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-c-0bcb1d@correo-prueba.cl",
+      "codigo": "550819"
+    },
+    "respuesta": {
+      "id": "6b179d88143083f30fba988a",
+      "estado": "activo"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:50.178Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "requestId": "web-2c703f5a8651f2cb",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-c-0bcb1d@correo-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": {
+      "token": "***",
+      "tipo": "Bearer",
+      "expiraEn": 900,
+      "rol": "cliente"
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:50.392Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-6799e0d643bb218b",
+    "envio": null,
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:50.579Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-97ff519c6fd413ac",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179d5a69fa3596c4f05ec1",
+        "nombre": "Gyozas PRUEBA escritorio",
+        "descripcion": "5 unidades, creadas por la prueba E2E",
+        "precio": 4500,
+        "precioOferta": 3990,
+        "enOferta": true,
+        "categoria": "entradas",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:50.863Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me/addresses",
+    "status": 200,
+    "requestId": "web-44b6f411cf60af61",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "636892d0-075a-49b4-90c9-198dbf5a6511",
+        "direccion": "5 de Abril 300",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:50.937Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders",
+    "status": 201,
+    "requestId": "web-e18db24af6fc2c7f",
+    "envio": {
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c9",
+          "cantidad": 1
+        }
+      ],
+      "direccionId": "636892d0-075a-49b4-90c9-198dbf5a6511"
+    },
+    "respuesta": {
+      "id": "148f4b56-875b-4c54-b18e-336433f7ecd3",
+      "estado": "pendiente_pago",
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c9",
+          "nombre": "California Roll",
+          "precioUnitario": 5990,
+          "cantidad": 1,
+          "subtotal": 5990
+        }
+      ],
+      "direccion": {
+        "id": "636892d0-075a-49b4-90c9-198dbf5a6511",
+        "direccion": "5 de Abril 300",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      },
+      "subtotal": 5990,
+      "envio": 0,
+      "empaque": 1200,
+      "total": 7190,
+      "pagoId": null,
+      "venta": null,
+      "boleta": null,
+      "anulacion": null,
+      "creadoEn": "2026-12-08T06:02:50.926Z",
+      "historial": [
+        {
+          "estado": "pendiente_pago",
+          "fecha": "2026-12-08T06:02:50.926Z",
+          "por": "cliente"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:51.065Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/148f4b56-875b-4c54-b18e-336433f7ecd3/payments",
+    "status": 201,
+    "requestId": "web-e49b7549ddfedd55",
+    "envio": {
+      "medio": "webpay"
+    },
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:51.375Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/orders/148f4b56-875b-4c54-b18e-336433f7ecd3",
+    "status": 200,
+    "requestId": "web-37d03dd7f7cceae5",
+    "envio": null,
+    "respuesta": {
+      "id": "148f4b56-875b-4c54-b18e-336433f7ecd3",
+      "estado": "pagado",
+      "items": [
+        {
+          "productoId": "6b179c0f74ba2fd9a151f6c9",
+          "nombre": "California Roll",
+          "precioUnitario": 5990,
+          "cantidad": 1,
+          "subtotal": 5990
+        }
+      ],
+      "direccion": {
+        "id": "636892d0-075a-49b4-90c9-198dbf5a6511",
+        "direccion": "5 de Abril 300",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      },
+      "subtotal": 5990,
+      "envio": 0,
+      "empaque": 1200,
+      "total": 7190,
+      "pagoId": "584f0db4-ed60-4e11-8fdb-34bff8094e18",
+      "venta": {
+        "caja": "CAJA-WEB-01",
+        "cajero": "cajero-virtual",
+        "fecha": "2026-12-08T06:02:51.177Z"
+      },
+      "boleta": {
+        "folio": 2,
+        "estado": "emitida",
+        "emitidaEn": "2026-12-08T06:02:51.182Z"
+      },
+      "anulacion": null,
+      "creadoEn": "2026-12-08T06:02:50.926Z",
+      "historial": [
+        {
+          "estado": "pendiente_pago",
+          "fecha": "2026-12-08T06:02:50.926Z",
+          "por": "cliente"
+        },
+        {
+          "estado": "pagado",
+          "fecha": "2026-12-08T06:02:51.177Z",
+          "por": "payments"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:51.503Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me",
+    "status": 200,
+    "requestId": "web-2b63906bcda3b54b",
+    "envio": null,
+    "respuesta": {
+      "id": "6b179d88143083f30fba988a",
+      "run": "18980945-K",
+      "nombre": "Carla Borrable",
+      "correo": "e2e-prueba-escritorio-c-0bcb1d@correo-prueba.cl",
+      "telefono": "+56 9 2222 3333",
+      "estado": "activo",
+      "direcciones": [
+        {
+          "id": "636892d0-075a-49b4-90c9-198dbf5a6511",
+          "direccion": "5 de Abril 300",
+          "comuna": "Maipú",
+          "provincia": "Santiago",
+          "region": "Metropolitana"
+        }
+      ]
+    }
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:51.507Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/clients/me/addresses",
+    "status": 200,
+    "requestId": "web-72110bfe750857ac",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "636892d0-075a-49b4-90c9-198dbf5a6511",
+        "direccion": "5 de Abril 300",
+        "comuna": "Maipú",
+        "provincia": "Santiago",
+        "region": "Metropolitana"
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:51.898Z",
+    "metodo": "DELETE",
+    "ruta": "/api/v1/clients/me",
+    "status": 204,
+    "requestId": "web-c88c2020e891cd1a",
+    "envio": {
+      "confirmacion": "ELIMINAR"
+    },
+    "respuesta": null
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:52.091Z",
+    "metodo": "GET",
+    "ruta": "/api/v1/products",
+    "status": 200,
+    "requestId": "web-4bc85fb63163ee58",
+    "envio": null,
+    "respuesta": [
+      {
+        "id": "6b179c0f74ba2fd9a151f6c9",
+        "nombre": "California Roll",
+        "descripcion": "Auténtica ensalada de cangrejo, pepino fresco y palta envuelta en alga tostada premium.",
+        "precio": 5990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c1",
+        "nombre": "Dragon Roll",
+        "descripcion": "Unagi cremoso y pepino crocante cubierto con capas de palta y salsa tare dulce.",
+        "precio": 8990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179d5a69fa3596c4f05ec1",
+        "nombre": "Gyozas PRUEBA escritorio",
+        "descripcion": "5 unidades, creadas por la prueba E2E",
+        "precio": 4500,
+        "precioOferta": 3990,
+        "enOferta": true,
+        "categoria": "entradas",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c7",
+        "nombre": "Rainbow Roll",
+        "descripcion": "Base california cubierta con láminas de salmón, atún, camarón y palta cremosa.",
+        "precio": 9490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c3",
+        "nombre": "Salmon Nigiri",
+        "descripcion": "Salmón crudo premium cortado a mano, elegantemente dispuesto sobre arroz de sushi sazonado.",
+        "precio": 6490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "nigiri",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6c5",
+        "nombre": "Spicy Tuna Roll",
+        "descripcion": "Atún picante finamente picado, pepino y aderezo de mayo-chili de la casa.",
+        "precio": 7990,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      },
+      {
+        "id": "6b179c0f74ba2fd9a151f6cb",
+        "nombre": "Unagi Roll",
+        "descripcion": "Anguila de agua dulce ahumada con glaseado de soya dulce, palta y sésamo tostado.",
+        "precio": 8490,
+        "precioOferta": null,
+        "enOferta": false,
+        "categoria": "rolls",
+        "imagen": null,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "vista": "escritorio",
+    "quien": "cliente C",
+    "ficha": "PE18",
+    "hora": "2026-12-08T06:02:52.628Z",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 401,
+    "requestId": "web-c7cac7ef9e73c052",
+    "envio": {
+      "correo": "e2e-prueba-escritorio-c-0bcb1d@correo-prueba.cl",
+      "password": "***"
+    },
+    "respuesta": {
+      "error": "Correo o contraseña incorrectos"
+    }
+  }
+]

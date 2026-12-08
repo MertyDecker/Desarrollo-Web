@@ -1,0 +1,40 @@
+# PE09 Pago aprobado (escritorio)
+# x-request-id: web-8756cc844f3d810c, web-175e33fd639c3460, pasarela-5d257e13cc54
+
+06:09:58.092 api-gateway     INFO  incoming request  [POST /api/v1/orders/532391ef-a6b2-4834-a8ed-78e05078b805/payments]
+06:09:58.094 auth            INFO  incoming request  [GET /internal/tokens/aa9ed4d6-91c9-4a70-941f-5eff65cb8a47]
+06:09:58.094 auth            INFO  token de servicio de "gateway" verificado
+06:09:58.099 api-gateway     INFO  S21: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:09:58.099 auth            INFO  request completed  [-> 200 5 ms]
+06:09:58.102 payments        INFO  incoming request  [POST /orders/532391ef-a6b2-4834-a8ed-78e05078b805/payments]
+06:09:58.102 payments        INFO  token de servicio de "gateway" verificado
+06:09:58.123 orders          INFO  incoming request  [GET /internal/orders/532391ef-a6b2-4834-a8ed-78e05078b805]
+06:09:58.124 orders          INFO  token de servicio de "payments" verificado
+06:09:58.132 orders          INFO  request completed  [-> 200 9 ms]
+06:09:58.147 payments        INFO  cobro 3c6c8f19-7d25-4039-80b1-2211817022c8 creado en payments_db (pendiente)
+06:09:58.147 payments        INFO  request completed  [-> 201 45 ms]
+06:09:58.148 api-gateway     INFO  S21 enrutado a payments (POST /orders/:id/payments) → 201
+06:09:58.148 api-gateway     INFO  request completed  [-> 201 56 ms]
+06:09:58.395 api-gateway     INFO  incoming request  [POST /api/v1/payments/webhook]
+06:09:58.399 payments        INFO  incoming request  [POST /webhook]
+06:09:58.399 payments        INFO  token de servicio de "gateway" verificado
+06:09:58.400 payments        INFO  aviso del proveedor con firma HMAC válida
+06:09:58.407 orders          INFO  incoming request  [POST /internal/orders/532391ef-a6b2-4834-a8ed-78e05078b805/paid]
+06:09:58.408 orders          INFO  token de servicio de "payments" verificado
+06:09:58.416 orders          INFO  pedido 532391ef-a6b2-4834-a8ed-78e05078b805 marcado como pagado en orders_db
+06:09:58.428 orders          INFO  request completed  [-> 200 21 ms]
+06:09:58.436 api-gateway     INFO  S23 enrutado a payments (POST /webhook) → 200
+06:09:58.436 payments        INFO  pago 3c6c8f19-7d25-4039-80b1-2211817022c8 guardado en payments_db como aprobado
+06:09:58.436 payments        INFO  request completed  [-> 200 37 ms]
+06:09:58.437 api-gateway     INFO  request completed  [-> 200 42 ms]
+06:09:58.441 pasarela              aviso firmado enviado al API Gateway
+06:09:58.626 api-gateway     INFO  incoming request  [GET /api/v1/orders/532391ef-a6b2-4834-a8ed-78e05078b805]
+06:09:58.630 auth            INFO  incoming request  [GET /internal/tokens/aa9ed4d6-91c9-4a70-941f-5eff65cb8a47]
+06:09:58.632 auth            INFO  token de servicio de "gateway" verificado
+06:09:58.635 auth            INFO  request completed  [-> 200 3 ms]
+06:09:58.636 api-gateway     INFO  S18: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:09:58.637 orders          INFO  incoming request  [GET /orders/532391ef-a6b2-4834-a8ed-78e05078b805]
+06:09:58.637 orders          INFO  token de servicio de "gateway" verificado
+06:09:58.640 api-gateway     INFO  S18 enrutado a orders (GET /orders/:id) → 200
+06:09:58.640 orders          INFO  request completed  [-> 200 3 ms]
+06:09:58.641 api-gateway     INFO  request completed  [-> 200 15 ms]

@@ -1,0 +1,29 @@
+{
+  "pedido": {
+    "_id": "39d1e24d-6169-474f-ae4e-0ee629d2f047",
+    "estado": "pagado",
+    "pagoId": "fcd2acd0-ef1a-421b-b9e9-e710a7f1c126",
+    "boleta": {
+      "folio": 3,
+      "neto": 13597,
+      "iva": 2583,
+      "total": 16180,
+      "emitidaEn": "2026-12-08T06:08:17.032Z",
+      "emitidaPor": "cajero-virtual",
+      "estado": "emitida",
+      "envio": "enviada",
+      "enviadaA": "e2e-run01-movil-a-79bcbb@correo-prueba.cl",
+      "enviadaEn": "2026-12-08T06:08:17.037Z"
+    }
+  },
+  "pago": {
+    "_id": "fcd2acd0-ef1a-421b-b9e9-e710a7f1c126",
+    "monto": 16180,
+    "medio": "webpay",
+    "estado": "aprobado"
+  },
+  "eventoRegistrado": {
+    "eventoId": "evt-f0fe1797-e0d9-43e6-9ee5-173075fe99aa",
+    "pagoId": "fcd2acd0-ef1a-421b-b9e9-e710a7f1c126"
+  }
+}

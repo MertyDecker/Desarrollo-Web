@@ -1,0 +1,69 @@
+# PE17 Despacho: cola en orden de llegada y estados (escritorio)
+# x-request-id: web-05902cb67eb3782a, web-843c4024b45d9c77, web-9fb4197c4584b99d, web-1aec84fdad766bde, web-c8d39265e1b25388, web-5e4d0bc3ff60bb57
+
+06:07:16.731 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+06:07:16.732 auth            INFO  incoming request  [POST /login]
+06:07:16.732 auth            INFO  token de servicio de "gateway" verificado
+06:07:16.767 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+06:07:16.767 auth            INFO  request completed  [-> 200 35 ms]
+06:07:16.769 api-gateway     INFO  request completed  [-> 200 39 ms]
+06:07:16.928 api-gateway     INFO  incoming request  [GET /api/v1/dispatch/orders]
+06:07:16.929 auth            INFO  incoming request  [GET /internal/tokens/8f89070e-4f46-4af1-bb0c-fd4d55728b47]
+06:07:16.930 auth            INFO  token de servicio de "gateway" verificado
+06:07:16.933 api-gateway     INFO  S36: token ES256 válido, revocación consultada en auth, rol "despacho" autorizado
+06:07:16.933 auth            INFO  request completed  [-> 200 3 ms]
+06:07:16.933 orders          INFO  incoming request  [GET /dispatch/orders]
+06:07:16.933 orders          INFO  token de servicio de "gateway" verificado
+06:07:16.939 orders          INFO  request completed  [-> 200 6 ms]
+06:07:16.940 api-gateway     INFO  S36 enrutado a orders (GET /dispatch/orders) → 200
+06:07:16.940 api-gateway     INFO  request completed  [-> 200 12 ms]
+06:07:17.094 api-gateway     INFO  incoming request  [GET /api/v1/dispatch/orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c/print]
+06:07:17.096 auth            INFO  incoming request  [GET /internal/tokens/8f89070e-4f46-4af1-bb0c-fd4d55728b47]
+06:07:17.096 auth            INFO  token de servicio de "gateway" verificado
+06:07:17.098 api-gateway     INFO  S37: token ES256 válido, revocación consultada en auth, rol "despacho" autorizado
+06:07:17.098 auth            INFO  request completed  [-> 200 2 ms]
+06:07:17.099 orders          INFO  incoming request  [GET /dispatch/orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c/print]
+06:07:17.099 orders          INFO  token de servicio de "gateway" verificado
+06:07:17.106 orders          INFO  request completed  [-> 200 7 ms]
+06:07:17.107 api-gateway     INFO  S37 enrutado a orders (GET /dispatch/orders/:id/print) → 200
+06:07:17.107 api-gateway     INFO  request completed  [-> 200 13 ms]
+06:07:17.241 api-gateway     INFO  incoming request  [PATCH /api/v1/orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c/status]
+06:07:17.242 auth            INFO  incoming request  [GET /internal/tokens/8f89070e-4f46-4af1-bb0c-fd4d55728b47]
+06:07:17.242 auth            INFO  token de servicio de "gateway" verificado
+06:07:17.245 auth            INFO  request completed  [-> 200 3 ms]
+06:07:17.246 api-gateway     INFO  S20: token ES256 válido, revocación consultada en auth, rol "despacho" autorizado
+06:07:17.248 orders          INFO  incoming request  [PATCH /orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c/status]
+06:07:17.248 orders          INFO  token de servicio de "gateway" verificado
+06:07:17.255 orders          INFO  request completed  [-> 200 7 ms]
+06:07:17.256 api-gateway     INFO  S20 enrutado a orders (PATCH /orders/:id/status) → 200
+06:07:17.256 api-gateway     INFO  request completed  [-> 200 15 ms]
+06:07:17.261 api-gateway     INFO  incoming request  [GET /api/v1/dispatch/orders]
+06:07:17.262 auth            INFO  incoming request  [GET /internal/tokens/8f89070e-4f46-4af1-bb0c-fd4d55728b47]
+06:07:17.262 auth            INFO  token de servicio de "gateway" verificado
+06:07:17.265 api-gateway     INFO  S36: token ES256 válido, revocación consultada en auth, rol "despacho" autorizado
+06:07:17.265 auth            INFO  request completed  [-> 200 3 ms]
+06:07:17.265 orders          INFO  incoming request  [GET /dispatch/orders]
+06:07:17.266 orders          INFO  token de servicio de "gateway" verificado
+06:07:17.268 api-gateway     INFO  S36 enrutado a orders (GET /dispatch/orders) → 200
+06:07:17.268 api-gateway     INFO  request completed  [-> 200 7 ms]
+06:07:17.268 orders          INFO  request completed  [-> 200 2 ms]
+06:07:17.376 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+06:07:17.378 auth            INFO  incoming request  [GET /internal/tokens/38ba0337-0494-42ce-b7ff-6cf6731988ae]
+06:07:17.378 auth            INFO  token de servicio de "gateway" verificado
+06:07:17.381 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:07:17.381 auth            INFO  request completed  [-> 200 3 ms]
+06:07:17.383 graphql-gateway INFO  incoming request  [POST /graphql]
+06:07:17.383 graphql-gateway INFO  token de servicio de "gateway" verificado
+06:07:17.387 orders          INFO  incoming request  [GET /internal/orders?clienteId=6b179e7e024122df21bee84b&limit=10&offset=0]
+06:07:17.387 orders          INFO  token de servicio de "graphql" verificado
+06:07:17.391 orders          INFO  request completed  [-> 200 3 ms]
+06:07:17.393 clients         INFO  incoming request  [GET /internal/clients/6b179e7e024122df21bee84b]
+06:07:17.393 inventory       INFO  incoming request  [GET /internal/products?ids=6b179e6bb88e6141c6f70034,6b179e6bb88e6141c6f70036,6b179e6bb88e6141c6f7002e]
+06:07:17.394 inventory       INFO  token de servicio de "graphql" verificado
+06:07:17.395 clients         INFO  token de servicio de "graphql" verificado
+06:07:17.397 clients         INFO  request completed  [-> 200 2 ms]
+06:07:17.397 inventory       INFO  request completed  [-> 200 3 ms]
+06:07:17.398 graphql-gateway INFO  consulta GraphQL resuelta con orders, inventory y clients
+06:07:17.400 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 200
+06:07:17.400 graphql-gateway INFO  request completed  [-> 200 17 ms]
+06:07:17.401 api-gateway     INFO  request completed  [-> 200 25 ms]

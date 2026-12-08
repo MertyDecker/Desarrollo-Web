@@ -1,0 +1,14 @@
+# PE02 Menú con inventario caído y recuperación (escritorio)
+# x-request-id: web-1a510884ca7ce5d2, web-feeedb36e1ac7c86
+
+06:01:24.259 api-gateway     INFO  incoming request  [GET /api/v1/products]
+06:01:29.262 api-gateway     ERROR fallo al llamar a un servicio interno
+06:01:29.263 api-gateway     INFO  request completed  [-> 504 5004 ms]
+06:01:29.759 inventory       INFO  incoming request  [GET /products]
+06:01:29.760 inventory       INFO  token de servicio de "gateway" verificado
+06:01:29.797 api-gateway     INFO  incoming request  [GET /api/v1/products]
+06:01:29.798 inventory       INFO  incoming request  [GET /products]
+06:01:29.799 inventory       INFO  token de servicio de "gateway" verificado
+06:01:29.801 inventory       INFO  request completed  [-> 200 2 ms]
+06:01:29.802 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+06:01:29.803 api-gateway     INFO  request completed  [-> 200 6 ms]

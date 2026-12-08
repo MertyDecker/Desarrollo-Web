@@ -1,0 +1,21 @@
+# PE15 Cliente intenta usar el panel (escritorio)
+# x-request-id: web-41b510f783139adf, web-e2e-ae4098aa1af2, web-e2e-9da49e5bad6b
+
+06:01:59.606 api-gateway     INFO  incoming request  [GET /api/v1/products]
+06:01:59.608 inventory       INFO  incoming request  [GET /products]
+06:01:59.609 inventory       INFO  token de servicio de "gateway" verificado
+06:01:59.618 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+06:01:59.619 api-gateway     INFO  request completed  [-> 200 13 ms]
+06:01:59.620 inventory       INFO  request completed  [-> 200 12 ms]
+06:01:59.899 api-gateway     INFO  incoming request  [GET /api/v1/users]
+06:01:59.901 auth            INFO  incoming request  [GET /internal/tokens/cbab20f4-712d-458a-a3c5-61a61b2d011e]
+06:01:59.901 auth            INFO  token de servicio de "gateway" verificado
+06:01:59.903 api-gateway     WARN  S30: rol "cliente" sin permiso (403)
+06:01:59.903 auth            INFO  request completed  [-> 200 2 ms]
+06:01:59.904 api-gateway     INFO  request completed  [-> 403 5 ms]
+06:01:59.911 api-gateway     INFO  incoming request  [POST /api/v1/products]
+06:01:59.912 auth            INFO  incoming request  [GET /internal/tokens/cbab20f4-712d-458a-a3c5-61a61b2d011e]
+06:01:59.912 auth            INFO  token de servicio de "gateway" verificado
+06:01:59.916 auth            INFO  request completed  [-> 200 4 ms]
+06:01:59.917 api-gateway     WARN  S03: rol "cliente" sin permiso (403)
+06:01:59.917 api-gateway     INFO  request completed  [-> 403 6 ms]

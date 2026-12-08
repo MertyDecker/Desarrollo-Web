@@ -1,0 +1,41 @@
+{
+  "clientsDbDespues": {
+    "_id": {
+      "i0": 7018398,
+      "i1": 9962049,
+      "i2": 2285345,
+      "i3": 12511309
+    },
+    "run": "eliminado-6b179e98024122df21bee84d",
+    "nombre": "Cliente eliminado",
+    "correo": "eliminado-6b179e98024122df21bee84d@anonimo.invalid",
+    "telefono": "-",
+    "estado": "eliminado",
+    "registradoPor": "web",
+    "direcciones": [],
+    "createdAt": {},
+    "updatedAt": {},
+    "__v": 0,
+    "eliminadoEn": {}
+  },
+  "credencialesEnAuthDb": 0,
+  "pedidosConservados": [
+    {
+      "_id": "ce75cfff-4d06-46a2-8653-ef8cae1c6cfa",
+      "total": 7190,
+      "estado": "pagado",
+      "boleta": {
+        "folio": 2,
+        "neto": 6042,
+        "iva": 1148,
+        "total": 7190,
+        "emitidaEn": "2026-12-08T06:08:00.231Z",
+        "emitidaPor": "cajero-virtual",
+        "estado": "emitida",
+        "envio": "enviada",
+        "enviadaA": "e2e-run01-escritorio-c-79bcbb@correo-prueba.cl",
+        "enviadaEn": "2026-12-08T06:08:00.238Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# PE13 Pedido ajeno (escritorio)
+# x-request-id: web-e2e-c1f955405984, web-e2e-d1037451980f
+
+06:10:09.545 api-gateway     INFO  incoming request  [GET /api/v1/orders/532391ef-a6b2-4834-a8ed-78e05078b805]
+06:10:09.548 auth            INFO  incoming request  [GET /internal/tokens/8ccfbb82-10c9-43a2-b538-d3b65c2d2d62]
+06:10:09.548 auth            INFO  token de servicio de "gateway" verificado
+06:10:09.551 auth            INFO  request completed  [-> 200 3 ms]
+06:10:09.552 api-gateway     INFO  S18: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:10:09.552 orders          INFO  incoming request  [GET /orders/532391ef-a6b2-4834-a8ed-78e05078b805]
+06:10:09.553 orders          INFO  token de servicio de "gateway" verificado
+06:10:09.556 api-gateway     INFO  S18 enrutado a orders (GET /orders/:id) → 404
+06:10:09.556 orders          INFO  request completed  [-> 404 3 ms]
+06:10:09.557 api-gateway     INFO  request completed  [-> 404 11 ms]
+06:10:09.565 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+06:10:09.567 auth            INFO  incoming request  [GET /internal/tokens/8ccfbb82-10c9-43a2-b538-d3b65c2d2d62]
+06:10:09.567 auth            INFO  token de servicio de "gateway" verificado
+06:10:09.568 auth            INFO  request completed  [-> 200 2 ms]
+06:10:09.569 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:10:09.570 graphql-gateway INFO  incoming request  [POST /graphql]
+06:10:09.570 graphql-gateway INFO  token de servicio de "gateway" verificado
+06:10:09.572 orders          INFO  incoming request  [GET /internal/orders/532391ef-a6b2-4834-a8ed-78e05078b805]
+06:10:09.572 orders          INFO  token de servicio de "graphql" verificado
+06:10:09.574 orders          INFO  request completed  [-> 200 2 ms]
+06:10:09.575 graphql-gateway INFO  consulta GraphQL resuelta con orders, inventory y clients
+06:10:09.576 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 200
+06:10:09.576 api-gateway     INFO  request completed  [-> 200 11 ms]
+06:10:09.576 graphql-gateway INFO  request completed  [-> 200 6 ms]

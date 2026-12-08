@@ -1,0 +1,27 @@
+# PE09 Pago aprobado (escritorio)
+# x-request-id: web-2fdf3f25fb421ed9, web-4460b94f8dbc8654
+
+06:01:37.527 api-gateway     INFO  incoming request  [POST /api/v1/orders/3dd1494d-5734-4959-a4bb-836c0233324d/payments]
+06:01:37.528 auth            INFO  incoming request  [GET /internal/tokens/cbab20f4-712d-458a-a3c5-61a61b2d011e]
+06:01:37.528 auth            INFO  token de servicio de "gateway" verificado
+06:01:37.531 api-gateway     INFO  S21: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:01:37.531 auth            INFO  request completed  [-> 200 2 ms]
+06:01:37.535 payments        INFO  incoming request  [POST /orders/3dd1494d-5734-4959-a4bb-836c0233324d/payments]
+06:01:37.535 payments        INFO  token de servicio de "gateway" verificado
+06:01:37.552 orders          INFO  incoming request  [GET /internal/orders/3dd1494d-5734-4959-a4bb-836c0233324d]
+06:01:37.553 orders          INFO  token de servicio de "payments" verificado
+06:01:37.556 orders          INFO  request completed  [-> 200 3 ms]
+06:01:37.570 payments        INFO  cobro 303c1ba3-a5af-429d-9262-54036e713536 creado en payments_db (pendiente)
+06:01:37.570 payments        INFO  request completed  [-> 201 35 ms]
+06:01:37.572 api-gateway     INFO  S21 enrutado a payments (POST /orders/:id/payments) → 201
+06:01:37.572 api-gateway     INFO  request completed  [-> 201 45 ms]
+06:01:37.968 api-gateway     INFO  incoming request  [GET /api/v1/orders/3dd1494d-5734-4959-a4bb-836c0233324d]
+06:01:37.971 auth            INFO  incoming request  [GET /internal/tokens/cbab20f4-712d-458a-a3c5-61a61b2d011e]
+06:01:37.974 auth            INFO  token de servicio de "gateway" verificado
+06:01:37.978 auth            INFO  request completed  [-> 200 5 ms]
+06:01:37.979 api-gateway     INFO  S18: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:01:37.982 orders          INFO  incoming request  [GET /orders/3dd1494d-5734-4959-a4bb-836c0233324d]
+06:01:37.982 orders          INFO  token de servicio de "gateway" verificado
+06:01:37.986 api-gateway     INFO  S18 enrutado a orders (GET /orders/:id) → 200
+06:01:37.987 orders          INFO  request completed  [-> 200 5 ms]
+06:01:37.988 api-gateway     INFO  request completed  [-> 200 20 ms]

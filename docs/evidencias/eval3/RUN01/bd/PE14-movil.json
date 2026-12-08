@@ -1,0 +1,26 @@
+{
+  "producto": {
+    "nombre": "Gyozas RUN01 movil",
+    "precio": 4500,
+    "precioOferta": 3990,
+    "stock": 12,
+    "activo": true
+  },
+  "usuariosInternos": [
+    {
+      "correo": "cajero.run01.79bcbb@fukusuke-prueba.cl",
+      "rol": "cajero",
+      "estado": "activo"
+    },
+    {
+      "correo": "despacho.run01.79bcbb@fukusuke-prueba.cl",
+      "rol": "despacho",
+      "estado": "activo"
+    },
+    {
+      "correo": "dueno.run01.79bcbb@fukusuke-prueba.cl",
+      "rol": "dueno",
+      "estado": "activo"
+    }
+  ]
+}

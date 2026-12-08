@@ -1,0 +1,533 @@
+{
+  "resumen": {
+    "run": "ENSAYO-01",
+    "inicio": "2026-12-08T06:01:22.887Z",
+    "fin": "2026-12-08T06:02:53.388Z",
+    "entorno": {
+      "node": "v22.23.5",
+      "navegador": "Chrome 158.0.8127.107",
+      "sistema": "linux x64",
+      "frontend": "http://localhost:5500",
+      "api": "http://localhost:8080"
+    },
+    "total": 19,
+    "aprobadas": 12,
+    "fallidas": 7,
+    "noEjecutadas": 0
+  },
+  "resultados": [
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE01",
+      "titulo": "Menú desde la API",
+      "ca": [
+        "CA01"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:23.041Z",
+      "esperado": "Productos de inventory con precio, disponibilidad y ofertas; GET /api/v1/products → 200",
+      "observado": "6 productos en pantalla; 6 activos en inventory_db",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE01-escritorio-1-menu.png",
+        "bd/PE01-escritorio.json",
+        "logs/PE01-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-c519a7a25e87ed69"
+      ],
+      "ms": 633,
+      "fin": "2026-12-08T06:01:24.076Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE02",
+      "titulo": "Menú con inventario caído y recuperación",
+      "ca": [
+        "CA02"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:24.077Z",
+      "esperado": "Aviso con código de seguimiento y \"Reintentar\"; al reanudar inventory el menú carga sin recargar la página",
+      "observado": "Aviso en 5681 ms (\"No pudimos cargar la carta. El servicio tardó demasiado en responder. Intenta nuevamente. …\"); menú recuperado 84 ms después de reanudar",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE02-escritorio-1-inventario-caido.png",
+        "capturas/PE02-escritorio-2-recuperado.png",
+        "logs/PE02-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-1a510884ca7ce5d2",
+        "web-feeedb36e1ac7c86"
+      ],
+      "detalle": {
+        "avisoEnPantalla": "No pudimos cargar la carta. El servicio tardó demasiado en responder. Intenta nuevamente. Código de seguimiento: web-1a510884ca7ce5d2 Reintentar",
+        "msHastaAviso": 5681,
+        "msRecuperacion": 84
+      },
+      "ms": 5976,
+      "fin": "2026-12-08T06:01:30.454Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE03",
+      "titulo": "Validación local del registro",
+      "ca": [
+        "CA03"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:30.454Z",
+      "esperado": "Mensaje junto al campo RUN y ninguna llamada a /api/v1/clients",
+      "observado": "\"RUN inválido (revisa el dígito verificador).\"; solicitudes a /api/v1/clients: 0",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE03-escritorio-1-run-invalido.png"
+      ],
+      "requestIds": [],
+      "ms": 941,
+      "fin": "2026-12-08T06:01:31.796Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE04",
+      "titulo": "Registro y validación de correo",
+      "ca": [
+        "CA04",
+        "CA05"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:31.796Z",
+      "esperado": "201; código incorrecto → error; código real → login con \"Cuenta activada\"; cliente activo en clients_db",
+      "observado": "Código incorrecto: \"Código inválido o vencido\"; clients_db: pendiente_validacion → activo; auth_db: credencial activo (rol cliente)",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE04-escritorio-1-codigo-enviado.png",
+        "capturas/PE04-escritorio-2-codigo-incorrecto.png",
+        "capturas/PE04-escritorio-3-cuenta-activada.png",
+        "bd/PE04-escritorio.json",
+        "logs/PE04-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-41f5c9e7dbd7e14f",
+        "web-8a2e0375c89c9120",
+        "web-885d03b68550e300"
+      ],
+      "ms": 2767,
+      "fin": "2026-12-08T06:01:34.963Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE05",
+      "titulo": "Inicio de sesión",
+      "ca": [
+        "CA06"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:34.964Z",
+      "esperado": "Clave incorrecta → 401 \"Correo o contraseña incorrectos\"; clave correcta → sesión de cliente en el menú",
+      "observado": "Error: \"Correo o contraseña incorrectos\"; luego cabecera con e2e-prueba-escritorio-a-0bcb1d@correo-prueba.cl (Cliente)",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE05-escritorio-1-clave-incorrecta.png",
+        "capturas/PE05-escritorio-2-sesion-iniciada.png",
+        "logs/PE05-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-013726694a00e649",
+        "web-e974787cd04dd48c",
+        "web-ae49c6f18c2790fb"
+      ],
+      "ms": 745,
+      "fin": "2026-12-08T06:01:36.110Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE08",
+      "titulo": "Confirmar pedido",
+      "ca": [
+        "CA09",
+        "CA10",
+        "CA11"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:36.110Z",
+      "esperado": "201 con totales del servidor (empaque $1.200, envío $0); repetir la solicitud devuelve el mismo pedido; stock reservado",
+      "observado": "FALLA: totales inesperados: null",
+      "resultado": "fallida",
+      "evidencias": [
+        "capturas/PE08-escritorio-1-pedido-confirmado.png",
+        "capturas/PE08-escritorio-2-falla.png",
+        "logs/PE08-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-51cbbcff6d74610a",
+        "web-415ffbb21d19584e",
+        "web-1a4009d697bc2717"
+      ],
+      "ms": 982,
+      "fin": "2026-12-08T06:01:37.492Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE09",
+      "titulo": "Pago aprobado",
+      "ca": [
+        "CA13"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:37.492Z",
+      "esperado": "Retorno con \"¡Pago confirmado! Boleta N°\"; pedido pagado en orders_db y pago aprobado en payments_db por aviso firmado",
+      "observado": "FALLA: Cannot read properties of null (reading 'pagoId')",
+      "resultado": "fallida",
+      "evidencias": [
+        "capturas/PE09-escritorio-1-pasarela.png",
+        "capturas/PE09-escritorio-2-pago-confirmado.png",
+        "capturas/PE09-escritorio-3-falla.png",
+        "logs/PE09-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-2fdf3f25fb421ed9",
+        "web-4460b94f8dbc8654"
+      ],
+      "ms": 658,
+      "fin": "2026-12-08T06:01:38.551Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE10",
+      "titulo": "Pago rechazado y anulación con motivo",
+      "ca": [
+        "CA14",
+        "CA18"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:38.551Z",
+      "esperado": "Rechazo deja el pedido pendiente_pago; anular exige motivo y deja cancelado con el stock devuelto",
+      "observado": "FALLA: Cannot read properties of null (reading 'estado')",
+      "resultado": "fallida",
+      "evidencias": [
+        "capturas/PE10-escritorio-1-pasarela.png",
+        "capturas/PE10-escritorio-2-pago-rechazado.png",
+        "capturas/PE10-escritorio-3-anulado.png",
+        "capturas/PE10-escritorio-4-falla.png",
+        "logs/PE10-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-da221f3342e6add1",
+        "web-7164064ec604c7a1",
+        "web-32e9c936a0711306",
+        "web-8c58fdde9ed76b50",
+        "web-140862422d7a08f8",
+        "web-bee3afd43bdfae62"
+      ],
+      "ms": 1560,
+      "fin": "2026-12-08T06:01:40.511Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE07",
+      "titulo": "Dirección fuera de zona",
+      "ca": [
+        "CA12"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:40.579Z",
+      "esperado": "422 \"No despachamos a esa dirección\" y ningún pedido en orders_db",
+      "observado": "422: \"No despachamos a esa dirección. La dirección está fuera de la zona de despacho (3 km del local en Maipú)\"; pedidos de B en orders_db: 0",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE07-escritorio-1-fuera-de-zona.png",
+        "bd/PE07-escritorio.json",
+        "logs/PE07-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-5874f285122f4043",
+        "web-dae81b7c4afd7ce6",
+        "web-0f3f7059c2f6b4bb",
+        "web-497fc360dd5ac98c",
+        "web-1671cafa3d573005",
+        "web-57e261bdc34312b7",
+        "web-535d01adc36d4d4c"
+      ],
+      "ms": 3130,
+      "fin": "2026-12-08T06:01:44.110Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE11",
+      "titulo": "Mis pedidos con GraphQL",
+      "ca": [
+        "CA15",
+        "CA19"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:44.110Z",
+      "esperado": "Una sola POST /api/v1/graphql trae pedidos + productos + cliente; boleta con folio e IVA",
+      "observado": "FALLA: page.waitForSelector: Timeout 10000ms exceeded.",
+      "resultado": "fallida",
+      "evidencias": [
+        "capturas/PE11-escritorio-1-falla.png",
+        "logs/PE11-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-4d55a9ff7e114c8a"
+      ],
+      "ms": 10242,
+      "fin": "2026-12-08T06:01:54.753Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE12",
+      "titulo": "Mis pedidos con clients caído (resultado parcial)",
+      "ca": [
+        "CA16"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:54.753Z",
+      "esperado": "Los pedidos se ven; el contacto se marca \"no disponible\"; extensions.parcial = true",
+      "observado": "Respuesta 200 con extensions.parcial=true y 2 errores DEPENDENCIA_NO_DISPONIBLE; 2 pedidos visibles con su estado; contacto marcado como no disponible; \"Reintentar\" → completo",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE12-escritorio-1-parcial.png",
+        "capturas/PE12-escritorio-2-recuperado.png",
+        "logs/PE12-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-2f4b03516ad8cd26",
+        "web-baf89f8dd67ef6b4"
+      ],
+      "detalle": {
+        "errores": [
+          "DEPENDENCIA_NO_DISPONIBLE",
+          "DEPENDENCIA_NO_DISPONIBLE"
+        ]
+      },
+      "ms": 2864,
+      "fin": "2026-12-08T06:01:58.018Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE13",
+      "titulo": "Pedido ajeno",
+      "ca": [
+        "CA17"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:58.018Z",
+      "esperado": "Cliente B pide el pedido de A: REST 404 y GraphQL NO_ENCONTRADO, sin datos",
+      "observado": "FALLA: REST 400",
+      "resultado": "fallida",
+      "evidencias": [
+        "capturas/PE13-escritorio-1-falla.png",
+        "logs/PE13-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-e2e-a9cd163b4f06",
+        "web-e2e-5d8a1aa6a700"
+      ],
+      "ms": 109,
+      "fin": "2026-12-08T06:01:58.528Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE19",
+      "titulo": "Consulta GraphQL que excede el límite",
+      "ca": [
+        "CA15"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:58.528Z",
+      "esperado": "Rechazada con LIMITE_PROFUNDIDAD/LIMITE_COSTO antes de ejecutar (sin llamadas a orders/inventory/clients)",
+      "observado": "400 LIMITE_COSTO; ninguna línea de orders/inventory/clients con ese x-request-id",
+      "resultado": "aprobada",
+      "evidencias": [
+        "bd/PE19-escritorio.json",
+        "logs/PE19-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-e2e-300ae7313e4d"
+      ],
+      "ms": 324,
+      "fin": "2026-12-08T06:01:59.253Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE15",
+      "titulo": "Cliente intenta usar el panel",
+      "ca": [
+        "CA21"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:01:59.253Z",
+      "esperado": "La pantalla no muestra el panel; la API responde 403 a rutas de administración",
+      "observado": "panel.html → index.html; GET /api/v1/users → 403; POST /api/v1/products → 403",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE15-escritorio-1-redirigido.png",
+        "logs/PE15-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-41b510f783139adf",
+        "web-e2e-ae4098aa1af2",
+        "web-e2e-9da49e5bad6b"
+      ],
+      "ms": 667,
+      "fin": "2026-12-08T06:02:00.321Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE06",
+      "titulo": "Página protegida sin sesión y token alterado",
+      "ca": [
+        "CA07",
+        "CA08"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:02:00.322Z",
+      "esperado": "Sin sesión → login.html?volver=…; token alterado → 401 y aviso \"Tu sesión expiró\"",
+      "observado": "Sin sesión → /login.html?volver=cuenta.html; token alterado → 401 y \"Tu sesión expiró o fue cerrada.\"; vuelve a cuenta.html tras iniciar sesión",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE06-escritorio-1-sin-sesion.png",
+        "capturas/PE06-escritorio-2-token-alterado.png",
+        "logs/PE06-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-0d925d5209e0686e",
+        "web-5509fea3f8cddcdf",
+        "web-06e6412123384255",
+        "web-00c1fd7ad3472dab"
+      ],
+      "ms": 1096,
+      "fin": "2026-12-08T06:02:01.819Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE14",
+      "titulo": "Panel del administrador: productos, ofertas y usuarios",
+      "ca": [
+        "CA20"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:02:01.908Z",
+      "esperado": "Producto nuevo con oferta visible en el menú; usuarios dueño/cajero/despacho creados desde el panel",
+      "observado": "\"Gyozas PRUEBA escritorio\" en inventory_db (precio 4500, oferta 3990, stock 12) y visible en el filtro de ofertas; usuarios creados: dueno, cajero, despacho",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE14-escritorio-1-panel-admin.png",
+        "capturas/PE14-escritorio-2-producto-creado.png",
+        "capturas/PE14-escritorio-3-oferta-en-menu.png",
+        "capturas/PE14-escritorio-4-usuarios.png",
+        "bd/PE14-escritorio.json",
+        "logs/PE14-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-e73fc561fe8f37f5",
+        "web-254a8b48840ec9ab",
+        "web-e1b957d6653c9406",
+        "web-71803a6d7a03467f",
+        "web-c4b4b5a250a3721f",
+        "web-fc530269d7d5b9f6",
+        "web-f8852e0678c3a323",
+        "web-5f0301ba561c148b",
+        "web-63aeb506dbc83994",
+        "web-f57d95ee2bb2e341",
+        "web-f14cfa774cc9bd52",
+        "web-03e856dbdeec9ea7"
+      ],
+      "ms": 2404,
+      "fin": "2026-12-08T06:02:04.713Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE17",
+      "titulo": "Despacho: cola en orden de llegada y estados",
+      "ca": [
+        "CA23"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:02:04.787Z",
+      "esperado": "Cola ordenada por llegada; al avanzar, el cliente ve el nuevo estado en Mis pedidos",
+      "observado": "FALLA: locator.click: Timeout 30000ms exceeded.",
+      "resultado": "fallida",
+      "evidencias": [
+        "capturas/PE17-escritorio-1-cola.png",
+        "capturas/PE17-escritorio-2-falla.png",
+        "capturas/PE17-escritorio-3-falla.png",
+        "logs/PE17-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-9095630845b65a2a",
+        "web-777ab7fba33904bf"
+      ],
+      "ms": 30668,
+      "fin": "2026-12-08T06:02:35.857Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE16",
+      "titulo": "Dueño: reporte de ventas; cajero: boleta y reenvío",
+      "ca": [
+        "CA22"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:02:35.980Z",
+      "esperado": "Totales del reporte iguales a la suma de pedidos pagados del día en orders_db; el cajero reenvía la boleta",
+      "observado": "FALLA: page.waitForSelector: Timeout 10000ms exceeded.",
+      "resultado": "fallida",
+      "evidencias": [
+        "capturas/PE16-escritorio-1-reporte.png",
+        "capturas/PE16-escritorio-2-falla.png",
+        "capturas/PE16-escritorio-3-falla.png",
+        "logs/PE16-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-839419daf19fb714",
+        "web-39c7f4839511014d",
+        "web-4623ddab44767118",
+        "web-866079f98f126066",
+        "web-2bd4eb375c0833b0"
+      ],
+      "ms": 11284,
+      "fin": "2026-12-08T06:02:47.664Z"
+    },
+    {
+      "run": "ENSAYO-01",
+      "ficha": "PE18",
+      "titulo": "Eliminar mi cuenta",
+      "ca": [
+        "CA24"
+      ],
+      "vista": "escritorio",
+      "inicio": "2026-12-08T06:02:47.725Z",
+      "esperado": "Sesión cerrada, no puede volver a entrar, datos anonimizados, pedido y boleta conservados",
+      "observado": "clients_db: \"Cliente eliminado\", estado eliminado, sin RUN/correo/teléfono reales; auth_db: 0 credenciales; orders_db: pedido pagado con boleta N° 2; login posterior → 401",
+      "resultado": "aprobada",
+      "evidencias": [
+        "capturas/PE18-escritorio-2-confirmar-eliminacion.png",
+        "capturas/PE18-escritorio-3-cuenta-eliminada.png",
+        "capturas/PE18-escritorio-4-no-puede-entrar.png",
+        "bd/PE18-escritorio.json",
+        "logs/PE18-escritorio.txt"
+      ],
+      "requestIds": [
+        "web-493b275ee0466a6f",
+        "web-f0af74f271d9cb8b",
+        "web-2c703f5a8651f2cb",
+        "web-6799e0d643bb218b",
+        "web-97ff519c6fd413ac",
+        "web-44b6f411cf60af61",
+        "web-e18db24af6fc2c7f",
+        "web-e49b7549ddfedd55",
+        "web-37d03dd7f7cceae5",
+        "web-2b63906bcda3b54b",
+        "web-72110bfe750857ac",
+        "web-c88c2020e891cd1a",
+        "web-4bc85fb63163ee58",
+        "web-c7cac7ef9e73c052"
+      ],
+      "ms": 5022,
+      "fin": "2026-12-08T06:02:53.149Z"
+    }
+  ]
+}

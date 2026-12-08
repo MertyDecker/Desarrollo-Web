@@ -1,0 +1,30 @@
+# PE08 Confirmar pedido (escritorio)
+# x-request-id: web-51cbbcff6d74610a, web-415ffbb21d19584e, web-1a4009d697bc2717
+
+06:01:36.281 api-gateway     INFO  incoming request  [GET /api/v1/products]
+06:01:36.284 inventory       INFO  incoming request  [GET /products]
+06:01:36.285 inventory       INFO  token de servicio de "gateway" verificado
+06:01:36.289 inventory       INFO  request completed  [-> 200 4 ms]
+06:01:36.291 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+06:01:36.291 api-gateway     INFO  request completed  [-> 200 10 ms]
+06:01:36.666 api-gateway     INFO  incoming request  [GET /api/v1/clients/me/addresses]
+06:01:36.672 auth            INFO  incoming request  [GET /internal/tokens/cbab20f4-712d-458a-a3c5-61a61b2d011e]
+06:01:36.672 auth            INFO  token de servicio de "gateway" verificado
+06:01:36.677 auth            INFO  request completed  [-> 200 5 ms]
+06:01:36.678 api-gateway     INFO  S15: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:01:36.681 clients         INFO  incoming request  [GET /clients/me/addresses]
+06:01:36.683 clients         INFO  token de servicio de "gateway" verificado
+06:01:36.694 api-gateway     INFO  S15 enrutado a clients (GET /clients/me/addresses) → 200
+06:01:36.694 api-gateway     INFO  request completed  [-> 200 28 ms]
+06:01:36.695 clients         INFO  request completed  [-> 200 11 ms]
+06:01:36.761 api-gateway     INFO  incoming request  [POST /api/v1/orders]
+06:01:36.763 auth            INFO  incoming request  [GET /internal/tokens/cbab20f4-712d-458a-a3c5-61a61b2d011e]
+06:01:36.763 auth            INFO  token de servicio de "gateway" verificado
+06:01:36.767 auth            INFO  request completed  [-> 200 4 ms]
+06:01:36.768 api-gateway     INFO  S16: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:01:36.772 orders          INFO  incoming request  [POST /orders]
+06:01:36.773 orders          INFO  token de servicio de "gateway" verificado
+06:01:36.850 orders          INFO  pedido 3dd1494d-5734-4959-a4bb-836c0233324d guardado en orders_db (pendiente_pago, total 16180)
+06:01:36.851 api-gateway     INFO  S16 enrutado a orders (POST /orders) → 201
+06:01:36.851 orders          INFO  request completed  [-> 201 78 ms]
+06:01:36.852 api-gateway     INFO  request completed  [-> 201 91 ms]

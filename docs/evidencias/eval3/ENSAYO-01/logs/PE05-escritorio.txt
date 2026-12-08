@@ -1,0 +1,21 @@
+# PE05 Inicio de sesión (escritorio)
+# x-request-id: web-013726694a00e649, web-e974787cd04dd48c, web-ae49c6f18c2790fb
+
+06:01:35.010 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+06:01:35.012 auth            INFO  incoming request  [POST /login]
+06:01:35.013 auth            INFO  token de servicio de "gateway" verificado
+06:01:35.055 api-gateway     INFO  S10 enrutado a auth (POST /login) → 401
+06:01:35.055 auth            INFO  request completed  [-> 401 43 ms]
+06:01:35.056 api-gateway     INFO  request completed  [-> 401 46 ms]
+06:01:35.205 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+06:01:35.207 auth            INFO  incoming request  [POST /login]
+06:01:35.207 auth            INFO  token de servicio de "gateway" verificado
+06:01:35.240 auth            INFO  request completed  [-> 200 33 ms]
+06:01:35.241 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+06:01:35.241 api-gateway     INFO  request completed  [-> 200 36 ms]
+06:01:35.411 api-gateway     INFO  incoming request  [GET /api/v1/products]
+06:01:35.412 inventory       INFO  incoming request  [GET /products]
+06:01:35.413 inventory       INFO  token de servicio de "gateway" verificado
+06:01:35.422 inventory       INFO  request completed  [-> 200 9 ms]
+06:01:35.423 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+06:01:35.424 api-gateway     INFO  request completed  [-> 200 13 ms]

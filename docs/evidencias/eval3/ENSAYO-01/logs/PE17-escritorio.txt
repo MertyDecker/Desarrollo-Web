@@ -1,0 +1,19 @@
+# PE17 Despacho: cola en orden de llegada y estados (escritorio)
+# x-request-id: web-9095630845b65a2a, web-777ab7fba33904bf
+
+06:02:05.027 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+06:02:05.028 auth            INFO  incoming request  [POST /login]
+06:02:05.028 auth            INFO  token de servicio de "gateway" verificado
+06:02:05.064 auth            INFO  request completed  [-> 200 36 ms]
+06:02:05.065 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+06:02:05.065 api-gateway     INFO  request completed  [-> 200 39 ms]
+06:02:05.234 api-gateway     INFO  incoming request  [GET /api/v1/dispatch/orders]
+06:02:05.235 auth            INFO  incoming request  [GET /internal/tokens/fe9b3893-4287-4032-afcc-27e038393897]
+06:02:05.236 auth            INFO  token de servicio de "gateway" verificado
+06:02:05.239 auth            INFO  request completed  [-> 200 3 ms]
+06:02:05.243 api-gateway     INFO  S36: token ES256 válido, revocación consultada en auth, rol "despacho" autorizado
+06:02:05.244 orders          INFO  incoming request  [GET /dispatch/orders]
+06:02:05.244 orders          INFO  token de servicio de "gateway" verificado
+06:02:05.246 orders          INFO  request completed  [-> 200 2 ms]
+06:02:05.247 api-gateway     INFO  S36 enrutado a orders (GET /dispatch/orders) → 200
+06:02:05.247 api-gateway     INFO  request completed  [-> 200 13 ms]

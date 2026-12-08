@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-08T05:48:25.897Z",
+  "fecha": "2026-12-08T06:13:29.623Z",
   "base": "http://localhost:8080",
   "resultados": [
     {
@@ -9,7 +9,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "GET /api/v1/products?available=true",
-      "requestId": "req-d",
+      "requestId": "req-38",
       "ok": true,
       "nota": "sin stock exacto en la respuesta"
     },
@@ -20,7 +20,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "GET /api/v1/products?available[$ne]=x",
-      "requestId": "req-e",
+      "requestId": "req-39",
       "ok": true,
       "nota": ""
     },
@@ -31,7 +31,7 @@
       "esperado": 201,
       "obtenido": 201,
       "solicitud": "POST /api/v1/clients",
-      "requestId": "req-f",
+      "requestId": "req-3a",
       "ok": true,
       "nota": ""
     },
@@ -42,7 +42,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/clients/verify-email",
-      "requestId": "req-g",
+      "requestId": "req-3b",
       "ok": true,
       "nota": ""
     },
@@ -53,7 +53,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/auth/login",
-      "requestId": "req-h",
+      "requestId": "req-3c",
       "ok": true,
       "nota": ""
     },
@@ -64,7 +64,7 @@
       "esperado": 409,
       "obtenido": 409,
       "solicitud": "POST /api/v1/clients",
-      "requestId": "req-n",
+      "requestId": "req-3i",
       "ok": true,
       "nota": ""
     },
@@ -75,7 +75,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "POST /api/v1/clients",
-      "requestId": "req-o",
+      "requestId": "req-3j",
       "ok": true,
       "nota": ""
     },
@@ -86,7 +86,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "POST /api/v1/auth/login",
-      "requestId": "req-p",
+      "requestId": "req-3k",
       "ok": true,
       "nota": ""
     },
@@ -97,7 +97,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "POST /api/v1/auth/login",
-      "requestId": "req-r",
+      "requestId": "req-3m",
       "ok": true,
       "nota": ""
     },
@@ -108,7 +108,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/auth/login",
-      "requestId": "req-s",
+      "requestId": "req-3n",
       "ok": true,
       "nota": ""
     },
@@ -119,7 +119,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "GET /api/v1/orders",
-      "requestId": "req-t",
+      "requestId": "req-3o",
       "ok": true,
       "nota": ""
     },
@@ -130,7 +130,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "POST /api/v1/products",
-      "requestId": "req-u",
+      "requestId": "req-3p",
       "ok": true,
       "nota": ""
     },
@@ -141,7 +141,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "POST /api/v1/products",
-      "requestId": "req-v",
+      "requestId": "req-3q",
       "ok": true,
       "nota": ""
     },
@@ -152,7 +152,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "POST /api/v1/products",
-      "requestId": "req-w",
+      "requestId": "req-3r",
       "ok": true,
       "nota": ""
     },
@@ -163,7 +163,7 @@
       "esperado": 403,
       "obtenido": 403,
       "solicitud": "POST /api/v1/products",
-      "requestId": "req-x",
+      "requestId": "req-3s",
       "ok": true,
       "nota": ""
     },
@@ -173,8 +173,8 @@
       "descripcion": "Cliente envía cabeceras x-user-role/x-user-id falsas",
       "esperado": 403,
       "obtenido": 403,
-      "solicitud": "DELETE /api/v1/products/6b17991aa8427da7e985b446",
-      "requestId": "req-y",
+      "solicitud": "DELETE /api/v1/products/6b179f24c14966861e8f61c8",
+      "requestId": "req-3t",
       "ok": true,
       "nota": ""
     },
@@ -185,7 +185,7 @@
       "esperado": 201,
       "obtenido": 201,
       "solicitud": "POST /api/v1/products",
-      "requestId": "req-z",
+      "requestId": "req-3u",
       "ok": true,
       "nota": ""
     },
@@ -196,7 +196,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "POST /api/v1/products",
-      "requestId": "req-10",
+      "requestId": "req-3v",
       "ok": true,
       "nota": ""
     },
@@ -207,7 +207,7 @@
       "esperado": 201,
       "obtenido": 201,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-11",
+      "requestId": "req-3w",
       "ok": true,
       "nota": "total 19180"
     },
@@ -218,7 +218,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-12",
+      "requestId": "req-3x",
       "ok": true,
       "nota": ""
     },
@@ -229,7 +229,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-14",
+      "requestId": "req-3z",
       "ok": true,
       "nota": ""
     },
@@ -240,7 +240,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-15",
+      "requestId": "req-40",
       "ok": true,
       "nota": ""
     },
@@ -251,7 +251,7 @@
       "esperado": 422,
       "obtenido": 422,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-17",
+      "requestId": "req-42",
       "ok": true,
       "nota": ""
     },
@@ -261,8 +261,8 @@
       "descripcion": "Cliente A consulta su propio pedido",
       "esperado": 200,
       "obtenido": 200,
-      "solicitud": "GET /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5",
-      "requestId": "req-18",
+      "solicitud": "GET /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7",
+      "requestId": "req-43",
       "ok": true,
       "nota": ""
     },
@@ -272,8 +272,8 @@
       "descripcion": "Cliente B consulta el pedido de A (recurso ajeno)",
       "esperado": 404,
       "obtenido": 404,
-      "solicitud": "GET /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5",
-      "requestId": "req-19",
+      "solicitud": "GET /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7",
+      "requestId": "req-44",
       "ok": true,
       "nota": "sin datos del pedido"
     },
@@ -284,7 +284,7 @@
       "esperado": 201,
       "obtenido": 201,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-1a",
+      "requestId": "req-45",
       "ok": true,
       "nota": "despacho gratis dentro del radio"
     },
@@ -295,7 +295,7 @@
       "esperado": 409,
       "obtenido": 409,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-1c",
+      "requestId": "req-47",
       "ok": true,
       "nota": ""
     },
@@ -305,8 +305,8 @@
       "descripcion": "Anular una compra sin indicar el motivo",
       "esperado": 400,
       "obtenido": 400,
-      "solicitud": "POST /api/v1/orders/98a5ea47-28e2-4904-bf8e-265c27695edd/cancel",
-      "requestId": "req-1d",
+      "solicitud": "POST /api/v1/orders/11959b71-4c7f-47d0-a184-d278b3af78bf/cancel",
+      "requestId": "req-48",
       "ok": true,
       "nota": ""
     },
@@ -316,8 +316,8 @@
       "descripcion": "Anular con motivo registra el motivo y recupera el stock",
       "esperado": 200,
       "obtenido": 200,
-      "solicitud": "POST /api/v1/orders/98a5ea47-28e2-4904-bf8e-265c27695edd/cancel",
-      "requestId": "req-1e",
+      "solicitud": "POST /api/v1/orders/11959b71-4c7f-47d0-a184-d278b3af78bf/cancel",
+      "requestId": "req-49",
       "ok": true,
       "nota": ""
     },
@@ -327,8 +327,8 @@
       "descripcion": "Pago con monto/estado enviados por el navegador",
       "esperado": 400,
       "obtenido": 400,
-      "solicitud": "POST /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/payments",
-      "requestId": "req-1g",
+      "solicitud": "POST /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/payments",
+      "requestId": "req-4b",
       "ok": true,
       "nota": ""
     },
@@ -338,8 +338,8 @@
       "descripcion": "Cliente B intenta pagar el pedido de A",
       "esperado": 404,
       "obtenido": 404,
-      "solicitud": "POST /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/payments",
-      "requestId": "req-1h",
+      "solicitud": "POST /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/payments",
+      "requestId": "req-4c",
       "ok": true,
       "nota": ""
     },
@@ -349,8 +349,8 @@
       "descripcion": "Cliente inicia el pago: monto fijado por el servidor",
       "esperado": 201,
       "obtenido": 201,
-      "solicitud": "POST /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/payments",
-      "requestId": "req-1i",
+      "solicitud": "POST /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/payments",
+      "requestId": "req-4d",
       "ok": true,
       "nota": ""
     },
@@ -361,7 +361,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "POST /api/v1/payments/webhook",
-      "requestId": "req-1j",
+      "requestId": "req-4e",
       "ok": true,
       "nota": ""
     },
@@ -372,7 +372,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "POST /api/v1/payments/webhook",
-      "requestId": "req-1k",
+      "requestId": "req-4f",
       "ok": true,
       "nota": "pedido sigue pendiente_pago"
     },
@@ -383,7 +383,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/payments/webhook",
-      "requestId": "req-1m",
+      "requestId": "req-4h",
       "ok": true,
       "nota": ""
     },
@@ -394,7 +394,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/payments/webhook",
-      "requestId": "req-1o",
+      "requestId": "req-4j",
       "ok": true,
       "nota": ""
     },
@@ -404,8 +404,8 @@
       "descripcion": "Segundo cobro de un pedido ya pagado",
       "esperado": 409,
       "obtenido": 409,
-      "solicitud": "POST /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/payments",
-      "requestId": "req-1p",
+      "solicitud": "POST /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/payments",
+      "requestId": "req-4k",
       "ok": true,
       "nota": ""
     },
@@ -415,8 +415,8 @@
       "descripcion": "Cliente B consulta el pago de A",
       "esperado": 404,
       "obtenido": 404,
-      "solicitud": "GET /api/v1/payments/f4f6f7ef-6509-49e0-9373-2680ce2a0814",
-      "requestId": "req-1q",
+      "solicitud": "GET /api/v1/payments/d60077e3-b6d3-49d0-bf48-4f7e0b779414",
+      "requestId": "req-4l",
       "ok": true,
       "nota": ""
     },
@@ -426,8 +426,8 @@
       "descripcion": "Transición de estado no permitida (pagado -> entregado)",
       "esperado": 409,
       "obtenido": 409,
-      "solicitud": "PATCH /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/status",
-      "requestId": "req-1r",
+      "solicitud": "PATCH /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/status",
+      "requestId": "req-4m",
       "ok": true,
       "nota": ""
     },
@@ -437,8 +437,8 @@
       "descripcion": "Administrador pasa el pedido a en_preparacion",
       "esperado": 200,
       "obtenido": 200,
-      "solicitud": "PATCH /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/status",
-      "requestId": "req-1s",
+      "solicitud": "PATCH /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/status",
+      "requestId": "req-4n",
       "ok": true,
       "nota": ""
     },
@@ -448,8 +448,8 @@
       "descripcion": "Cliente intenta cambiar el estado del pedido",
       "esperado": 403,
       "obtenido": 403,
-      "solicitud": "PATCH /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/status",
-      "requestId": "req-1t",
+      "solicitud": "PATCH /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/status",
+      "requestId": "req-4o",
       "ok": true,
       "nota": ""
     },
@@ -460,7 +460,7 @@
       "esperado": 201,
       "obtenido": 201,
       "solicitud": "POST /api/v1/users",
-      "requestId": "req-1u",
+      "requestId": "req-4p",
       "ok": true,
       "nota": ""
     },
@@ -471,7 +471,7 @@
       "esperado": 403,
       "obtenido": 403,
       "solicitud": "POST /api/v1/users",
-      "requestId": "req-1z",
+      "requestId": "req-4u",
       "ok": true,
       "nota": ""
     },
@@ -481,8 +481,8 @@
       "descripcion": "Boleta digital del pedido pagado (folio, neto, IVA, total); ajena 404",
       "esperado": 200,
       "obtenido": 200,
-      "solicitud": "GET /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/boleta",
-      "requestId": "req-20",
+      "solicitud": "GET /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/boleta",
+      "requestId": "req-4v",
       "ok": true,
       "nota": ""
     },
@@ -492,8 +492,8 @@
       "descripcion": "La boleta se envía por correo al cliente al confirmarse el pago",
       "esperado": "enviada",
       "obtenido": 200,
-      "solicitud": "GET /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/boleta",
-      "requestId": "req-20",
+      "solicitud": "GET /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/boleta",
+      "requestId": "req-4v",
       "ok": true,
       "nota": "bandeja local-data/correos.log"
     },
@@ -504,7 +504,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "GET /api/v1/reports/sales?desde=2026-12-08&hasta=2026-12-08",
-      "requestId": "req-22",
+      "requestId": "req-4x",
       "ok": true,
       "nota": ""
     },
@@ -515,7 +515,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "GET /api/v1/dispatch/orders",
-      "requestId": "req-24",
+      "requestId": "req-4z",
       "ok": true,
       "nota": ""
     },
@@ -525,8 +525,8 @@
       "descripcion": "Despacho no puede anular pedidos; el admin debe indicar motivo",
       "esperado": 403,
       "obtenido": 403,
-      "solicitud": "PATCH /api/v1/orders/039f33ec-bc6b-4584-bf93-dbf4e1602ba5/status",
-      "requestId": "req-26",
+      "solicitud": "PATCH /api/v1/orders/89bb6504-04f4-42fc-ad8f-44218d1f99b7/status",
+      "requestId": "req-51",
       "ok": true,
       "nota": ""
     },
@@ -536,8 +536,8 @@
       "descripcion": "Dueño actualiza la disponibilidad de un producto; despacho no puede",
       "esperado": 200,
       "obtenido": 200,
-      "solicitud": "PATCH /api/v1/products/6b179a2805953c9d8e4e50f6/stock",
-      "requestId": "req-28",
+      "solicitud": "PATCH /api/v1/products/6b17a00833c5d295497e079a/stock",
+      "requestId": "req-53",
       "ok": true,
       "nota": ""
     },
@@ -548,7 +548,7 @@
       "esperado": 201,
       "obtenido": 201,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-2b",
+      "requestId": "req-56",
       "ok": true,
       "nota": ""
     },
@@ -559,7 +559,7 @@
       "esperado": 201,
       "obtenido": 201,
       "solicitud": "POST /api/v1/admin/clients",
-      "requestId": "req-2c",
+      "requestId": "req-57",
       "ok": true,
       "nota": ""
     },
@@ -569,8 +569,8 @@
       "descripcion": "Mantenedor de clientes: el admin lista sin datos de verificación; un cliente no",
       "esperado": 200,
       "obtenido": 200,
-      "solicitud": "GET /api/v1/admin/clients?q=cliente.c.904044%40correo-prueba.cl",
-      "requestId": "req-2e",
+      "solicitud": "GET /api/v1/admin/clients?q=cliente.c.407836%40correo-prueba.cl",
+      "requestId": "req-59",
       "ok": true,
       "nota": ""
     },
@@ -581,7 +581,7 @@
       "esperado": 403,
       "obtenido": 403,
       "solicitud": "POST /api/v1/auth/login",
-      "requestId": "req-2h",
+      "requestId": "req-5c",
       "ok": true,
       "nota": ""
     },
@@ -592,7 +592,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/graphql",
-      "requestId": "req-2i",
+      "requestId": "req-5d",
       "ok": true,
       "nota": ""
     },
@@ -603,7 +603,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/graphql",
-      "requestId": "req-2j",
+      "requestId": "req-5e",
       "ok": true,
       "nota": "data null, NO_ENCONTRADO"
     },
@@ -614,7 +614,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/graphql",
-      "requestId": "req-2k",
+      "requestId": "req-5f",
       "ok": true,
       "nota": ""
     },
@@ -625,7 +625,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "POST /api/v1/graphql",
-      "requestId": "req-2m",
+      "requestId": "req-5h",
       "ok": true,
       "nota": ""
     },
@@ -636,7 +636,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "POST /api/v1/graphql",
-      "requestId": "req-2n",
+      "requestId": "req-5i",
       "ok": true,
       "nota": ""
     },
@@ -647,7 +647,7 @@
       "esperado": 200,
       "obtenido": 200,
       "solicitud": "POST /api/v1/graphql",
-      "requestId": "req-2o",
+      "requestId": "req-5j",
       "ok": true,
       "nota": ""
     },
@@ -658,7 +658,7 @@
       "esperado": 404,
       "obtenido": 404,
       "solicitud": "GET /api/v1/internal/tokens/abc",
-      "requestId": "req-2p",
+      "requestId": "req-5k",
       "ok": true,
       "nota": ""
     },
@@ -669,7 +669,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "GET http://127.0.0.1:3004/orders",
-      "requestId": "req-6",
+      "requestId": "req-2",
       "ok": true,
       "nota": "responde 401 sin datos"
     },
@@ -680,7 +680,7 @@
       "esperado": 413,
       "obtenido": 413,
       "solicitud": "POST /api/v1/orders",
-      "requestId": "req-2r",
+      "requestId": "req-5m",
       "ok": true,
       "nota": ""
     },
@@ -691,7 +691,7 @@
       "esperado": 400,
       "obtenido": 400,
       "solicitud": "POST /api/v1/auth/login",
-      "requestId": "req-2s",
+      "requestId": "req-5n",
       "ok": true,
       "nota": ""
     },
@@ -702,7 +702,7 @@
       "esperado": 401,
       "obtenido": 401,
       "solicitud": "GET /api/v1/clients/me",
-      "requestId": "req-2u",
+      "requestId": "req-5p",
       "ok": true,
       "nota": ""
     },
@@ -713,7 +713,7 @@
       "esperado": 429,
       "obtenido": 429,
       "solicitud": "POST /api/v1/auth/login",
-      "requestId": "req-2v",
+      "requestId": "req-5q",
       "ok": true,
       "nota": ""
     }

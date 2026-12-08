@@ -1,0 +1,18 @@
+{
+  "antesDeValidar": {
+    "estado": "pendiente_validacion"
+  },
+  "clientsDb": {
+    "_id": {
+      "i0": 7018398,
+      "i1": 8258113,
+      "i2": 2285345,
+      "i3": 12511307
+    },
+    "estado": "activo"
+  },
+  "authDb": {
+    "rol": "cliente",
+    "estado": "activo"
+  }
+}
