@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fukusuke Sushi Delivery — Menú</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/paginas/catalogo.js"></script>
+</head>
+<body>
+  <main>
+    <section class="portada">
+      <div class="contenedor">
+        <div>
+          <div class="antetitulo">EST. 2012 — MAIPÚ, SANTIAGO DE CHILE</div>
+          <h1>Sushi Artesanal, Directo a Tu Hogar</h1>
+          <p>En Fukusuke honramos las técnicas tradicionales japonesas con mariscos frescos del Pacífico. Entrega rápida, presentación exquisita e ingredientes premium.</p>
+          <div class="botones">
+            <a href="#carta" class="btn btn-primario">Explorar Menú Completo</a>
+            <a href="#despacho" class="btn btn-secundario">Info Despacho Gratis</a>
+          </div>
+        </div>
+        <div class="portada-img"><img src="assets/img/hero.jpg" alt="Tabla de sushi y sashimi de Fukusuke"></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="carta">
+      <div class="contenedor">
+        <h2 class="seccion-titulo">Rolls de Sushi Premium</h2>
+        <p class="seccion-sub">Combinaciones seleccionadas elaboradas con ingredientes frescos de primera calidad. Precios y disponibilidad en línea.</p>
+        <div class="filtros" role="tablist" aria-label="Categorías">
+          <button class="filtro activo" data-categoria="">Todos</button>
+          <button class="filtro" data-categoria="rolls">Rolls</button>
+          <button class="filtro" data-categoria="nigiri">Nigiri</button>
+          <button class="filtro" data-categoria="entradas">Entradas</button>
+          <button class="filtro" data-categoria="promociones">Promociones</button>
+          <button class="filtro" data-categoria="compartir">Para compartir</button>
+          <button class="filtro" data-oferta="true">🔥 Ofertas</button>
+        </div>
+        <div id="estado-catalogo" class="oculto"></div>
+        <div class="productos" id="productos" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="despacho" style="padding-top:0">
+      <div class="contenedor">
+        <div class="aviso aviso-info"><div><strong>Despacho gratuito en un radio de 3 kilómetros</strong>Despachamos desde nuestro local en Maipú. Las direcciones fuera del radio no pueden recibir pedidos; se valida al confirmar tu compra.</div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

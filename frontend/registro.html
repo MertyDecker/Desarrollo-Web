@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fukusuke — Crear cuenta</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/paginas/registro.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="dos-columnas">
+      <div class="club">
+        <img src="assets/img/club.jpg" alt="">
+        <div class="texto">
+          <h3 style="color:var(--coral);font-size:1.5rem">CLUB FUKUSUKE</h3>
+          <div>
+            <h2>Desbloquea beneficios exclusivos y degustaciones privadas</h2>
+            <p style="color:#d6cfc9;margin:14px 0 24px">Regístrate para guardar tus direcciones, hacer seguimiento de tus pedidos y recibir tu boleta digital por correo.</p>
+            <ul class="lista-check"><li>Pagos con Webpay, Servipag o transferencia</li><li>Guarda hasta 5 direcciones para entregas fáciles</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <section class="tarjeta panel-form" id="paso-registro">
+        <h1>Crear Cuenta</h1>
+        <p>Regístrate ahora para comenzar a procesar pedidos al instante.</p>
+        <div id="mensaje-registro" class="oculto" style="margin-bottom:16px"></div>
+        <form id="form-registro" class="rejilla-form" novalidate>
+          <div class="campo"><label for="run">RUN</label><input id="run" name="run" placeholder="12.345.678-5" required autocomplete="off"><span class="error-campo"></span></div>
+          <div class="campo"><label for="nombre">Nombre Completo</label><input id="nombre" name="nombre" placeholder="Sebastián Allende" required minlength="2" maxlength="100" autocomplete="name"><span class="error-campo"></span></div>
+          <div class="campo ancho"><label for="direccion">Dirección</label><input id="direccion" name="direccion" placeholder="Av. Pajaritos 2100, depto 304" required minlength="5" maxlength="150" autocomplete="street-address"><span class="error-campo"></span></div>
+          <div class="campo"><label for="comuna">Comuna</label><input id="comuna" name="comuna" placeholder="Maipú" required minlength="2" maxlength="60"><span class="error-campo"></span></div>
+          <div class="campo"><label for="provincia">Provincia</label><input id="provincia" name="provincia" placeholder="Santiago" maxlength="60"><span class="error-campo"></span></div>
+          <div class="campo ancho"><label for="region">Región</label><input id="region" name="region" placeholder="Metropolitana" required minlength="2" maxlength="60"><span class="error-campo"></span></div>
+          <div class="campo ancho"><label for="correo">Correo Electrónico</label><input id="correo" name="correo" type="email" placeholder="s.allende@correo.cl" required maxlength="120" autocomplete="email"><span class="ayuda">Se enviará un código para validar tu cuenta mediante la API</span><span class="error-campo"></span></div>
+          <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" placeholder="+56 9 8765 4321" required autocomplete="tel"><span class="error-campo"></span></div>
+          <div class="campo"><label for="password">Contraseña</label><input id="password" name="password" type="password" placeholder="Mínimo 8 caracteres" required minlength="8" maxlength="128" autocomplete="new-password"><span class="error-campo"></span></div>
+          <div class="ancho"><button class="btn btn-primario" style="width:100%" type="submit">Registrarse</button></div>
+          <p class="ancho" style="color:var(--muted);font-size:.88rem;text-align:center">¿Ya tienes cuenta? <a href="login.html" style="color:var(--coral)">Inicia sesión</a></p>
+        </form>
+      </section>
+
+      <section class="tarjeta panel-form oculto" id="paso-codigo">
+        <h1>Valida tu correo</h1>
+        <p>Enviamos un código de 6 dígitos a <strong id="correo-enviado"></strong>. Vence en 15 minutos.</p>
+        <div id="mensaje-codigo" class="oculto" style="margin-bottom:16px"></div>
+        <form id="form-codigo" novalidate style="display:grid;gap:16px">
+          <div class="campo"><label for="codigo">Código de verificación</label><input id="codigo" name="codigo" inputmode="numeric" maxlength="6" placeholder="123456" required autocomplete="one-time-code"></div>
+          <button class="btn btn-primario" type="submit">Validar y activar cuenta</button>
+        </form>
+        <p style="color:var(--muted);font-size:.82rem;margin-top:16px">Entorno de pruebas: el correo es simulado. El código aparece en <code>local-data/correos.log</code> o en el log del servicio <em>clients</em>.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

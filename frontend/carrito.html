@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fukusuke — Carrito y pago</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/paginas/carrito.js"></script>
+</head>
+<body>
+  <main class="contenedor">
+    <div class="dos-columnas">
+      <section>
+        <h1 style="font-size:2rem;margin-bottom:20px">Tu Pedido Premium</h1>
+        <div class="pasos" aria-label="Pasos de la compra">
+          <span class="paso" data-paso="1">1. Carrito</span><span class="paso" data-paso="2">2. Dirección</span><span class="paso" data-paso="3">3. Confirmación</span><span class="paso" data-paso="4">4. Pago</span>
+        </div>
+        <div class="aviso aviso-info" style="margin-bottom:20px"><div><strong>Despacho gratuito en un radio de 3 kilómetros</strong>Despachamos solo dentro de 3 km del local en Maipú. Se valida al confirmar.</div></div>
+        <div id="mensaje" class="oculto" style="margin-bottom:16px"></div>
+        <div id="lineas"></div>
+
+        <div id="bloque-direccion" class="tarjeta oculto" style="padding:22px;margin-top:8px">
+          <h2 style="font-size:1.2rem;margin-bottom:14px">Dirección de despacho</h2>
+          <div id="direcciones" class="direcciones"></div>
+          <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--coral);font-weight:700">+ Agregar otra dirección</summary>
+            <form id="form-direccion" class="rejilla-form" style="margin-top:12px" novalidate>
+              <div class="campo ancho"><label for="d-direccion">Dirección</label><input id="d-direccion" name="direccion"><span class="error-campo"></span></div>
+              <div class="campo"><label for="d-comuna">Comuna</label><input id="d-comuna" name="comuna"><span class="error-campo"></span></div>
+              <div class="campo"><label for="d-provincia">Provincia</label><input id="d-provincia" name="provincia"><span class="error-campo"></span></div>
+              <div class="campo ancho"><label for="d-region">Región</label><input id="d-region" name="region" value="Metropolitana"><span class="error-campo"></span></div>
+              <div class="ancho"><button class="btn btn-secundario btn-chico" type="submit">Guardar dirección</button></div>
+            </form>
+          </details>
+        </div>
+        <p style="color:var(--muted);font-size:.85rem;margin-top:16px">ⓘ Los despachos salen de cocina cada 20 minutos para garantizar la temperatura óptima.</p>
+      </section>
+
+      <aside class="tarjeta resumen" id="resumen">
+        <h2>Resumen del Pedido</h2>
+        <div class="fila"><span>Subtotal Artículos</span><span id="r-subtotal">$0</span></div>
+        <div class="fila"><span>Envío (Dentro de 3km)</span><span class="gratis" id="r-envio">GRATIS</span></div>
+        <div class="fila"><span>Empaque Ecológico</span><span id="r-empaque">$1.200</span></div>
+        <div class="fila total"><span>Total</span><span id="r-total">$0</span></div>
+        <p id="r-nota" style="color:var(--muted);font-size:.78rem;margin-top:6px">Estimado. El total definitivo lo calcula el servidor al confirmar.</p>
+
+        <div id="accion-confirmar" style="margin-top:18px">
+          <button class="btn btn-primario" style="width:100%" id="btn-confirmar">Confirmar pedido</button>
+        </div>
+
+        <div id="accion-pago" class="oculto" style="margin-top:18px">
+          <p style="font-size:.8rem;color:var(--muted)">APIs de Pago Chilenas Integradas:</p>
+          <div class="medios" role="radiogroup">
+            <label class="medio"><input type="radio" name="medio" value="webpay" checked>Webpay</label>
+            <label class="medio"><input type="radio" name="medio" value="servipag">Servipag</label>
+            <label class="medio"><input type="radio" name="medio" value="transferencia">Transferencia</label>
+          </div>
+          <button class="btn btn-primario" style="width:100%" id="btn-pagar">Pagar</button>
+          <button class="btn-texto" style="margin-top:12px;width:100%" id="btn-anular-pendiente">Anular este pedido</button>
+        </div>
+        <div id="resultado-pago" class="oculto" style="margin-top:18px"></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
