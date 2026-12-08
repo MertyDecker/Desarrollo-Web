@@ -1,12 +1,12 @@
-# Fukusuke Sushi Delivery — backend de microservicios
+# Fukusuke Sushi Delivery — frontend y backend de microservicios
 
-Proyecto de la Unidad 2 (Evaluación 2): backend seguro construido a partir de los datos y eventos del frontend
-responsivo de Fukusuke Sushi. La conexión de las pantallas con la API corresponde a la Evaluación 3.
+Backend seguro de microservicios (Evaluación 2) y frontend conectado a la API a través del API Gateway
+(Evaluación 3). Documentación de la integración y su validación: [`docs/evaluacion3/`](docs/evaluacion3/README.md).
 
 ## Estructura
 
 ```
-frontend/                 Páginas del sitio (Evaluación 1)
+frontend/                 Sitio web conectado a la API (index-evaluacion1.html: versión estática original)
 services/api-gateway/     API Gateway: único punto público (puerto 8080)
 services/auth/            Credenciales, sesiones y tokens JWT (ES256)
 services/clients/         Registro, validación de correo, perfil y direcciones
@@ -15,7 +15,7 @@ services/orders/          Pedidos, totales, estados e idempotencia
 services/payments/        Pagos y aviso firmado del proveedor
 services/graphql-gateway/ GraphQL Gateway privado (agregaciones de lectura)
 infra/                    Inicialización de las bases de datos (Docker)
-scripts/                  Arranque local, secretos, pruebas de seguridad y de carga
+scripts/                  Arranque local, servidor del frontend, pasarela de pago de prueba, logs y pruebas
 docs/                     Informe por módulo, modelo C4, evidencias y mockups
 docker-compose.yml        Despliegue reproducible con redes pública y privada
 ```
@@ -31,8 +31,14 @@ npm run local
 ```
 
 Genera los secretos en `./secrets` (muestra la clave del administrador `admin@fukusuke.cl`), instala las
-dependencias, descarga y arranca MongoDB 7 con datos persistentes en `local-data/` y levanta los 7 servicios.
-El backend queda en **http://localhost:8080**. Detener: `Ctrl+C`.
+dependencias, descarga y arranca MongoDB 7 con datos persistentes en `local-data/` y levanta los 7 servicios,
+el frontend y la pasarela de pago de prueba.
+
+- **Página web: http://localhost:5500**
+- API Gateway: http://localhost:8080
+- Pasarela de pago de prueba: http://localhost:8090 (no cobra dinero; firma el aviso de pago como el proveedor)
+
+Detener: `Ctrl+C`.
 
 ### Opción B: con Docker
 
@@ -42,7 +48,8 @@ docker run --rm -v "${PWD}:/work" -w /work node:22-alpine node scripts/generar-s
 docker compose up --build
 ```
 
-Solo el API Gateway queda publicado (`127.0.0.1:8080`). Los servicios y las bases están en una red interna.
+Quedan publicados solo el frontend (`127.0.0.1:5500`), el API Gateway (`127.0.0.1:8080`) y la pasarela de
+prueba (`127.0.0.1:8090`). Los servicios y las bases están en una red interna.
 
 ### Prueba rápida
 
@@ -60,6 +67,7 @@ Los códigos de verificación de correo quedan en `local-data/correos.log` (modo
 | `npm run seguridad` | 65 pruebas de integración y ataque contra el backend en marcha; deja la evidencia en `docs/evidencias/resultado-pruebas.md` |
 | `npm run carga` | Prueba de carga (arrancar antes con `PRUEBA_CARGA=true npm run local`); reporte en `docs/evidencias/prueba-carga.md` |
 | `npm run pago -- <pagoId> <monto>` | Simula el aviso firmado del proveedor de pagos |
+| `npm run logs -- <código>` | Sigue una petición (el "código de seguimiento" que muestra la página) por todos los servicios |
 
 ## Avances
 
@@ -69,6 +77,7 @@ Los códigos de verificación de correo quedan en `local-data/correos.log` (modo
 | 8 | Dominio y sistemas (M2, M3), seguridad y API Gateway (M4, M5, M6): `auth`, `clients`, gateway y secretos | `avance-8-seguridad-gateway` |
 | 9 | `orders`, `payments`, GraphQL Gateway, arranque sin Docker, pruebas de seguridad y carga, M7–M10 y modelo C4 | `avance-9-pedidos-pagos-local` |
 | 10 | Requisitos del Caso 19 pendientes: local en Maipú y despacho solo en 3 km, perfiles dueño/cajero/despacho, mantenedores de usuarios y clientes, anulación con motivo, venta y boleta por correo, reporte de ventas, órdenes de despacho, ofertas y disponibilidad | `avance-10-requisitos-caso19` |
+| 11 | Evaluación 3, parte 1: frontend conectado (menú, registro, sesión, cuenta, carrito y pago con pasarela de prueba), logs de trazabilidad, línea base, inventario de flujos y plan de pruebas | `avance-11-integracion-frontend` |
 
 ## Documentación
 
@@ -86,6 +95,7 @@ Los códigos de verificación de correo quedan en `local-data/correos.log` (modo
 | 10 Backend completo e integración verificable | `docs/modulo-10-integracion.md` |
 | Modelo C4 (Structurizr DSL: C1, C2, C3, dinámicas y despliegue) | `docs/c4/fukusuke.dsl` |
 | Evidencias de ejecución | `docs/evidencias/` |
+| Evaluación 3: integración y validación | `docs/evaluacion3/` |
 
 ## Perfiles
 
