@@ -33,8 +33,12 @@ function instalarAutenticacionDeServicio(app, serviceTokens, { rutasLibres = ['/
         if (iguales(recibido, secreto)) caller = nombre;
       }
     }
-    if (!caller) return reply.code(401).send({ error: 'No autorizado' });
+    if (!caller) {
+      request.log.warn({ evento: 'servicio_rechazado' }, 'llamada sin token de servicio válido: rechazada (401)');
+      return reply.code(401).send({ error: 'No autorizado' });
+    }
     request.caller = caller;
+    request.log.info({ evento: 'servicio_verificado', llamador: caller }, `token de servicio de "${caller}" verificado`);
   });
 }
 
@@ -42,6 +46,7 @@ function instalarAutenticacionDeServicio(app, serviceTokens, { rutasLibres = ['/
 function soloLlamadores(...permitidos) {
   return async (request, reply) => {
     if (!permitidos.includes(request.caller)) {
+      request.log.warn({ evento: 'llamador_no_permitido', llamador: request.caller }, 'el llamador no tiene permiso para esta ruta (403)');
       return reply.code(403).send({ error: 'Acceso denegado' });
     }
   };

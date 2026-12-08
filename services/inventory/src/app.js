@@ -321,6 +321,8 @@ function buildApp({ repo, serviceTokens, logger = false }) {
     },
     async (request, reply) => {
       const r = await repo.reservar(request.params.id, request.body.pedidoId, request.body.cantidad);
+      if (r.ok) request.log.info({ evento: 'persistencia', db: 'inventory_db', productoId: request.params.id }, `reserva de ${r.cantidad} u. guardada en inventory_db`);
+      else request.log.warn({ evento: 'reserva_rechazada', productoId: request.params.id, motivo: r.motivo }, 'reserva rechazada');
       if (r.ok) return reply.code(201).send({ productoId: request.params.id, pedidoId: request.body.pedidoId, cantidad: r.cantidad, repetida: !!r.repetida });
       if (r.motivo === 'no_existe') return reply.code(404).send({ error: 'Producto no encontrado' });
       return reply.code(409).send({ error: 'Stock insuficiente' });

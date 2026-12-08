@@ -30,7 +30,7 @@ services:
       ORDERS_URL: http://orders:3004
       PAYMENTS_URL: http://payments:3005
       GRAPHQL_URL: http://graphql-gateway:3006
-      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5500}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5500,http://127.0.0.1:5500}
       JWT_PUBLIC_KEY_FILE: /run/secrets/jwt_public_key
       SVC_TOKEN_INVENTORY_FILE: /run/secrets/svc_token_gateway_inventory
       SVC_TOKEN_CLIENTS_FILE: /run/secrets/svc_token_gateway_clients
@@ -129,6 +129,8 @@ services:
       PORT: 3005
       MONGO_URL: mongodb://${MONGO_PAYMENTS_USER:?falta en .env}:${MONGO_PAYMENTS_PASSWORD:?falta en .env}@mongo-payments:27017/${MONGO_PAYMENTS_DB:-payments_db}
       ORDERS_URL: http://orders:3004
+      # Página de pago que abre el NAVEGADOR (por eso usa localhost y no el nombre interno).
+      URL_PROVEEDOR_PAGOS: ${URL_PROVEEDOR_PAGOS:-http://localhost:8090/pagar}
       PAYMENTS_WEBHOOK_SECRET_FILE: /run/secrets/payments_webhook_secret
       SVC_TOKEN_GATEWAY_FILE: /run/secrets/svc_token_gateway_payments
       SVC_TOKEN_PAYMENTS_ORDERS_FILE: /run/secrets/svc_token_payments_orders
@@ -137,6 +139,44 @@ services:
       mongo-payments: { condition: service_healthy }
       orders: { condition: service_healthy }
     networks: [private]
+    restart: unless-stopped
+
+  # Frontend estático (HTML + JS) con cabeceras de seguridad. Solo habla con el API Gateway.
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["node", "scripts/servidor-frontend.js"]
+    environment:
+      FRONTEND_HOST: 0.0.0.0
+      FRONTEND_PORT: 5500
+    volumes:
+      - ./frontend:/app/frontend:ro
+      - ./scripts/servidor-frontend.js:/app/scripts/servidor-frontend.js:ro
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5500}:5500"
+    networks: [public]
+    restart: unless-stopped
+
+  # Pasarela de pago DE PRUEBA (doble del proveedor externo). Firma el aviso con el
+  # secreto compartido y lo envía al API Gateway por la red pública, como el proveedor real.
+  pasarela:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["node", "scripts/pasarela-sandbox.js"]
+    environment:
+      PASARELA_HOST: 0.0.0.0
+      PASARELA_PORT: 8090
+      GATEWAY_URL: http://api-gateway:8080
+      FRONTEND_ORIGINS: http://localhost:5500,http://127.0.0.1:5500
+      PAYMENTS_WEBHOOK_SECRET_FILE: /run/secrets/payments_webhook_secret
+    secrets: [payments_webhook_secret]
+    volumes:
+      - ./scripts/pasarela-sandbox.js:/app/scripts/pasarela-sandbox.js:ro
+    ports:
+      - "127.0.0.1:8090:8090"
+    depends_on:
+      api-gateway: { condition: service_started }
+    networks: [public]
     restart: unless-stopped
 
   # GraphQL Gateway: privado, sin base de datos propia. Solo agrega contratos internos.

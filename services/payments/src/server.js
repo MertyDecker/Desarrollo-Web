@@ -22,6 +22,8 @@ async function main() {
     repo: repoMongo,
     orders: crearOrdersClient({ baseUrl: requerida('ORDERS_URL'), token: leerSecreto('SVC_TOKEN_PAYMENTS_ORDERS_FILE') }),
     webhookSecret: leerSecreto('PAYMENTS_WEBHOOK_SECRET_FILE'),
+    // Página de pago del proveedor. En local: la pasarela de prueba (scripts/pasarela-sandbox.js).
+    urlProveedor: process.env.URL_PROVEEDOR_PAGOS || undefined,
     serviceTokens: { gateway: leerSecreto('SVC_TOKEN_GATEWAY_FILE') },
     logger: true
   });

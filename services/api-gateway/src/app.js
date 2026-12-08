@@ -24,7 +24,7 @@ const { verificarJwt } = require('./jwt');
  * @param config.publicKeyPem   clave pública ES256 de auth
  * @param config.upstreams      { inventory: 'http://inventory:3001', ... }
  * @param config.serviceTokens  { inventory: '...', clients: '...', auth: '...' }
- * @param config.corsOrigin     origen permitido del frontend (o false)
+ * @param config.corsOrigin     origen(es) permitido(s) del frontend, separados por coma (o false)
  * @param config.timeoutMs      tiempo máximo de espera hacia un servicio
  * @param config.limiteGlobal   solicitudes por minuto por IP (por defecto 120)
  * @param config.factorLimites  multiplicador de todos los límites (1; solo la prueba de carga lo sube)
@@ -51,7 +51,7 @@ async function buildApp({ config, logger = false, ahora = () => Date.now() }) {
 
   await app.register(cors, {
     // Lista con un solo origen: la cabecera solo se envía si el origen coincide.
-    origin: config.corsOrigin ? [config.corsOrigin] : false,
+    origin: config.corsOrigin ? String(config.corsOrigin).split(',').map((o) => o.trim()).filter(Boolean) : false,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
     allowedHeaders: ['content-type', 'authorization', 'x-request-id', 'idempotency-key'],
     exposedHeaders: ['x-request-id', 'idempotent-replay']
@@ -85,9 +85,9 @@ async function buildApp({ config, logger = false, ahora = () => Date.now() }) {
   app.get('/health', { config: { rateLimit: false } }, async () => ({ status: 'ok', service: 'api-gateway' }));
 
   // ---- Autenticación y autorización -----------------------------------------
-  async function revocado(jti) {
+  async function revocado(jti, requestId) {
     const res = await fetch(`${upstreams.auth}/internal/tokens/${encodeURIComponent(jti)}`, {
-      headers: { 'x-service-token': serviceTokens.auth },
+      headers: { 'x-service-token': serviceTokens.auth, 'x-request-id': requestId },
       signal: AbortSignal.timeout(timeoutMs)
     });
     if (!res.ok) throw new Error(`auth respondió ${res.status}`);
@@ -99,27 +99,37 @@ async function buildApp({ config, logger = false, ahora = () => Date.now() }) {
       const cabecera = request.headers.authorization || '';
       const [tipo, token] = cabecera.split(' ');
       if (tipo !== 'Bearer' || !token) {
+        request.log.warn({ evento: 'acceso_denegado', ruta: ruta.id, motivo: 'sin_token' }, `${ruta.id}: sin sesión (401)`);
         reply.header('www-authenticate', 'Bearer');
         return reply.code(401).send({ error: 'Autenticación requerida' });
       }
       let payload;
       try {
         payload = verificarJwt(token, publicKeyPem, ahora());
-      } catch {
+      } catch (err) {
+        request.log.warn({ evento: 'acceso_denegado', ruta: ruta.id, motivo: err.message }, `${ruta.id}: token rechazado (401)`);
         reply.header('www-authenticate', 'Bearer error="invalid_token"');
         return reply.code(401).send({ error: 'Token inválido o vencido' });
       }
       // Si no se puede confirmar la revocación, se rechaza (falla cerrado).
       try {
-        if (await revocado(payload.jti)) return reply.code(401).send({ error: 'Sesión cerrada' });
+        if (await revocado(payload.jti, request.id)) {
+          request.log.warn({ evento: 'acceso_denegado', ruta: ruta.id, motivo: 'sesion_revocada' }, `${ruta.id}: sesión cerrada (401)`);
+          return reply.code(401).send({ error: 'Sesión cerrada' });
+        }
       } catch (err) {
         request.log.error({ err }, 'no se pudo consultar la revocación');
         return reply.code(503).send({ error: 'Servicio temporalmente no disponible' });
       }
       if (!ruta.acceso.includes(payload.rol)) {
+        request.log.warn({ evento: 'acceso_denegado', ruta: ruta.id, rol: payload.rol, motivo: 'rol' }, `${ruta.id}: rol "${payload.rol}" sin permiso (403)`);
         return reply.code(403).send({ error: 'Acceso denegado' });
       }
       request.usuario = { id: payload.sub, rol: payload.rol, jti: payload.jti, exp: payload.exp };
+      request.log.info(
+        { evento: 'acceso_autorizado', ruta: ruta.id, rol: payload.rol, usuario: payload.sub },
+        `${ruta.id}: token ES256 válido, revocación consultada en auth, rol "${payload.rol}" autorizado`
+      );
     };
   }
 
@@ -174,6 +184,10 @@ async function buildApp({ config, logger = false, ahora = () => Date.now() }) {
         request.log.error({ servicio, status: res.status }, 'respuesta de error de un servicio interno');
         return reply.code(502).send({ error: 'Servicio no disponible' });
       }
+      request.log.info(
+        { evento: 'enrutado', ruta: ruta.id, servicio, destino: `${ruta.metodo} ${ruta.destino.ruta}`, status: res.status },
+        `${ruta.id} enrutado a ${servicio} (${ruta.metodo} ${ruta.destino.ruta}) → ${res.status}`
+      );
       const replay = res.headers.get('idempotent-replay');
       if (replay) reply.header('idempotent-replay', replay);
       if (res.status === 204) return reply.code(204).send();

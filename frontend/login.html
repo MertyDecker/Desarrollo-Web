@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fukusuke — Iniciar sesión</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/paginas/login.js"></script>
+</head>
+<body>
+  <main class="contenedor" style="display:grid;place-items:center;padding:56px 0">
+    <section class="tarjeta panel-form" style="width:min(460px,100%)">
+      <h1>Iniciar Sesión</h1>
+      <p>Clientes y personal del restaurante ingresan aquí.</p>
+      <div id="mensaje" class="oculto" style="margin-bottom:16px"></div>
+      <form id="form-login" novalidate style="display:grid;gap:16px">
+        <div class="campo"><label for="correo">Correo Electrónico</label><input id="correo" type="email" required autocomplete="username"></div>
+        <div class="campo"><label for="password">Contraseña</label><input id="password" type="password" required autocomplete="current-password"></div>
+        <button class="btn btn-primario" type="submit">Ingresar</button>
+      </form>
+      <p style="color:var(--muted);font-size:.88rem;text-align:center;margin-top:18px">¿No tienes cuenta? <a href="registro.html" style="color:var(--coral)">Regístrate</a></p>
+    </section>
+  </main>
+</body>
+</html>

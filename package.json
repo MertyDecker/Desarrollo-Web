@@ -1,14 +1,17 @@
 {
   "name": "fukusuke-backend",
   "version": "1.0.0",
-  "description": "Backend de microservicios de Fukusuke Sushi Delivery: arranque local sin Docker y pruebas.",
+  "description": "Fukusuke Sushi Delivery: arranque local sin Docker (backend, frontend y pasarela de prueba), pruebas y bitácora.",
   "private": true,
   "scripts": {
     "local": "node scripts/local.js",
     "pruebas": "node scripts/pruebas-unitarias.js",
     "seguridad": "node scripts/pruebas-seguridad.js",
     "carga": "node scripts/prueba-carga.js",
-    "pago": "node scripts/simular-pago.js"
+    "pago": "node scripts/simular-pago.js",
+    "logs": "node scripts/logs.js",
+    "frontend": "node scripts/servidor-frontend.js",
+    "pasarela": "node scripts/pasarela-sandbox.js"
   },
   "engines": {
     "node": ">=20"

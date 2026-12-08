@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fukusuke — Mi cuenta</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/paginas/cuenta.js"></script>
+</head>
+<body>
+  <main class="contenedor" style="padding:48px 0">
+    <h1 style="font-size:2rem;margin-bottom:24px">Mi cuenta</h1>
+    <div id="mensaje" class="oculto" style="margin-bottom:16px"></div>
+    <div class="dos-columnas" style="padding:0">
+      <section class="tarjeta panel-form">
+        <h2 style="font-size:1.3rem;margin-bottom:16px">Datos personales</h2>
+        <form id="form-perfil" class="rejilla-form" novalidate>
+          <div class="campo"><label>RUN</label><input id="p-run" disabled></div>
+          <div class="campo"><label>Correo</label><input id="p-correo" disabled></div>
+          <div class="campo"><label for="p-nombre">Nombre</label><input id="p-nombre" name="nombre" required minlength="2" maxlength="100"><span class="error-campo"></span></div>
+          <div class="campo"><label for="p-telefono">Teléfono</label><input id="p-telefono" name="telefono" required><span class="error-campo"></span></div>
+          <div class="ancho"><button class="btn btn-primario" type="submit">Guardar cambios</button></div>
+        </form>
+        <p style="color:var(--muted);font-size:.82rem;margin-top:12px">El RUN y el correo no se pueden modificar.</p>
+      </section>
+      <section class="tarjeta panel-form">
+        <h2 style="font-size:1.3rem;margin-bottom:16px">Mis direcciones</h2>
+        <div id="lista-direcciones" class="direcciones"></div>
+        <h3 style="font-size:1rem;margin:22px 0 12px">Agregar dirección</h3>
+        <form id="form-direccion" class="rejilla-form" novalidate>
+          <div class="campo ancho"><label for="d-direccion">Dirección</label><input id="d-direccion" name="direccion" required><span class="error-campo"></span></div>
+          <div class="campo"><label for="d-comuna">Comuna</label><input id="d-comuna" name="comuna" required><span class="error-campo"></span></div>
+          <div class="campo"><label for="d-provincia">Provincia</label><input id="d-provincia" name="provincia"><span class="error-campo"></span></div>
+          <div class="campo ancho"><label for="d-region">Región</label><input id="d-region" name="region" required value="Metropolitana"><span class="error-campo"></span></div>
+          <div class="ancho"><button class="btn btn-secundario" type="submit">Agregar dirección</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
