@@ -91,7 +91,7 @@ function buildApp({ repo, orders, webhookSecret, serviceTokens, urlProveedor = '
     },
     async (request, reply) => {
       const u = request.usuario;
-      const pedido = await orders.pedido(request.params.pedidoId);
+      const pedido = await orders.pedido(request.params.pedidoId, request.id);
       // Pedido ajeno o inexistente: misma respuesta.
       if (!pedido || pedido.clienteId !== u.id) return reply.code(404).send({ error: 'Pedido no encontrado' });
       if (pedido.estado !== 'pendiente_pago') return reply.code(409).send({ error: `El pedido está en estado ${pedido.estado}` });
@@ -113,6 +113,7 @@ function buildApp({ repo, orders, webhookSecret, serviceTokens, urlProveedor = '
       };
       const r = await repo.crear(pago);
       if (r.duplicado) return reply.code(200).send(aDto(r.pago, u.rol));
+      request.log.info({ evento: 'persistencia', db: 'payments_db', pagoId: pago.id }, `cobro ${pago.id} creado en payments_db (pendiente)`);
       return reply.code(201).send(aDto(pago, u.rol));
     }
   );
@@ -163,6 +164,7 @@ function buildApp({ repo, orders, webhookSecret, serviceTokens, urlProveedor = '
         return reply.code(401).send({ error: 'Firma inválida' });
       }
       const ev = request.body;
+      request.log.info({ evento: 'webhook_verificado', pagoId: ev.pagoId, estado: ev.estado }, 'aviso del proveedor con firma HMAC válida');
 
       // Idempotencia por evento: el mismo aviso dos veces no cambia nada.
       if (await repo.eventoProcesado(ev.eventoId)) return { recibido: true, duplicado: true };
@@ -180,10 +182,11 @@ function buildApp({ repo, orders, webhookSecret, serviceTokens, urlProveedor = '
 
       if (ev.estado === 'aprobado') {
         // Primero orders confirma el pedido; si no responde, el proveedor reintenta.
-        await orders.marcarPagado(pago.pedidoId, pago.id, pago.monto);
+        await orders.marcarPagado(pago.pedidoId, pago.id, pago.monto, request.id);
       }
       const final = await repo.cambiarEstado(pago.id, 'pendiente', ev.estado);
       await repo.registrarEvento(ev.eventoId, pago.id);
+      request.log.info({ evento: 'persistencia', db: 'payments_db', pagoId: pago.id }, `pago ${pago.id} guardado en payments_db como ${(final || pago).estado}`);
       return { recibido: true, estado: (final || pago).estado };
     }
   );

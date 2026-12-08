@@ -169,6 +169,7 @@ function buildApp({ repo, authClient, mailer, serviceTokens, ahora = () => Date.
       } catch (err) {
         request.log.error({ err }, 'no se pudo enviar el código de verificación');
       }
+      request.log.info({ evento: 'persistencia', db: 'clients_db', clienteId: cliente.id }, `cliente ${cliente.id} guardado en clients_db (pendiente_validacion)`);
       return reply.code(201).send({ id: cliente.id, correo, estado: 'pendiente_validacion' });
     }
   );

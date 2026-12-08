@@ -228,6 +228,7 @@ function buildApp({
         if (previo.huella !== firma) {
           return reply.code(422).send({ error: 'La clave de idempotencia ya se usó con otro contenido' });
         }
+        request.log.info({ evento: 'idempotencia', pedidoId: previo.id }, 'Idempotency-Key ya usada: se devuelve el mismo pedido sin crear otro');
         reply.header('idempotent-replay', 'true');
         return reply.code(200).send(aDto(previo, u.rol));
       }
@@ -298,6 +299,7 @@ function buildApp({
         reply.header('idempotent-replay', 'true');
         return reply.code(200).send(aDto(guardado.pedido, u.rol));
       }
+      request.log.info({ evento: 'persistencia', db: 'orders_db', pedidoId, total: pedido.total }, `pedido ${pedidoId} guardado en orders_db (pendiente_pago, total ${pedido.total})`);
       return reply.code(201).send(aDto(pedido, u.rol));
     }
   );
@@ -608,6 +610,7 @@ function buildApp({
       const fecha = ahora().toISOString();
       const act = await repo.marcarPagado(p.id, request.body.pagoId, fecha, { ...CAJA_WEB, fecha });
       if (!act) return reply.code(409).send({ error: 'El pedido cambió de estado' });
+      request.log.info({ evento: 'persistencia', db: 'orders_db', pedidoId: p.id }, `pedido ${p.id} marcado como pagado en orders_db`);
       const conBoleta = await emitirYEnviarBoleta(act);
       return aDto(conBoleta, 'admin');
     }

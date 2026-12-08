@@ -14,6 +14,9 @@
  *     y exigen su token de servicio; el único punto de entrada documentado es el
  *     API Gateway en http://localhost:8080.
  *
+ *  5. Levanta el frontend (http://localhost:5500) y la pasarela de pago de prueba
+ *     (http://localhost:8090), que firma los avisos de pago como el proveedor real.
+ *
  * Detener: Ctrl+C. Los datos se conservan. Para empezar de cero: borrar ./local-data.
  */
 const fs = require('node:fs');
@@ -92,6 +95,7 @@ const SERVICIOS = [
     nombre: 'payments', puerto: 3005, db: 'payments_db',
     env: {
       ORDERS_URL: url(3004),
+      URL_PROVEEDOR_PAGOS: process.env.URL_PROVEEDOR_PAGOS || 'http://localhost:8090/pagar',
       PAYMENTS_WEBHOOK_SECRET_FILE: sec('payments_webhook_secret.txt'),
       SVC_TOKEN_GATEWAY_FILE: sec('svc_token_gateway_payments.txt'),
       SVC_TOKEN_PAYMENTS_ORDERS_FILE: sec('svc_token_payments_orders.txt')
@@ -118,7 +122,7 @@ const SERVICIOS = [
       ORDERS_URL: url(3004),
       PAYMENTS_URL: url(3005),
       GRAPHQL_URL: url(3006),
-      CORS_ORIGIN: process.env.CORS_ORIGIN || 'http://localhost:5500',
+      CORS_ORIGIN: process.env.CORS_ORIGIN || 'http://localhost:5500,http://127.0.0.1:5500',
       JWT_PUBLIC_KEY_FILE: sec('jwt_public.pem'),
       SVC_TOKEN_INVENTORY_FILE: sec('svc_token_gateway_inventory.txt'),
       SVC_TOKEN_CLIENTS_FILE: sec('svc_token_gateway_clients.txt'),
@@ -130,6 +134,7 @@ const SERVICIOS = [
   }
 ];
 
+const gw0 = () => SERVICIOS.at(-1);
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 function paso(msg) {
@@ -267,18 +272,57 @@ async function main() {
     console.log(`  ok  ${s.nombre.padEnd(16)} ${url(s.puerto)}${s.nombre === 'api-gateway' ? '   <- punto de entrada' : '   (interno)'}`);
   }
 
-  // PIDs para que la prueba de carga pueda medir CPU y memoria de cada proceso.
-  fs.writeFileSync(path.join(DATOS, 'pids.json'), JSON.stringify(Object.fromEntries(SERVICIOS.map((s, i) => [s.nombre, procesos[i].pid])), null, 2));
+  // Frontend y pasarela de prueba (no tienen base de datos ni token de servicio).
+  const EXTRAS = [
+    { nombre: 'frontend', puerto: Number(process.env.FRONTEND_PORT || 5500), script: 'servidor-frontend.js', salud: '/index.html' },
+    { nombre: 'pasarela', puerto: Number(process.env.PASARELA_PORT || 8090), script: 'pasarela-sandbox.js', salud: '/pagar/x' }
+  ];
+  for (const x of EXTRAS) {
+    const log = fs.createWriteStream(path.join(LOGS, `${x.nombre}.log`), { flags: 'a' });
+    const p = spawn(process.execPath, [path.join(__dirname, x.script)], {
+      cwd: RAIZ,
+      env: { ...process.env, GATEWAY_URL: url(gw0().puerto) },
+      stdio: ['ignore', 'pipe', 'pipe']
+    });
+    procesos.push(p);
+    p.stdout.pipe(log);
+    p.stderr.pipe(log);
+    p.on('exit', (code) => {
+      if (!cerrando) {
+        console.error(`\n  ${x.nombre} se detuvo (código ${code}). Revisa local-data/logs/${x.nombre}.log`);
+        cerrar(1);
+      }
+    });
+    let listo = false;
+    for (let i = 0; i < 50 && !listo; i++) {
+      try {
+        await fetch(`${url(x.puerto)}${x.salud}`, { signal: AbortSignal.timeout(1000) });
+        listo = true;
+      } catch {
+        await new Promise((ok) => setTimeout(ok, 200));
+      }
+    }
+    if (!listo) {
+      console.error(`  ${x.nombre} no respondió. Revisa local-data/logs/${x.nombre}.log`);
+      return cerrar(1);
+    }
+    console.log(`  ok  ${x.nombre.padEnd(16)} http://localhost:${x.puerto}${x.nombre === 'frontend' ? '   <- abrir en el navegador' : '   (pago de prueba)'}`);
+  }
+
+  // PIDs para la prueba de carga (CPU/memoria) y para las pruebas de falla controlada.
+  const nombres = [...SERVICIOS.map((s) => s.nombre), ...EXTRAS.map((x) => x.nombre)];
+  fs.writeFileSync(path.join(DATOS, 'pids.json'), JSON.stringify(Object.fromEntries(nombres.map((n, i) => [n, procesos[i].pid])), null, 2));
 
   const gw = SERVICIOS.at(-1);
   console.log(`
 ==========================================================
+ PÁGINA WEB:     http://localhost:${EXTRAS[0].puerto}
  Backend listo:  http://localhost:${gw.puerto}
    Salud:        http://localhost:${gw.puerto}/health
    Catálogo:     http://localhost:${gw.puerto}/api/v1/products?available=true
  Administrador:  ${SERVICIOS[0].env.ADMIN_EMAIL}  (clave en secrets/admin_password.txt)
  Correos simulados: local-data/correos.log
- Logs:              local-data/logs/
+ Logs:              local-data/logs/   (npm run logs -- <x-request-id> para seguir una petición)
  Pruebas de seguridad (otra terminal):  npm run seguridad
  Detener: Ctrl+C
 ==========================================================`);
