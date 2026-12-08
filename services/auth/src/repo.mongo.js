@@ -42,6 +42,10 @@ const repoMongo = {
     const res = await Credencial.updateOne({ clienteId }, { $set: { estado: 'activo' } });
     return res.matchedCount === 1;
   },
+  async eliminarCliente(clienteId) {
+    // Solo credenciales de clientes: un usuario interno no se elimina por esta vía.
+    await Credencial.deleteOne({ clienteId, rol: 'cliente' });
+  },
   async eliminarPendiente(clienteId) {
     await Credencial.deleteOne({ clienteId, estado: 'pendiente' });
   },

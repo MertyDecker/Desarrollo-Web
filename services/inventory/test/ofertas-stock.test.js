@@ -44,3 +44,13 @@ test('Disponibilidad (RF7): admin y dueño actualizan el stock; cliente y cajero
   assert.equal((await s.dueno({ method: 'PATCH', url: `/products/${id}/stock`, payload: { stock: -1 } })).statusCode, 400);
   assert.equal((await s.dueno({ method: 'DELETE', url: `/products/${id}` })).statusCode, 403, 'el dueño no da de baja productos');
 });
+
+test('S38: el panel del administrador y del dueño ve el stock; el cliente y el cajero no', async () => {
+  const s = nueva();
+  const adm = await s.admin({ method: 'GET', url: '/admin/products' });
+  assert.equal(adm.statusCode, 200);
+  assert.equal(adm.json()[0].stock, 3);
+  assert.equal((await s.dueno({ method: 'GET', url: '/admin/products' })).statusCode, 200);
+  assert.equal((await s.cliente({ method: 'GET', url: '/admin/products' })).statusCode, 403);
+  assert.equal((await s.cajero({ method: 'GET', url: '/admin/products' })).statusCode, 403);
+});

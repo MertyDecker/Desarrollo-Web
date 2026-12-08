@@ -126,6 +126,29 @@ function buildApp({ repo, serviceTokens, privateKeyPem, ahora = () => Date.now()
     }
   );
 
+  // ---- Eliminación de la cuenta por su titular (lo pide clients) -------------
+  // Borra la credencial (ya no puede iniciar sesión) y revoca el token con que se pidió.
+  app.post(
+    '/internal/credentials/:clienteId/eliminar',
+    {
+      preHandler: soloLlamadores('clients'),
+      schema: {
+        body: {
+          type: 'object',
+          additionalProperties: false,
+          properties: { jti: { type: 'string', minLength: 1, maxLength: 100 }, exp: { type: 'integer', minimum: 0 } }
+        }
+      }
+    },
+    async (request, reply) => {
+      await repo.eliminarCliente(request.params.clienteId);
+      const { jti, exp } = request.body || {};
+      if (jti && exp) await repo.revocar(jti, new Date(exp * 1000));
+      request.log.info({ evento: 'persistencia', db: 'auth_db', clienteId: request.params.clienteId }, 'credencial del cliente eliminada en auth_db y token revocado');
+      return reply.code(204).send();
+    }
+  );
+
   // ---- Compensación: si el registro falla a mitad de camino ---------------
   app.delete(
     '/internal/credentials/:clienteId',

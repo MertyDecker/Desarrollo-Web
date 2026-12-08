@@ -196,6 +196,7 @@ function buildApp({ servicios, serviceTokens, logger = false }) {
       }
       const errores = validate(schema, documento, reglas, { maxErrors: 10 });
       if (errores.length) {
+        request.log.warn({ evento: 'graphql_rechazada', codigos: errores.map((e) => e.extensions?.code || 'VALIDACION') }, 'consulta GraphQL rechazada antes de ejecutar (no se llamó a ningún servicio)');
         return reply.code(400).send({ errors: errores.map((e) => ({ message: e.message, extensions: e.extensions?.code ? e.extensions : { code: 'VALIDACION' } })) });
       }
       const op = documento.definitions.find((d) => d.kind === Kind.OPERATION_DEFINITION);
@@ -204,12 +205,13 @@ function buildApp({ servicios, serviceTokens, logger = false }) {
       }
 
       // Contexto por solicitud: identidad verificada y lotes de carga propios.
+      const svc = typeof servicios.para === 'function' ? servicios.para(request.id) : servicios;
       const ctx = {
         usuario: { id, rol },
-        servicios,
+        servicios: svc,
         parcial: false,
-        productos: crearLoader(async (ids) => new Map((await servicios.inventory.productos(ids)).map((p) => [p.id, p]))),
-        clientes: crearLoader(async (ids) => new Map(await Promise.all(ids.map(async (cid) => [cid, await servicios.clients.cliente(cid)]))))
+        productos: crearLoader(async (ids) => new Map((await svc.inventory.productos(ids)).map((p) => [p.id, p]))),
+        clientes: crearLoader(async (ids) => new Map(await Promise.all(ids.map(async (cid) => [cid, await svc.clients.cliente(cid)]))))
       };
 
       const plazo = new Promise((_, rechazar) => setTimeout(() => rechazar(new Error('plazo')), LIMITES.plazoMs).unref());
@@ -237,6 +239,10 @@ function buildApp({ servicios, serviceTokens, logger = false }) {
       if (ctx.parcial || cuerpo.errors?.some((e) => e.extensions.code === 'DEPENDENCIA_NO_DISPONIBLE')) {
         cuerpo.extensions = { parcial: true };
       }
+      request.log.info(
+        { evento: 'graphql_resuelta', parcial: !!cuerpo.extensions?.parcial, rol },
+        cuerpo.extensions?.parcial ? 'consulta GraphQL resuelta con datos PARCIALES (un subsistema no respondió)' : 'consulta GraphQL resuelta con orders, inventory y clients'
+      );
       return cuerpo;
     }
   );

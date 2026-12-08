@@ -196,6 +196,16 @@ function buildApp({ repo, serviceTokens, logger = false }) {
     }
   );
 
+  // ---- S38 Productos con stock (panel de administración y del dueño) --------
+  app.get(
+    '/admin/products',
+    {
+      preHandler: [soloGateway, requiereAdminODueno],
+      schema: { response: { 200: { type: 'array', items: productoAdmin } } }
+    },
+    async () => (await repo.list({})).map(aAdmin)
+  );
+
   // ---- S03 Agregar producto (operación de administración) -----------------
   app.post(
     '/products',

@@ -60,6 +60,9 @@ const ROUTES = [
   { id: 'S29', metodo: 'POST', ruta: '/api/v1/users', acceso: ['admin'], destino: { servicio: 'auth', ruta: '/users' }, limite: 20 },
   { id: 'S30', metodo: 'GET', ruta: '/api/v1/users', acceso: ['admin'], destino: { servicio: 'auth', ruta: '/users' } },
   { id: 'S31', metodo: 'PATCH', ruta: '/api/v1/users/:id', acceso: ['admin'], destino: { servicio: 'auth', ruta: '/users/:id' } },
+  { id: 'S38', metodo: 'GET', ruta: '/api/v1/admin/products', acceso: ['admin', 'dueno'], destino: { servicio: 'inventory', ruta: '/admin/products' } },
+  // Eliminación de la cuenta por su titular: clients anonimiza y pide a auth borrar la credencial y revocar el token.
+  { id: 'S39', metodo: 'DELETE', ruta: '/api/v1/clients/me', acceso: ['cliente'], destino: { servicio: 'clients', ruta: '/clients/me' }, reenviarToken: true, limite: 5 },
   { id: 'S32', metodo: 'PATCH', ruta: '/api/v1/products/:id/stock', acceso: ['admin', 'dueno'], destino: { servicio: 'inventory', ruta: '/products/:id/stock' } },
 
   // ---- payments -----------------------------------------------------------

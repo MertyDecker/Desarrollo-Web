@@ -236,3 +236,36 @@ test('Mantenedor de clientes (RF10): solo el administrador lista, ve y bloquea; 
   assert.deepEqual(t.auth.llamadas.estado, [{ id, estado: 'bloqueado' }]);
   assert.equal((await t.llamar({ method: 'GET', url: `/admin/clients/${id}`, headers: admin })).json().registradoPor, 'web');
 });
+
+test('S39: el titular elimina su cuenta con confirmación; auth borra la credencial y los datos se anonimizan', async () => {
+  const auth = authFalso();
+  const llamadas = [];
+  auth.eliminarCuenta = async (id, token) => llamadas.push({ id, token });
+  const s = nueva({ auth });
+  const id = (await s.llamar({ method: 'POST', url: '/clients', payload: REGISTRO })).json().id;
+
+  const sinConfirmar = await s.llamar({ method: 'DELETE', url: '/clients/me', payload: {} }, id);
+  assert.equal(sinConfirmar.statusCode, 400, 'exige escribir ELIMINAR');
+
+  const r = await s.llamar({ method: 'DELETE', url: '/clients/me', payload: { confirmacion: 'ELIMINAR' }, headers: { 'x-token-jti': 'j-1', 'x-token-exp': '1999999999' } }, id);
+  assert.equal(r.statusCode, 204);
+  assert.deepEqual(llamadas, [{ id, token: { jti: 'j-1', exp: 1999999999 } }]);
+  const c = s.repo.items.get(id);
+  assert.equal(c.estado, 'eliminado');
+  assert.equal(c.nombre, 'Cliente eliminado');
+  assert.ok(!JSON.stringify(c).includes('12345678'), 'el RUN ya no está');
+  assert.ok(!JSON.stringify(c).toLowerCase().includes('allende'), 'ni el nombre ni el correo');
+  assert.equal((await s.llamar({ method: 'GET', url: '/clients/me' }, id)).statusCode, 404);
+});
+
+test('S39: si auth no responde no se borra nada y se puede reintentar (503)', async () => {
+  const auth = authFalso();
+  auth.eliminarCuenta = async () => {
+    throw new Error('auth caído');
+  };
+  const s = nueva({ auth });
+  const id = (await s.llamar({ method: 'POST', url: '/clients', payload: REGISTRO })).json().id;
+  const r = await s.llamar({ method: 'DELETE', url: '/clients/me', payload: { confirmacion: 'ELIMINAR' } }, id);
+  assert.equal(r.statusCode, 503);
+  assert.equal(s.repo.items.get(id).nombre, REGISTRO.nombre, 'los datos siguen intactos');
+});
