@@ -181,6 +181,39 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .tabla tr:hover td { background: #1a1a1a; }
 .mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.82rem; }
 
+/* ---------- Mis pedidos y panel ---------- */
+.pedido { padding: 22px; margin-bottom: 18px; }
+.pedido-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.pedido-cabeza h2 { font-size: 1.05rem; }
+.pedido-cabeza small { color: var(--muted); display: block; margin-top: 4px; }
+.pedido-items { list-style: none; padding: 0; margin: 0 0 12px; }
+.pedido-items li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; color: var(--muted); border-bottom: 1px dashed var(--line); }
+.pedido-items li strong { color: var(--text); }
+.pedido-pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pedido-pie .botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.incompleto { color: var(--warn); font-size: 0.82rem; }
+.form-anular { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.form-anular textarea, .campo textarea, .campo select { width: 100%; background: var(--panel-2, #1c1c1c); border: 1px solid var(--line-2); color: var(--text); border-radius: 10px; padding: 12px 14px; font: inherit; }
+.pestanas { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.pestana { background: var(--panel); border: 1px solid var(--line); color: var(--muted); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+.pestana.activa { border-color: var(--coral); color: var(--coral); background: var(--coral-soft); }
+.panel-seccion { padding: 24px; margin-bottom: 22px; }
+.panel-seccion h2 { font-size: 1.2rem; margin-bottom: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.kpi { padding: 16px; }
+.kpi small { color: var(--muted); display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; }
+.kpi strong { font-family: var(--font-title); font-size: 1.5rem; }
+.en-linea { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.en-linea input, .en-linea select { background: var(--panel-2, #1c1c1c); border: 1px solid var(--line-2); color: var(--text); border-radius: 8px; padding: 8px 10px; font: inherit; }
+.en-linea input[type=number] { width: 96px; }
+dialog.documento { margin: auto; width: min(760px, 96vw); height: min(88vh, 900px); border: 1px solid var(--line-2); border-radius: 14px; padding: 0; background: #fff; }
+dialog.documento::backdrop { background: rgba(0, 0, 0, 0.7); }
+dialog.documento iframe { width: 100%; height: calc(100% - 56px); border: 0; display: block; }
+dialog.documento .barra { display: flex; justify-content: flex-end; gap: 8px; padding: 10px; background: var(--panel); }
+.zona-peligro { border-color: #5a2a2a; }
+.tabla input, .tabla select { background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 8px; padding: 6px 8px; font: inherit; }
+.tabla input::placeholder { color: var(--muted); }
+
 /* ---------- Pie ---------- */
 .pie { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.85rem; }
 .pie .contenedor { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }

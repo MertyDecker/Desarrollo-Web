@@ -99,7 +99,8 @@ export function montarLayout(activo) {
     { href: 'index.html', id: 'menu', texto: 'Menú' },
     ...(!s ? [{ href: 'registro.html', id: 'registro', texto: 'Registro' }] : []),
     ...(!s || s.rol === 'cliente' ? [{ href: 'carrito.html', id: 'carrito', texto: 'Carrito' }] : []),
-    ...(s?.rol === 'cliente' ? [{ href: 'cuenta.html', id: 'cuenta', texto: 'Mi cuenta' }] : [])
+    ...(s?.rol === 'cliente' ? [{ href: 'pedidos.html', id: 'pedidos', texto: 'Mis pedidos' }, { href: 'cuenta.html', id: 'cuenta', texto: 'Mi cuenta' }] : []),
+    ...(s && STAFF.includes(s.rol) ? [{ href: 'panel.html', id: 'panel', texto: 'Panel' }] : [])
   ];
   const cab = document.createElement('header');
   cab.className = 'cabecera';
@@ -144,7 +145,7 @@ export function exigirSesion(roles) {
     return null;
   }
   if (roles && !roles.includes(s.rol)) {
-    location.href = 'index.html';
+    location.href = STAFF.includes(s.rol) ? 'panel.html' : 'index.html';
     return null;
   }
   return s;

@@ -152,7 +152,7 @@ function mostrarPedido(p) {
   $('#bloque-direccion').classList.add('oculto');
   $('#accion-confirmar').classList.add('oculto');
   $('#lineas').innerHTML = `<div class="tarjeta" style="padding:20px">
-      <p style="color:var(--muted);font-size:.85rem">Pedido <span class="mono" data-pedido-id>${escapar(p.id)}</span></p>
+      <p style="color:var(--muted);font-size:.85rem">Pedido <span class="mono" data-pedido-id="${escapar(p.id)}">${escapar(p.id)}</span></p>
       <p style="margin:8px 0">Estado: <span class="estado estado-${escapar(p.estado)}" data-estado-pedido>${escapar(p.estado.replace('_', ' '))}</span></p>
       ${p.items.map((i) => `<div class="fila"><span>${i.cantidad}x ${escapar(i.nombre)}</span><span>${pesos(i.subtotal)}</span></div>`).join('')}
       <p style="color:var(--muted);font-size:.85rem;margin-top:10px">Despacho a: ${escapar(p.direccion.direccion)}, ${escapar(p.direccion.comuna)}</p>
@@ -205,7 +205,7 @@ async function verificarRetorno(pedidoId) {
         if (p.estado === 'pagado') {
           sessionStorage.removeItem(CLAVE_PEDIDO);
           aviso(caja, 'ok', '¡Pago confirmado!', ` Boleta N° ${p.boleta?.folio ?? '—'} enviada a tu correo.`);
-          caja.insertAdjacentHTML('beforeend', '<a class="btn btn-secundario" style="width:100%;margin-top:12px" href="index.html">Volver al menú</a>');
+          caja.insertAdjacentHTML('beforeend', '<a class="btn btn-secundario" style="width:100%;margin-top:12px" href="pedidos.html">Ver mis pedidos</a>');
         } else if (p.estado === 'pendiente_pago') {
           aviso(caja, 'warn', params.get('resultado') === 'rechazado' ? 'El pago fue rechazado.' : 'El pago aún no se confirma.', ' Puedes intentarlo nuevamente.');
         }
