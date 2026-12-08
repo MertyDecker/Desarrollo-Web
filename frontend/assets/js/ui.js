@@ -107,7 +107,9 @@ export function montarLayout(activo) {
   cab.innerHTML = `<div class="contenedor">
     <a class="marca" href="index.html"><span class="marca-logo">F</span><span class="marca-texto"><strong>FUKUSUKE</strong><span>SUSHI DELIVERY</span></span></a>
     <button class="menu-movil" aria-label="Abrir menú" aria-expanded="false">☰</button>
-    <nav class="nav" aria-label="Principal">${enlaces.map((e) => `<a href="${e.href}" class="${e.id === activo ? 'activo' : ''}">${e.texto}</a>`).join('')}</nav>
+    <nav class="nav" aria-label="Principal">${enlaces.map((e) => `<a href="${e.href}" class="${e.id === activo ? 'activo' : ''}">${e.texto}</a>`).join('')}${
+      s ? `<span class="nav-usuario">Sesión: <strong>${escapar(s.correo || '')}</strong> · ${NOMBRE_ROL[s.rol] || s.rol}</span>` : ''
+    }</nav>
     <div class="acciones">
       ${s ? `<div class="usuario"><strong>${escapar(s.correo || '')}</strong>${NOMBRE_ROL[s.rol] || s.rol}</div><button class="btn btn-secundario btn-chico" data-salir>Salir</button>`
           : `<a href="login.html" class="btn-texto" style="text-decoration:none;color:var(--text)">Iniciar Sesión</a>`}

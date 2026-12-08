@@ -211,6 +211,7 @@ dialog.documento::backdrop { background: rgba(0, 0, 0, 0.7); }
 dialog.documento iframe { width: 100%; height: calc(100% - 56px); border: 0; display: block; }
 dialog.documento .barra { display: flex; justify-content: flex-end; gap: 8px; padding: 10px; background: var(--panel); }
 .zona-peligro { border-color: #5a2a2a; }
+.nav-usuario { display: none; }
 .tabla input, .tabla select { background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text); border-radius: 8px; padding: 6px 8px; font: inherit; }
 .tabla input::placeholder { color: var(--muted); }
 
@@ -232,6 +233,8 @@ dialog.documento .barra { display: flex; justify-content: flex-end; gap: 8px; pa
   .nav a { padding: 8px 0; }
   .acciones { order: 2; }
   .acciones .usuario { display: none; }
+  /* En móvil la sesión se muestra dentro del menú desplegable. */
+  .nav-usuario { display: block; color: var(--muted); font-size: 0.85rem; padding: 10px 0 4px; border-top: 1px solid var(--line); word-break: break-all; }
   .rejilla-form { grid-template-columns: 1fr; }
   .panel-form { padding: 24px 18px; }
   .linea-carrito { grid-template-columns: 56px 1fr; }
