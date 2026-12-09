@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Evaluación 3 — Fukusuke Sushi Delivery — Andrei Kubazki</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+@page :first { margin: 0; }
+:root {
+  --coral: #ff6b4a; --coral-2: #ff8f73; --coral-bg: #fff1ec;
+  --tinta: #1d2230; --gris: #5d6577; --linea: #e3e7ef; --fondo: #f6f7fb;
+  --azul: #3157d5; --azul-bg: #eaf0ff; --verde: #12805c; --verde-bg: #e4f6ee;
+  --ambar: #b26a00; --ambar-bg: #fff4dc; --rojo: #c0362c; --rojo-bg: #fde9e7;
+  --morado: #6a3fc9; --morado-bg: #f1ebff; --negro: #14161c;
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: Inter, 'DejaVu Sans', sans-serif; color: var(--tinta); font-size: 10pt; line-height: 1.5; }
+h1, h2, h3 { font-family: 'Inter Display', Inter, sans-serif; line-height: 1.2; margin: 0; }
+p { margin: 0 0 8px; }
+.mono { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.6pt; }
+.s { font-size: 8pt; }
+.c { text-align: center; }
+b, strong { font-weight: 650; }
+
+/* ---------- Portada ---------- */
+.portada { height: 297mm; width: 210mm; position: relative; overflow: hidden; background: var(--negro); color: #fff; page-break-after: always; }
+.portada .franja { position: absolute; inset: 0 0 auto 0; height: 9mm; background: linear-gradient(90deg, var(--coral), #ffb199); }
+.portada .circulo { position: absolute; right: -60mm; top: 40mm; width: 170mm; height: 170mm; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255,107,74,.55), rgba(255,107,74,.08) 60%, transparent 70%); }
+.portada .contenido { position: absolute; left: 20mm; right: 20mm; top: 58mm; }
+.portada .curso { color: var(--coral-2); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 9pt; }
+.portada h1 { font-size: 34pt; font-weight: 800; margin: 8mm 0 4mm; letter-spacing: -.5px; }
+.portada h1 span { color: var(--coral); }
+.portada .sub { font-size: 14pt; color: #c9cede; max-width: 140mm; }
+.portada .chips { display: flex; gap: 3mm; margin-top: 10mm; flex-wrap: wrap; }
+.portada .chip { border: 1px solid #3a3f4d; border-radius: 99px; padding: 2mm 4mm; font-size: 9pt; color: #dfe3ee; }
+.portada .datos { position: absolute; left: 20mm; right: 20mm; bottom: 24mm; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8mm; border-top: 1px solid #2e3340; padding-top: 7mm; }
+.portada .datos small { display: block; color: #8b92a5; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; }
+.portada .datos div { font-size: 10.5pt; margin-bottom: 3mm; }
+.portada .logo { position: absolute; left: 20mm; top: 24mm; display: flex; align-items: center; gap: 3mm; font-weight: 800; font-size: 13pt; letter-spacing: .02em; }
+.portada .logo i { width: 10mm; height: 10mm; border-radius: 50%; background: var(--coral); display: grid; place-items: center; color: var(--negro); font-style: normal; font-weight: 800; }
+
+/* ---------- Estructura ---------- */
+section { page-break-inside: auto; }
+.salto { page-break-before: always; }
+h2.sec { font-size: 17pt; font-weight: 800; margin: 2mm 0 4mm; display: flex; align-items: center; gap: 3mm; }
+h2.sec .n { background: var(--coral); color: #fff; width: 9mm; height: 9mm; border-radius: 2.5mm; display: grid; place-items: center; font-size: 12pt; flex: none; }
+h3 { font-size: 11.5pt; margin: 5mm 0 2mm; color: var(--tinta); }
+.lead { color: var(--gris); font-size: 10.5pt; margin-bottom: 5mm; }
+
+/* ---------- Componentes ---------- */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 5mm; }
+.kpi { border-radius: 3mm; padding: 4mm; background: var(--fondo); border-top: 3px solid var(--coral); }
+.kpi strong { display: block; font-size: 19pt; font-weight: 800; font-family: 'Inter Display', Inter; }
+.kpi small { color: var(--gris); font-size: 8.5pt; line-height: 1.3; display: block; }
+.kpi.v { border-color: var(--verde); } .kpi.v strong { color: var(--verde); }
+.kpi.a { border-color: var(--azul); } .kpi.a strong { color: var(--azul); }
+.kpi.m { border-color: var(--morado); } .kpi.m strong { color: var(--morado); }
+.kpi.c strong { color: var(--coral); }
+
+.caja { border-radius: 3mm; padding: 3.5mm 4.5mm; margin: 3mm 0 4mm; border-left: 4px solid; page-break-inside: avoid; }
+.caja.info { background: var(--azul-bg); border-color: var(--azul); }
+.caja.ok { background: var(--verde-bg); border-color: var(--verde); }
+.caja.warn { background: var(--ambar-bg); border-color: var(--ambar); }
+.caja.coral { background: var(--coral-bg); border-color: var(--coral); }
+.caja b.t { display: block; margin-bottom: 1mm; }
+.caja p:last-child { margin: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.8pt; page-break-inside: auto; }
+thead th { background: var(--tinta); color: #fff; text-align: left; font-weight: 600; padding: 2mm 2.4mm; }
+thead th:first-child { border-top-left-radius: 2mm; } thead th:last-child { border-top-right-radius: 2mm; }
+tbody td { padding: 1.8mm 2.4mm; border-bottom: 1px solid var(--linea); vertical-align: top; }
+tbody tr:nth-child(even) td { background: #fafbfd; }
+tr { page-break-inside: avoid; }
+table.compacta { font-size: 8.2pt; } table.compacta td { padding: 1.2mm 2mm; }
+th.grupo { text-align: center; background: #2b3142; }
+
+.b { display: inline-grid; place-items: center; width: 5mm; height: 5mm; border-radius: 50%; font-size: 7.5pt; font-weight: 800; }
+.b-ok { background: var(--verde-bg); color: var(--verde); }
+.b-ko { background: var(--rojo-bg); color: var(--rojo); }
+.b-na { color: #a3a9b8; }
+.pill { display: inline-block; padding: .4mm 2.4mm; border-radius: 99px; font-size: 7.8pt; font-weight: 700; white-space: nowrap; }
+.pill.ok { background: var(--verde-bg); color: var(--verde); }
+.pill.warn { background: var(--ambar-bg); color: var(--ambar); }
+.pill.ko { background: var(--rojo-bg); color: var(--rojo); }
+.pill.azul { background: var(--azul-bg); color: var(--azul); }
+.pill.mor { background: var(--morado-bg); color: var(--morado); }
+.pill.cor { background: var(--coral-bg); color: #c2412a; }
+
+/* ---------- Pasos ---------- */
+.paso { display: grid; grid-template-columns: 13mm 1fr; gap: 4mm; margin: 0 0 5mm; page-break-inside: avoid; }
+.paso .num { position: relative; }
+.paso .num span { width: 11mm; height: 11mm; border-radius: 50%; background: var(--coral); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 12pt; box-shadow: 0 0 0 2mm var(--coral-bg); }
+.paso h3 { margin: 1.5mm 0 1.5mm; font-size: 12pt; }
+.paso .etq { font-size: 7.8pt; font-weight: 700; color: var(--coral); text-transform: uppercase; letter-spacing: .08em; }
+.paso ul { margin: 1mm 0 2mm; padding-left: 4.5mm; }
+.paso li { margin-bottom: .8mm; }
+
+.fig { margin: 3mm 0 4mm; page-break-inside: avoid; }
+.fig img { width: 100%; border-radius: 2.5mm; border: 1px solid var(--linea); display: block; }
+.fig figcaption { font-size: 8.2pt; color: var(--gris); margin-top: 1.5mm; }
+.fig figcaption b { color: var(--coral); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.cel { display: flex; gap: 4mm; justify-content: center; }
+.cel .fig img { height: 92mm; width: auto; border-radius: 4mm; }
+
+pre.log { background: #12151d; color: #d6dbe6; border-radius: 3mm; padding: 3.5mm 4mm; font-family: 'DejaVu Sans Mono', monospace; font-size: 7.6pt; line-height: 1.55; white-space: pre-wrap; margin: 2mm 0 4mm; page-break-inside: avoid; }
+pre.log .g { color: #7ee2b8; } pre.log .y { color: #ffd479; } pre.log .o { color: #ff9b85; } pre.log .gr { color: #7d8597; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt; background: var(--fondo); padding: .2mm 1.2mm; border-radius: 1mm; }
+
+.cadena { display: flex; align-items: stretch; gap: 0; margin: 3mm 0 5mm; page-break-inside: avoid; }
+.cadena div { flex: 1; text-align: center; padding: 3mm 1.5mm; font-size: 8.3pt; font-weight: 650; color: #fff; position: relative; }
+.cadena div small { display: block; font-weight: 400; opacity: .9; font-size: 7.4pt; margin-top: .6mm; }
+.cadena div:nth-child(1) { background: #1d2230; border-radius: 2mm 0 0 2mm; }
+.cadena div:nth-child(2) { background: #3157d5; }
+.cadena div:nth-child(3) { background: #6a3fc9; }
+.cadena div:nth-child(4) { background: #c2412a; }
+.cadena div:nth-child(5) { background: #ff6b4a; }
+.cadena div:nth-child(6) { background: #12805c; border-radius: 0 2mm 2mm 0; }
+
+.indice { columns: 2; column-gap: 10mm; margin: 4mm 0; }
+.indice div { padding: 1mm 0; border-bottom: 1px dashed var(--linea); display: flex; gap: 3mm; break-inside: avoid; }
+.indice div b { color: var(--coral); width: 6mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================================================== PORTADA -->
+<div class="portada">
+  <div class="franja"></div>
+  <div class="circulo"></div>
+  <div class="logo"><i>F</i> FUKUSUKE SUSHI DELIVERY</div>
+  <div class="contenido">
+    <div class="curso">Desarrollo Web y Móvil · Evaluación 3</div>
+    <h1>Integración <span>frontend–backend</span><br>y validación de punta a punta</h1>
+    <div class="sub">Cómo conecté la página al API Gateway, cómo probé que funciona de verdad y qué corregí en el camino.</div>
+    <div class="chips">
+      <span class="chip">Caso 19 · Fukusuke</span><span class="chip">7 microservicios</span><span class="chip">GraphQL</span><span class="chip">Chrome real · escritorio y móvil</span><span class="chip">36/36 pruebas E2E</span>
+    </div>
+  </div>
+  <div class="datos">
+    <div>
+      <div><small>Estudiante</small>Andrei Nikolai Kubazki Fuentes</div>
+      <div><small>N° de lista · RUN</small>19 · 21.631.470-0</div>
+      <div><small>Repositorio</small>github.com/MertyDecker/Desarrollo-Web</div>
+    </div>
+    <div>
+      <div><small>Profesor</small>Ernesto Vivanco</div>
+      <div><small>Asignatura</small>PTEC103 · Sección 4 · NRC 8481</div>
+      <div><small>Fecha</small>8 de diciembre de 2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================== RESUMEN -->
+<section>
+  <h2 class="sec"><span class="n">★</span>Resumen</h2>
+  <p class="lead">En la Evaluación 2 entregué un backend de siete microservicios seguro, pero la página todavía no lo usaba. En esta evaluación conecté todas las pantallas al API Gateway, agregué las que faltaban (Mis pedidos con GraphQL, panel por perfil y eliminación de cuenta) y validé la integración con un navegador real, guardando evidencia de cada paso.</p>
+
+  <div class="kpis">
+    <div class="kpi v"><strong>36/36</strong><small>pruebas E2E aprobadas en la ejecución final (escritorio + móvil)</small></div>
+    <div class="kpi a"><strong>24/24</strong><small>criterios de aceptación demostrados con evidencia</small></div>
+    <div class="kpi c"><strong>6</strong><small>incidencias reales encontradas y corregidas, 0 abiertas</small></div>
+    <div class="kpi m"><strong>3</strong><small>ejecuciones independientes, cada una con base de datos vacía</small></div>
+  </div>
+
+  <div class="caja coral"><b class="t">La idea central</b><p>Cada cosa que afirmo en este informe tiene una cadena que se puede revisar: <b>Requisito → Criterio de aceptación → Prueba → Ejecución → Evidencia → Conclusión</b>. Las evidencias (capturas, logs de cada servicio y consultas a la base de datos) están en el repositorio, en <code>docs/evidencias/eval3/</code>.</p></div>
+
+  <h3>Contenido</h3>
+  <div class="indice">
+    <div><b>1</b>Punto de partida</div><div><b>2</b>Arquitectura</div>
+    <div><b>3</b>Lo que hice, paso a paso</div><div><b>4</b>Cómo lo probé</div>
+    <div><b>5</b>Resultados</div><div><b>6</b>Incidencias y correcciones</div>
+    <div><b>7</b>Matriz de trazabilidad</div><div><b>8</b>Conclusiones y límites</div>
+    <div><b>9</b>Cómo ejecutarlo</div><div><b>A</b>Galería de pantallas</div>
+  </div>
+
+  <h2 class="sec" style="margin-top:5mm"><span class="n">1</span>Punto de partida</h2>
+  <p>La retroalimentación de la Evaluación 2 (nota 6,3) dejó claro qué faltaba. Lo tomé como la lista de trabajo:</p>
+  <table class="compacta">
+    <thead><tr><th style="width:38%">Lo que señaló la retroalimentación</th><th>Lo que hice</th><th style="width:16%">Estado</th></tr></thead>
+    <tbody>
+      <tr><td>El frontend no estaba conectado al backend</td><td>Todas las pantallas llaman al API Gateway: menú, registro, login, cuenta, carrito, pago, mis pedidos y panel</td><td><span class="pill ok">Resuelto</span></td></tr>
+      <tr><td>Ninguna pantalla consumía GraphQL</td><td>"Mis pedidos" obtiene pedidos, productos y datos de contacto con una sola consulta GraphQL</td><td><span class="pill ok">Resuelto</span></td></tr>
+      <tr><td>Eliminación de cuenta pendiente</td><td>El cliente puede eliminar su cuenta: se anonimizan sus datos y se conservan pedidos y boletas</td><td><span class="pill ok">Resuelto</span></td></tr>
+      <tr><td>Docker no validado</td><td>Agregué frontend y pasarela al <code>docker-compose.yml</code> y el comando <code>npm run docker</code>, que prepara todo y levanta los contenedores</td><td><span class="pill warn">Listo para la demo</span></td></tr>
+      <tr><td>Sin TLS</td><td>Se mantiene como límite del entorno local (en producción el gateway iría detrás de HTTPS)</td><td><span class="pill azul">Declarado</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================================================== ARQUITECTURA -->
+<section class="salto">
+  <h2 class="sec"><span class="n">2</span>Arquitectura</h2>
+  <p class="lead">El navegador solo conoce una dirección: el API Gateway. Detrás, cada servicio tiene su propia base de datos y solo acepta llamadas con el token de su tramo.</p>
+  <figure class="fig"><img src="img/arquitectura.png" alt="Arquitectura"><figcaption><b>Figura 1.</b> Frontend, gateway, servicios privados y una base MongoDB por servicio. Solo el frontend (5500), el gateway (8080) y la pasarela de prueba (8090) publican puertos.</figcaption></figure>
+
+  <div class="grid2">
+    <div class="caja info"><b class="t">Seguridad en cada llamada</b><p>El gateway verifica el JWT (firmado por auth con ES256), pregunta a auth si la sesión fue revocada, revisa el rol de la ruta y recién entonces enruta con un <code>x-service-token</code> propio de ese tramo.</p></div>
+    <div class="caja ok"><b class="t">El servidor decide</b><p>Precios, totales, stock y estado del pago los calcula el backend. Un pedido pasa a "pagado" solo con el aviso firmado (HMAC) del proveedor, nunca porque el navegador lo diga.</p></div>
+  </div>
+
+  <h3>La cadena de una petición</h3>
+  <div class="cadena">
+    <div>Navegador<small>x-request-id web-…</small></div>
+    <div>API Gateway<small>JWT · rol · ruta</small></div>
+    <div>Auth<small>¿sesión vigente?</small></div>
+    <div>Servicio<small>token de servicio</small></div>
+    <div>Persistencia<small>MongoDB propia</small></div>
+    <div>Respuesta<small>mismo id de vuelta</small></div>
+  </div>
+  <p>Cada llamada lleva un código <code>x-request-id</code> que viaja por todos los servicios. Si algo falla, la página lo muestra como "Código de seguimiento" y con <code>npm run logs -- &lt;código&gt;</code> se ve el recorrido completo en orden.</p>
+  <h3>Ejemplo real: el pago, de punta a punta</h3>
+  <p>Extracto del log de la ficha PE09, filtrado por el código de seguimiento de la página y el del aviso de la pasarela:</p>
+<pre class="log"><span class="gr">api-gateway </span> <span class="g">S21: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado</span>
+<span class="gr">auth        </span> <span class="g">validación de sesión: token vigente, no revocado (auth_db)</span>
+<span class="gr">payments    </span> token de servicio de "gateway" verificado
+<span class="gr">orders      </span> token de servicio de "payments" verificado
+<span class="gr">payments    </span> <span class="y">cobro creado en payments_db (pendiente)</span>
+<span class="gr">api-gateway </span> S21 enrutado a payments (POST /orders/:id/payments) → 201
+<span class="gr">payments    </span> <span class="o">aviso del proveedor con firma HMAC válida</span>
+<span class="gr">orders      </span> <span class="y">pedido marcado como pagado en orders_db</span>
+<span class="gr">payments    </span> <span class="y">pago guardado en payments_db como aprobado</span></pre>
+</section>
+
+<!-- ======================================================== PASO A PASO -->
+<section class="salto">
+  <h2 class="sec"><span class="n">3</span>Lo que hice, paso a paso</h2>
+  <p class="lead">Trabajé en dos partes (PR #12 y PR #13) y una tercera de ajustes para la entrega (PR #14). Este es el orden real en que avancé.</p>
+
+  <div class="paso"><div class="num"><span>1</span></div><div>
+    <div class="etq">Parte 1 · preparación</div><h3>Línea base y entorno de prueba</h3>
+    <ul>
+      <li>Partí del commit <code>1cf39e4</code> (fin de la Evaluación 2), con 101 pruebas unitarias y 65 de seguridad aprobadas.</li>
+      <li>Fijé el entorno: Node 22, Chrome 158, MongoDB 7 con autenticación, base vacía en cada ejecución.</li>
+      <li>Clasifiqué las dependencias: los 7 servicios, MongoDB y el navegador son <b>reales</b>; el proveedor de pagos y el correo son <b>dobles de prueba</b> que respetan el mismo contrato.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="num"><span>2</span></div><div>
+    <div class="etq">Parte 1 · integración</div><h3>Conecté las pantallas al API Gateway</h3>
+    <ul>
+      <li>Escribí un cliente HTTP común (<code>api.js</code>) con tiempo límite, código de seguimiento, manejo de sesión vencida (401) y mensajes claros para cada error (403, 409, 422, 429, 5xx).</li>
+      <li>Menú con filtros y ofertas, registro con validación de correo, login, Mi cuenta con direcciones, y carrito con confirmación idempotente (un doble clic no crea dos pedidos).</li>
+      <li>Validé en el navegador con las mismas reglas que el backend (RUN con módulo 11), para avisar antes de enviar.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="num"><span>3</span></div><div>
+    <div class="etq">Parte 1 · pago</div><h3>Pasarela de pago de prueba</h3>
+    <ul>
+      <li>Creé una página de pago de prueba (puerto 8090), marcada como "entorno de prueba", que reemplaza al proveedor real.</li>
+      <li>Al aprobar, la pasarela envía al backend un aviso <b>firmado con HMAC</b>, servidor a servidor. El navegador nunca puede marcar un pedido como pagado.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="num"><span>4</span></div><div>
+    <div class="etq">Parte 1 · trazabilidad</div><h3>Logs que cuentan la historia completa</h3>
+    <ul>
+      <li>El gateway registra si el token es válido, si consultó la revocación en auth, si el rol tiene permiso y a qué servicio enrutó.</li>
+      <li>Cada servicio registra si aceptó o rechazó el token de servicio, y qué consultó o guardó en su base.</li>
+      <li>Al revisar los logs descubrí que el código de seguimiento se perdía en dos tramos (INC-02) y lo corregí.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="num"><span>5</span></div><div>
+    <div class="etq">Parte 2 · GraphQL</div><h3>Mis pedidos con una sola consulta GraphQL</h3>
+    <ul>
+      <li>La pantalla pide en <b>una</b> consulta los pedidos (orders), los productos (inventory) y el contacto (clients).</li>
+      <li>Si un servicio no responde, muestra lo que sí llegó y marca lo incompleto en vez de fallar entera.</li>
+      <li>Un cliente no puede ver pedidos de otro, y una consulta demasiado grande se rechaza antes de llegar a los servicios.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="num"><span>6</span></div><div>
+    <div class="etq">Parte 2 · perfiles</div><h3>Panel por perfil y eliminación de cuenta</h3>
+    <ul>
+      <li><span class="pill cor">Administrador</span> pedidos y estados, productos, ofertas y stock, usuarios internos, clientes, reporte y despacho.</li>
+      <li><span class="pill azul">Dueño</span> reporte de ventas y stock · <span class="pill mor">Cajero</span> boletas y reenvío · <span class="pill ok">Despacho</span> cola en orden de llegada, impresión y estados.</li>
+      <li>La pantalla oculta lo que no corresponde, pero <b>quien bloquea es el backend</b>: aunque un cliente llame la API directamente, recibe 403.</li>
+      <li>Eliminar cuenta: auth borra la credencial y revoca la sesión; clients borra los datos personales; los pedidos y boletas se conservan.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="num"><span>7</span></div><div>
+    <div class="etq">Parte 2 · plan</div><h3>Plan de pruebas basado en riesgo</h3>
+    <ul>
+      <li>Hice un inventario de 18 flujos y les asigné riesgo (probabilidad × impacto).</li>
+      <li>Con los de riesgo alto definí tres recorridos críticos: <b>RC1</b> ver el menú (lectura), <b>RC2</b> compra completa (cambio persistente) y <b>RC3</b> mis pedidos y panel (acceso protegido).</li>
+      <li>Bajé los requisitos a 24 criterios de aceptación y 19 fichas de prueba (PE01–PE19).</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="num"><span>8</span></div><div>
+    <div class="etq">Parte 2 · ejecución</div><h3>Pruebas E2E con Chrome, corrección y repetición</h3>
+    <ul>
+      <li>Automaticé las fichas con <code>npm run e2e</code>: usa Chrome real, en escritorio (1366×768) y en móvil (390×844).</li>
+      <li>El primer ensayo dio 12/19 y encontró un error real (INC-03). Lo corregí, y la primera ejecución formal dio 35/36 (INC-04, en móvil).</li>
+      <li>Después de cada corrección volví a ejecutar <b>todo</b> desde una base vacía: 36/36 en RUN02 y en RUN03.</li>
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="num"><span>9</span></div><div>
+    <div class="etq">Entrega</div><h3>Docker y preparación de la demostración</h3>
+    <ul>
+      <li><code>npm run docker</code> crea el <code>.env</code> y los secretos si faltan, y levanta cada servicio en su contenedor. <code>npm run docker:logs</code> muestra los logs de todos los contenedores.</li>
+      <li>Agregué logs de lectura en la base y del resultado de la validación de sesión, para mostrar en el video los cinco puntos que se piden (frontend, gateway, auth, backend y persistencia).</li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ======================================================== PRUEBAS -->
+<section class="salto">
+  <h2 class="sec"><span class="n">4</span>Cómo lo probé</h2>
+  <p class="lead">Una prueba solo se aprueba si coinciden las tres vistas: lo que muestra la pantalla, lo que viaja por la red y lo que queda guardado en la base de datos.</p>
+
+  <div class="grid3">
+    <div class="caja coral"><b class="t">Pantalla</b><p>Captura de Chrome en cada paso, en escritorio y en móvil.</p></div>
+    <div class="caja info"><b class="t">Red y logs</b><p>Cada solicitud con su respuesta (sin contraseñas ni tokens) y las líneas de log de cada servicio con el mismo código de seguimiento.</p></div>
+    <div class="caja ok"><b class="t">Base de datos</b><p>Consulta directa a MongoDB que confirma lo guardado: pedido, pago, stock, cliente.</p></div>
+  </div>
+
+  <h3>Recorridos críticos</h3>
+  <table>
+    <thead><tr><th>Recorrido</th><th>Tipo</th><th>Qué cubre</th><th>Fichas</th></tr></thead>
+    <tbody>
+      <tr><td><b>RC1</b> Ver el menú</td><td><span class="pill azul">Lectura</span></td><td>Catálogo desde la API y qué pasa si inventory se cae</td><td class="mono s">PE01–PE02</td></tr>
+      <tr><td><b>RC2</b> Compra completa</td><td><span class="pill cor">Cambio persistente</span></td><td>Registro, login, zona de despacho, pedido, pago aprobado y rechazado, anulación, eliminar cuenta</td><td class="mono s">PE03–PE10, PE18</td></tr>
+      <tr><td><b>RC3</b> Mis pedidos y panel</td><td><span class="pill mor">Acceso protegido</span></td><td>GraphQL, pedido ajeno, límites, sesión alterada, permisos de cada perfil</td><td class="mono s">PE06, PE11–PE17, PE19</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Fallas a propósito</h3>
+  <p>Para saber cómo responde la página cuando algo se rompe, congelé servicios durante la prueba:</p>
+  <table>
+    <thead><tr><th>Falla</th><th>Lo que vio el usuario</th><th>Recuperación</th></tr></thead>
+    <tbody>
+      <tr><td><b>inventory</b> congelado</td><td>"No pudimos cargar la carta…", con código de seguimiento y botón Reintentar</td><td>Aviso a los ~5,6 s; al reanudar, el menú carga en menos de 0,1 s sin recargar la página</td></tr>
+      <tr><td><b>clients</b> congelado</td><td>"Información incompleta": los pedidos se ven y el contacto aparece como "no disponible"</td><td>Con Reintentar vuelve la vista completa</td></tr>
+      <tr><td>Pago <b>rechazado</b></td><td>"El pago fue rechazado. Puedes intentarlo nuevamente"</td><td>El pedido sigue pendiente; se puede pagar o anular</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+<!-- ======================================================== RESULTADOS -->
+<section class="salto">
+  <h2 class="sec"><span class="n">5</span>Resultados</h2>
+  <div class="kpis">
+    <div class="kpi c"><strong>35/36</strong><small><b>RUN01</b> · base vacía · encontró INC-04</small></div>
+    <div class="kpi v"><strong>36/36</strong><small><b>RUN02</b> · base vacía, cuentas nuevas</small></div>
+    <div class="kpi v"><strong>36/36</strong><small><b>RUN03</b> · sobre main integrado</small></div>
+    <div class="kpi a"><strong>105 · 65</strong><small>pruebas unitarias · pruebas de seguridad</small></div>
+  </div>
+
+  <h3>Indicadores</h3>
+  <table style="page-break-inside:avoid">
+    <thead><tr><th>Indicador</th><th>Cómo se calcula</th><th class="c">RUN01</th><th class="c">RUN02</th></tr></thead>
+    <tbody>
+      <tr><td><b>Cobertura del diseño</b></td><td>requisitos y criterios con al menos una ficha</td><td class="c">14/14 · 24/24</td><td class="c">14/14 · 24/24</td></tr>
+      <tr><td><b>Ejecución del plan</b></td><td>fichas ejecutadas / planificadas</td><td class="c">36/36</td><td class="c">36/36</td></tr>
+      <tr><td><b>Aprobación observada</b></td><td>fichas aprobadas / ejecutadas</td><td class="c"><span class="pill warn">97,2 %</span></td><td class="c"><span class="pill ok">100 %</span></td></tr>
+      <tr><td><b>Logro demostrado</b></td><td>criterios aprobados en todas sus vistas, con captura + log (+ base)</td><td class="c"><span class="pill warn">23/24</span></td><td class="c"><span class="pill ok">24/24</span></td></tr>
+      <tr><td><b>Evidencia por ejecución</b></td><td>capturas · logs · consultas a la base · solicitudes</td><td class="c s">69 · 34 · 24 · 153</td><td class="c s">69 · 34 · 24 · 154</td></tr>
+    </tbody>
+  </table>
+  <h3>Resultado por ficha y vista</h3>
+  <table class="compacta">
+    <thead>
+      <tr><th rowspan="2">Ficha</th><th rowspan="2">Qué prueba</th><th rowspan="2">Criterios</th><th colspan="2" class="grupo">RUN01</th><th colspan="2" class="grupo">RUN02</th><th colspan="2" class="grupo">RUN03</th></tr>
+      <tr><th class="c">Esc.</th><th class="c">Móv.</th><th class="c">Esc.</th><th class="c">Móv.</th><th class="c">Esc.</th><th class="c">Móv.</th></tr>
+    </thead>
+    <tbody>
+<tr><td><b>PE01</b></td><td>Menú desde la API</td><td class="mono s">CA01</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE02</b></td><td>Menú con inventario caído y recuperación</td><td class="mono s">CA02</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-na">—</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-na">—</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-na">—</span></td></tr>
+<tr><td><b>PE03</b></td><td>Validación local del registro</td><td class="mono s">CA03</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE04</b></td><td>Registro y validación de correo</td><td class="mono s">CA04, CA05</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE05</b></td><td>Inicio de sesión</td><td class="mono s">CA06</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ko">✗</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE08</b></td><td>Confirmar pedido</td><td class="mono s">CA09, CA10, CA11</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE09</b></td><td>Pago aprobado</td><td class="mono s">CA13</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE10</b></td><td>Pago rechazado y anulación con motivo</td><td class="mono s">CA14, CA18</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE07</b></td><td>Dirección fuera de zona</td><td class="mono s">CA12</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE11</b></td><td>Mis pedidos con GraphQL</td><td class="mono s">CA15, CA19</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE12</b></td><td>Mis pedidos con clients caído (resultado parcial)</td><td class="mono s">CA16</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-na">—</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-na">—</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-na">—</span></td></tr>
+<tr><td><b>PE13</b></td><td>Pedido ajeno</td><td class="mono s">CA17</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE19</b></td><td>Consulta GraphQL que excede el límite</td><td class="mono s">CA15</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE15</b></td><td>Cliente intenta usar el panel</td><td class="mono s">CA21</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE06</b></td><td>Página protegida sin sesión y token alterado</td><td class="mono s">CA07, CA08</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE14</b></td><td>Panel del administrador: productos, ofertas y usuarios</td><td class="mono s">CA20</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE17</b></td><td>Despacho: cola en orden de llegada y estados</td><td class="mono s">CA23</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE16</b></td><td>Dueño: reporte de ventas; cajero: boleta y reenvío</td><td class="mono s">CA22</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+<tr><td><b>PE18</b></td><td>Eliminar mi cuenta</td><td class="mono s">CA24</td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td><td class="c"><span class="b b-ok">✓</span></td></tr>
+    </tbody>
+  </table>
+  <p class="s" style="color:var(--gris)">PE02 y PE12 congelan un proceso del servidor, por eso se ejecutan una vez por corrida (escritorio).</p>
+
+</section>
+
+<!-- ======================================================== INCIDENCIAS -->
+<section class="salto">
+  <h2 class="sec"><span class="n">6</span>Incidencias y correcciones</h2>
+  <p class="lead">Registré solo fallas que ocurrieron de verdad. Después de cada corrección volví a ejecutar la suite completa, no solo el paso que había fallado.</p>
+  <table>
+    <thead><tr><th style="width:9%">ID</th><th style="width:15%">Dónde apareció</th><th>Qué pasaba</th><th>Cómo lo corregí</th><th style="width:11%">Gravedad</th></tr></thead>
+    <tbody>
+      <tr><td class="mono"><b>INC-01</b></td><td>Prueba manual</td><td>Error 404 en la consola de todas las páginas</td><td>Agregué el ícono de la página (favicon)</td><td><span class="pill ok">Baja</span></td></tr>
+      <tr><td class="mono"><b>INC-02</b></td><td>Revisión de logs</td><td>El código de seguimiento no llegaba a auth ni de payments a orders</td><td>Propagué el <code>x-request-id</code> en ambos tramos</td><td><span class="pill warn">Media</span></td></tr>
+      <tr><td class="mono"><b>INC-05</b></td><td>Diseño de PE11/PE19</td><td>GraphQL no pasaba el código a los servicios</td><td>Cliente por solicitud y logs del resultado de cada consulta</td><td><span class="pill warn">Media</span></td></tr>
+      <tr><td class="mono"><b>INC-03</b></td><td>Ensayo 1 (PE08)</td><td>El id del pedido quedaba vacío en el carrito; 7 pruebas fallaron en cascada</td><td>El atributo ahora lleva el id real</td><td><span class="pill ko">Alta</span></td></tr>
+      <tr><td class="mono"><b>INC-06</b></td><td>Revisión de capturas</td><td>Campos del panel ilegibles (fondo blanco, texto claro) y boleta pegada a la esquina</td><td>Estilos de campos en tablas y centrado del visor</td><td><span class="pill warn">Media</span></td></tr>
+      <tr><td class="mono"><b>INC-04</b></td><td>RUN01, móvil</td><td>En el teléfono no se veía con qué cuenta se había iniciado sesión</td><td>Correo y perfil dentro del menú móvil</td><td><span class="pill warn">Media</span></td></tr>
+    </tbody>
+  </table>
+  <div class="caja warn"><b class="t">También me equivoqué yo (OBS-01)</b><p>En un ensayo, el script de prueba leía la clave de idempotencia de un lugar que la página limpia al confirmar. El sistema hizo lo correcto (rechazó la clave vacía); corregí la prueba, no el código.</p></div>
+
+  <h3>Antes y después</h3>
+  <div class="grid2">
+    <figure class="fig"><img src="img/admin.jpg"><figcaption><b>INC-06 corregida.</b> Panel del administrador: precios, ofertas y stock legibles y editables.</figcaption></figure>
+    <figure class="fig"><img src="img/m_sesion.jpg" style="height:74mm;width:auto;margin:auto"><figcaption><b>INC-04 corregida.</b> En móvil la sesión activa se muestra en el menú.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ======================================================== MATRIZ -->
+<section class="salto">
+  <h2 class="sec"><span class="n">7</span>Matriz de trazabilidad</h2>
+  <p class="lead">Cada criterio con su prueba, su resultado en las dos ejecuciones independientes y la conclusión. La versión con enlace a cada captura, log y consulta está en <code>docs/evaluacion3/06-matriz-trazabilidad.md</code> y en CSV.</p>
+  <table class="compacta">
+    <thead><tr><th>Req.</th><th>Criterio de aceptación</th><th>Ficha</th><th class="c">RUN01</th><th class="c">RUN02</th><th>Conclusión</th></tr></thead>
+    <tbody>
+<tr><td class="mono">R01</td><td><b class="mono">CA01</b> Menú con precio, disponibilidad y ofertas</td><td class="mono s">PE01</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R01</td><td><b class="mono">CA02</b> Menú con inventario caído: aviso y recuperación</td><td class="mono s">PE02</td><td class="c">1/1</td><td class="c">1/1</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R02</td><td><b class="mono">CA03</b> RUN inválido rechazado sin llamar a la API</td><td class="mono s">PE03</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R02</td><td><b class="mono">CA04</b> Registro crea cliente pendiente_validacion</td><td class="mono s">PE04</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R02</td><td><b class="mono">CA24</b> Eliminar cuenta: anonimiza y conserva pedidos</td><td class="mono s">PE18</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R03</td><td><b class="mono">CA05</b> Código malo rechazado; código real activa</td><td class="mono s">PE04</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R04</td><td><b class="mono">CA06</b> Credenciales malas: mensaje genérico</td><td class="mono s">PE05</td><td class="c">1/2</td><td class="c">2/2</td><td><span class='pill warn'>Cumple tras INC-04</span></td></tr>
+<tr><td class="mono">R04</td><td><b class="mono">CA07</b> Página protegida sin sesión → login</td><td class="mono s">PE06</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R04</td><td><b class="mono">CA08</b> Token alterado → 401 y nuevo login</td><td class="mono s">PE06</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R05</td><td><b class="mono">CA09</b> Totales calculados por orders</td><td class="mono s">PE08</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R05</td><td><b class="mono">CA10</b> Reintento no duplica el pedido</td><td class="mono s">PE08</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R05</td><td><b class="mono">CA11</b> Stock reservado al confirmar</td><td class="mono s">PE08</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R06</td><td><b class="mono">CA12</b> Fuera de zona → 422 sin pedido</td><td class="mono s">PE07</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R07</td><td><b class="mono">CA13</b> Pagado solo por aviso firmado</td><td class="mono s">PE09</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R07</td><td><b class="mono">CA14</b> Pago rechazado deja pendiente</td><td class="mono s">PE10</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R08</td><td><b class="mono">CA15</b> Mis pedidos en una consulta GraphQL</td><td class="mono s">PE11, PE19</td><td class="c">4/4</td><td class="c">4/4</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R08</td><td><b class="mono">CA16</b> Subsistema caído → parcial marcado</td><td class="mono s">PE12</td><td class="c">1/1</td><td class="c">1/1</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R08</td><td><b class="mono">CA17</b> Pedido ajeno no visible</td><td class="mono s">PE13</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R09</td><td><b class="mono">CA20</b> Admin crea producto/oferta visible en menú</td><td class="mono s">PE14</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R10</td><td><b class="mono">CA18</b> Anular con motivo libera stock</td><td class="mono s">PE10</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R11</td><td><b class="mono">CA19</b> Boleta con folio e IVA</td><td class="mono s">PE11</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R12</td><td><b class="mono">CA22</b> Reporte de ventas coherente</td><td class="mono s">PE16</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R13</td><td><b class="mono">CA21</b> Cliente sin acceso al panel (403)</td><td class="mono s">PE15</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+<tr><td class="mono">R14</td><td><b class="mono">CA23</b> Cola de despacho y estados</td><td class="mono s">PE17</td><td class="c">2/2</td><td class="c">2/2</td><td><span class='pill ok'>Cumple</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================================================== CONCLUSIONES -->
+<section class="salto">
+  <h2 class="sec"><span class="n">8</span>Conclusiones y límites</h2>
+  <div class="caja ok"><b class="t">RC1 · Ver el menú</b><p>El menú muestra datos reales y, con inventario caído, ofrece un aviso con código de seguimiento y se recupera sin recargar la página.</p></div>
+  <div class="caja ok"><b class="t">RC2 · Compra completa</b><p>Lo que ve el cliente coincide con lo guardado en las cinco bases. El reintento no duplica pedidos, el stock se reserva y se devuelve, el pago solo se confirma con el aviso firmado y la cuenta se puede eliminar sin perder los documentos tributarios.</p></div>
+  <div class="caja ok"><b class="t">RC3 · Acceso protegido</b><p>Cada perfil ve solo sus secciones y el backend lo impone (403 aunque se llame la API directamente). GraphQL se usa en una pantalla real con tres servicios, permisos, falla parcial marcada y límite de costo.</p></div>
+
+  <h3>Límites de esta validación</h3>
+  <table>
+    <thead><tr><th style="width:32%">Límite</th><th>Cómo lo manejé</th></tr></thead>
+    <tbody>
+      <tr><td>Pagos y correo son simulados</td><td>Respetan el contrato real: redirección, firma HMAC, ventana de tiempo e idempotencia</td></tr>
+      <tr><td>Las suites corrieron sin contenedores</td><td>Mismo código e imágenes; <code>npm run docker</code> levanta los contenedores para la demostración</td></tr>
+      <tr><td>Sin TLS en local</td><td>Aceptado para desarrollo; en producción el gateway va detrás de HTTPS</td></tr>
+      <tr><td>Un navegador y móvil emulado</td><td>Solo APIs estándar; la suite también funciona con Edge</td></tr>
+      <tr><td>Fallas simuladas congelando procesos</td><td>Es el caso más lento (espera); la caída inmediata ya se probó en la Evaluación 2</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lo que aprendí</h3>
+  <ul>
+    <li>Leer los logs con el mismo código que muestra la pantalla encontró dos errores que ninguna prueba funcional habría detectado: todo "funcionaba", pero la trazabilidad estaba cortada.</li>
+    <li>Probar en móvil no es solo ver que la página cabe: faltaba información importante (con qué cuenta estoy).</li>
+    <li>Hay que separar los errores del sistema de los errores de la prueba, para no "arreglar" código que estaba bien.</li>
+  </ul>
+
+  <div style="page-break-inside:avoid;page-break-before:always">
+  <h2 class="sec"><span class="n">9</span>Cómo ejecutarlo</h2>
+  <div class="grid2">
+    <div class="caja coral"><b class="t">Con Docker (contenedores)</b>
+<pre class="log" style="margin:1mm 0 0">npm run docker        <span class="gr"># prepara .env y secretos, levanta todo</span>
+npm run docker:logs   <span class="gr"># logs de todos los contenedores</span>
+npm run docker:down   <span class="gr"># detener</span></pre></div>
+    <div class="caja info"><b class="t">Sin Docker</b>
+<pre class="log" style="margin:1mm 0 0">npm run local         <span class="gr"># todo como procesos</span>
+npm run e2e           <span class="gr"># pruebas en Chrome</span>
+npm run logs -- &lt;código&gt;</pre></div>
+  </div>
+  <p>Luego abrir <b>http://localhost:5500</b>. El código de verificación del correo aparece en <code>local-data/correos.log</code> (o en los logs del contenedor <code>clients</code>) y la clave del administrador está en <code>secrets/admin_password.txt</code>.</p>
+  </div>
+</section>
+
+<!-- ======================================================== GALERÍA -->
+<section>
+  <h2 class="sec" style="margin-top:8mm"><span class="n">A</span>Galería de pantallas</h2>
+  <p class="lead">Capturas tomadas por la suite E2E en Chrome (ejecución RUN03).</p>
+  <div class="grid2">
+    <figure class="fig"><img src="img/menu.jpg"><figcaption><b>Menú.</b> Productos, precios, ofertas y stock desde la API.</figcaption></figure>
+    <figure class="fig"><img src="img/registro.jpg"><figcaption><b>Registro.</b> Paso de validación del correo.</figcaption></figure>
+    <figure class="fig"><img src="img/pedido.jpg"><figcaption><b>Pedido confirmado.</b> Totales calculados por el servidor.</figcaption></figure>
+    <figure class="fig"><img src="img/zona.jpg"><figcaption><b>Fuera de zona.</b> Dirección en Providencia: 422, sin pedido.</figcaption></figure>
+    <figure class="fig"><img src="img/pasarela.jpg"><figcaption><b>Pasarela de prueba.</b> Marcada como entorno de prueba.</figcaption></figure>
+    <figure class="fig"><img src="img/pagado.jpg"><figcaption><b>Pago confirmado.</b> Por el aviso firmado, con boleta.</figcaption></figure>
+    <figure class="fig"><img src="img/mispedidos.jpg"><figcaption><b>Mis pedidos.</b> Una consulta GraphQL.</figcaption></figure>
+    <figure class="fig"><img src="img/parcial.jpg"><figcaption><b>Resultado parcial.</b> clients caído: lo incompleto se marca.</figcaption></figure>
+    <figure class="fig"><img src="img/boleta.jpg"><figcaption><b>Boleta.</b> Folio e IVA.</figcaption></figure>
+    <figure class="fig"><img src="img/reporte.jpg"><figcaption><b>Dueño.</b> Reporte de ventas.</figcaption></figure>
+    <figure class="fig"><img src="img/cola.jpg"><figcaption><b>Despacho.</b> Cola en orden de llegada.</figcaption></figure>
+    <figure class="fig"><img src="img/admin.jpg"><figcaption><b>Administrador.</b> Productos, ofertas y stock.</figcaption></figure>
+  </div>
+  <div class="cel">
+    <figure class="fig"><img src="img/m_menu.jpg"><figcaption><b>Móvil.</b> Menú</figcaption></figure>
+    <figure class="fig"><img src="img/m_sesion.jpg"><figcaption><b>Móvil.</b> Sesión</figcaption></figure>
+    <figure class="fig"><img src="img/m_pedidos.jpg"><figcaption><b>Móvil.</b> Mis pedidos</figcaption></figure>
+  </div>
+</section>
+
+</body>
+</html>
