@@ -1,0 +1,35 @@
+# PE06 Página protegida sin sesión y token alterado (movil)
+# x-request-id: web-d42d9ef541fc3263, web-1be8b8e659389999, web-e9e0a2c3e3ec5d77, web-9e796dbef43f9024
+
+02:50:22.171 api-gateway     INFO  incoming request  [GET /api/v1/clients/me]
+02:50:22.171 api-gateway     WARN  S12: token rechazado (401)
+02:50:22.172 api-gateway     INFO  request completed  [-> 401 1 ms]
+02:50:22.523 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+02:50:22.524 auth            INFO  incoming request  [POST /login]
+02:50:22.525 auth            INFO  token de servicio de "gateway" verificado
+02:50:22.562 auth            INFO  request completed  [-> 200 38 ms]
+02:50:22.563 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+02:50:22.563 api-gateway     INFO  request completed  [-> 200 40 ms]
+02:50:22.716 api-gateway     INFO  incoming request  [GET /api/v1/clients/me]
+02:50:22.718 auth            INFO  incoming request  [GET /internal/tokens/80976356-4039-4214-ab49-8fa95dd256ff]
+02:50:22.718 auth            INFO  token de servicio de "gateway" verificado
+02:50:22.731 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:22.732 auth            INFO  request completed  [-> 200 14 ms]
+02:50:22.735 api-gateway     INFO  S12: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:50:22.736 clients         INFO  incoming request  [GET /clients/me]
+02:50:22.736 clients         INFO  token de servicio de "gateway" verificado
+02:50:22.739 clients         INFO  consulta a clients_db: perfil del cliente 6b18c1d6bd9c1e81c1d4f9cf
+02:50:22.740 api-gateway     INFO  S12 enrutado a clients (GET /clients/me) → 200
+02:50:22.740 clients         INFO  request completed  [-> 200 4 ms]
+02:50:22.741 api-gateway     INFO  request completed  [-> 200 25 ms]
+02:50:22.748 api-gateway     INFO  incoming request  [GET /api/v1/clients/me/addresses]
+02:50:22.750 auth            INFO  incoming request  [GET /internal/tokens/80976356-4039-4214-ab49-8fa95dd256ff]
+02:50:22.750 auth            INFO  token de servicio de "gateway" verificado
+02:50:22.752 api-gateway     INFO  S15: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:50:22.752 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:22.752 auth            INFO  request completed  [-> 200 2 ms]
+02:50:22.753 clients         INFO  incoming request  [GET /clients/me/addresses]
+02:50:22.753 clients         INFO  token de servicio de "gateway" verificado
+02:50:22.755 api-gateway     INFO  S15 enrutado a clients (GET /clients/me/addresses) → 200
+02:50:22.755 clients         INFO  request completed  [-> 200 2 ms]
+02:50:22.757 api-gateway     INFO  request completed  [-> 200 9 ms]

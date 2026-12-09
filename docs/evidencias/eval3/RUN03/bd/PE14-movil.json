@@ -1,0 +1,26 @@
+{
+  "producto": {
+    "nombre": "Gyozas RUN03 movil",
+    "precio": 4500,
+    "precioOferta": 3990,
+    "stock": 12,
+    "activo": true
+  },
+  "usuariosInternos": [
+    {
+      "correo": "cajero.verif2.6f8ae9@fukusuke-prueba.cl",
+      "rol": "cajero",
+      "estado": "activo"
+    },
+    {
+      "correo": "despacho.verif2.6f8ae9@fukusuke-prueba.cl",
+      "rol": "despacho",
+      "estado": "activo"
+    },
+    {
+      "correo": "dueno.verif2.6f8ae9@fukusuke-prueba.cl",
+      "rol": "dueno",
+      "estado": "activo"
+    }
+  ]
+}

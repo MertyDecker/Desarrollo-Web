@@ -1,0 +1,46 @@
+# PE12 Mis pedidos con clients caído (resultado parcial) (escritorio)
+# x-request-id: web-23ae9a0d9e0ec966, web-e24948f923489d52
+
+02:49:01.613 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+02:49:01.621 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:49:01.621 auth            INFO  token de servicio de "gateway" verificado
+02:49:01.640 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:49:01.640 auth            INFO  request completed  [-> 200 19 ms]
+02:49:01.641 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:49:01.647 graphql-gateway INFO  incoming request  [POST /graphql]
+02:49:01.647 graphql-gateway INFO  token de servicio de "gateway" verificado
+02:49:01.653 orders          INFO  incoming request  [GET /internal/orders?clienteId=6b18c190bd9c1e81c1d4f9cc&limit=10&offset=0]
+02:49:01.654 orders          INFO  token de servicio de "graphql" verificado
+02:49:01.659 orders          INFO  consulta a orders_db: 2 pedidos del cliente (para GraphQL)
+02:49:01.659 orders          INFO  request completed  [-> 200 5 ms]
+02:49:01.664 inventory       INFO  incoming request  [GET /internal/products?ids=6b18c17d749c1c7b4f659915,6b18c17d749c1c7b4f659917,6b18c17d749c1c7b4f65990f]
+02:49:01.664 inventory       INFO  token de servicio de "graphql" verificado
+02:49:01.667 inventory       INFO  request completed  [-> 200 3 ms]
+02:49:03.665 graphql-gateway INFO  consulta GraphQL resuelta con datos PARCIALES (un subsistema no respondió)
+02:49:03.666 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 200
+02:49:03.666 graphql-gateway INFO  request completed  [-> 200 2018 ms]
+02:49:03.667 api-gateway     INFO  request completed  [-> 200 2054 ms]
+02:49:04.060 clients         INFO  incoming request  [GET /internal/clients/6b18c190bd9c1e81c1d4f9cc]
+02:49:04.060 clients         INFO  token de servicio de "graphql" verificado
+02:49:04.111 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+02:49:04.113 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:49:04.113 auth            INFO  token de servicio de "gateway" verificado
+02:49:04.116 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:49:04.116 auth            INFO  request completed  [-> 200 3 ms]
+02:49:04.120 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:49:04.121 graphql-gateway INFO  incoming request  [POST /graphql]
+02:49:04.121 graphql-gateway INFO  token de servicio de "gateway" verificado
+02:49:04.129 orders          INFO  incoming request  [GET /internal/orders?clienteId=6b18c190bd9c1e81c1d4f9cc&limit=10&offset=0]
+02:49:04.130 orders          INFO  token de servicio de "graphql" verificado
+02:49:04.132 orders          INFO  consulta a orders_db: 2 pedidos del cliente (para GraphQL)
+02:49:04.133 orders          INFO  request completed  [-> 200 3 ms]
+02:49:04.135 clients         INFO  incoming request  [GET /internal/clients/6b18c190bd9c1e81c1d4f9cc]
+02:49:04.135 clients         INFO  token de servicio de "graphql" verificado
+02:49:04.136 inventory       INFO  incoming request  [GET /internal/products?ids=6b18c17d749c1c7b4f659915,6b18c17d749c1c7b4f659917,6b18c17d749c1c7b4f65990f]
+02:49:04.136 inventory       INFO  token de servicio de "graphql" verificado
+02:49:04.138 clients         INFO  request completed  [-> 200 3 ms]
+02:49:04.139 inventory       INFO  request completed  [-> 200 3 ms]
+02:49:04.140 graphql-gateway INFO  consulta GraphQL resuelta con orders, inventory y clients
+02:49:04.140 graphql-gateway INFO  request completed  [-> 200 19 ms]
+02:49:04.141 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 200
+02:49:04.141 api-gateway     INFO  request completed  [-> 200 30 ms]

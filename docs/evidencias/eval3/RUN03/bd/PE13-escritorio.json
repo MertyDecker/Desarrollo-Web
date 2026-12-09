@@ -1,0 +1,21 @@
+{
+  "rest": {
+    "error": "Pedido no encontrado"
+  },
+  "graphql": {
+    "data": {
+      "resumenPedido": null
+    },
+    "errors": [
+      {
+        "message": "Pedido no encontrado.",
+        "path": [
+          "resumenPedido"
+        ],
+        "extensions": {
+          "code": "NO_ENCONTRADO"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+# PE14 Panel del administrador: productos, ofertas y usuarios (movil)
+# x-request-id: web-3e7022999b8db8d3, web-2bd59a7c920db244, web-642f4531a70ef437, web-363835447ae19e4d, web-5c3cb770be4b752f
+
+02:50:23.275 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+02:50:23.276 auth            INFO  incoming request  [POST /login]
+02:50:23.277 auth            INFO  token de servicio de "gateway" verificado
+02:50:23.318 auth            INFO  request completed  [-> 200 42 ms]
+02:50:23.319 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+02:50:23.319 api-gateway     INFO  request completed  [-> 200 44 ms]
+02:50:23.491 api-gateway     INFO  incoming request  [GET /api/v1/orders?limit=50]
+02:50:23.492 auth            INFO  incoming request  [GET /internal/tokens/c3604b81-7f84-4123-943f-7e8cafaefa5a]
+02:50:23.493 auth            INFO  token de servicio de "gateway" verificado
+02:50:23.495 api-gateway     INFO  S17: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+02:50:23.495 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:23.496 auth            INFO  request completed  [-> 200 3 ms]
+02:50:23.497 orders          INFO  incoming request  [GET /orders?limit=50]
+02:50:23.497 orders          INFO  token de servicio de "gateway" verificado
+02:50:23.499 api-gateway     INFO  S17 enrutado a orders (GET /orders) → 200
+02:50:23.499 orders          INFO  consulta a orders_db: 5 pedidos (admin)
+02:50:23.500 api-gateway     INFO  request completed  [-> 200 8 ms]
+02:50:23.500 orders          INFO  request completed  [-> 200 3 ms]
+02:50:23.653 api-gateway     INFO  incoming request  [GET /api/v1/admin/products]
+02:50:23.655 auth            INFO  incoming request  [GET /internal/tokens/c3604b81-7f84-4123-943f-7e8cafaefa5a]
+02:50:23.655 auth            INFO  token de servicio de "gateway" verificado
+02:50:23.657 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:23.658 api-gateway     INFO  S38: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+02:50:23.659 auth            INFO  request completed  [-> 200 4 ms]
+02:50:23.659 inventory       INFO  incoming request  [GET /admin/products]
+02:50:23.659 inventory       INFO  token de servicio de "gateway" verificado
+02:50:23.661 inventory       INFO  request completed  [-> 200 3 ms]
+02:50:23.662 api-gateway     INFO  S38 enrutado a inventory (GET /admin/products) → 200
+02:50:23.662 api-gateway     INFO  request completed  [-> 200 8 ms]
+02:50:24.623 api-gateway     INFO  incoming request  [POST /api/v1/products]
+02:50:24.625 auth            INFO  incoming request  [GET /internal/tokens/c3604b81-7f84-4123-943f-7e8cafaefa5a]
+02:50:24.625 auth            INFO  token de servicio de "gateway" verificado
+02:50:24.630 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:24.631 auth            INFO  request completed  [-> 200 6 ms]
+02:50:24.632 api-gateway     INFO  S03: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+02:50:24.635 inventory       INFO  incoming request  [POST /products]
+02:50:24.635 inventory       INFO  token de servicio de "gateway" verificado
+02:50:24.638 api-gateway     INFO  S03 enrutado a inventory (POST /products) → 201
+02:50:24.638 api-gateway     INFO  request completed  [-> 201 15 ms]
+02:50:24.638 inventory       INFO  request completed  [-> 201 3 ms]
+02:50:24.642 api-gateway     INFO  incoming request  [GET /api/v1/admin/products]
+02:50:24.643 auth            INFO  incoming request  [GET /internal/tokens/c3604b81-7f84-4123-943f-7e8cafaefa5a]
+02:50:24.643 auth            INFO  token de servicio de "gateway" verificado
+02:50:24.647 api-gateway     INFO  S38: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+02:50:24.647 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:24.647 auth            INFO  request completed  [-> 200 3 ms]
+02:50:24.648 inventory       INFO  incoming request  [GET /admin/products]
+02:50:24.648 inventory       INFO  token de servicio de "gateway" verificado
+02:50:24.653 inventory       INFO  request completed  [-> 200 5 ms]
+02:50:24.654 api-gateway     INFO  S38 enrutado a inventory (GET /admin/products) → 200
+02:50:24.654 api-gateway     INFO  request completed  [-> 200 12 ms]

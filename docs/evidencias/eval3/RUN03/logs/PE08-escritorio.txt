@@ -1,0 +1,45 @@
+# PE08 Confirmar pedido (escritorio)
+# x-request-id: web-ad859471d60d7332, web-15c7d7be14bf6dc3, web-8e68c7bbc091af20, web-e2e-adabfff75401
+
+02:48:52.769 api-gateway     INFO  incoming request  [GET /api/v1/products]
+02:48:52.772 inventory       INFO  incoming request  [GET /products]
+02:48:52.772 inventory       INFO  token de servicio de "gateway" verificado
+02:48:52.774 inventory       INFO  consulta a inventory_db: 6 productos
+02:48:52.775 inventory       INFO  request completed  [-> 200 3 ms]
+02:48:52.776 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+02:48:52.777 api-gateway     INFO  request completed  [-> 200 8 ms]
+02:48:53.109 api-gateway     INFO  incoming request  [GET /api/v1/clients/me/addresses]
+02:48:53.116 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:48:53.117 auth            INFO  token de servicio de "gateway" verificado
+02:48:53.118 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:48:53.119 auth            INFO  request completed  [-> 200 2 ms]
+02:48:53.120 api-gateway     INFO  S15: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:48:53.122 clients         INFO  incoming request  [GET /clients/me/addresses]
+02:48:53.122 clients         INFO  token de servicio de "gateway" verificado
+02:48:53.125 clients         INFO  request completed  [-> 200 3 ms]
+02:48:53.126 api-gateway     INFO  S15 enrutado a clients (GET /clients/me/addresses) → 200
+02:48:53.127 api-gateway     INFO  request completed  [-> 200 18 ms]
+02:48:53.225 api-gateway     INFO  incoming request  [POST /api/v1/orders]
+02:48:53.228 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:48:53.228 auth            INFO  token de servicio de "gateway" verificado
+02:48:53.232 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:48:53.232 auth            INFO  request completed  [-> 200 4 ms]
+02:48:53.233 api-gateway     INFO  S16: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:48:53.239 orders          INFO  incoming request  [POST /orders]
+02:48:53.240 orders          INFO  token de servicio de "gateway" verificado
+02:48:53.320 api-gateway     INFO  S16 enrutado a orders (POST /orders) → 201
+02:48:53.320 orders          INFO  pedido 1f95624e-739c-4a9e-b8db-5d287125e305 guardado en orders_db (pendiente_pago, total 16180)
+02:48:53.320 orders          INFO  request completed  [-> 201 81 ms]
+02:48:53.321 api-gateway     INFO  request completed  [-> 201 95 ms]
+02:48:53.490 api-gateway     INFO  incoming request  [POST /api/v1/orders]
+02:48:53.493 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:48:53.494 auth            INFO  token de servicio de "gateway" verificado
+02:48:53.497 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:48:53.497 auth            INFO  request completed  [-> 200 3 ms]
+02:48:53.498 api-gateway     INFO  S16: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:48:53.499 orders          INFO  incoming request  [POST /orders]
+02:48:53.499 orders          INFO  token de servicio de "gateway" verificado
+02:48:53.503 api-gateway     INFO  S16 enrutado a orders (POST /orders) → 200
+02:48:53.503 orders          INFO  Idempotency-Key ya usada: se devuelve el mismo pedido sin crear otro
+02:48:53.503 orders          INFO  request completed  [-> 200 4 ms]
+02:48:53.504 api-gateway     INFO  request completed  [-> 200 14 ms]

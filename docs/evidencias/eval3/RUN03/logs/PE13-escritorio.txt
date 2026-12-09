@@ -1,0 +1,30 @@
+# PE13 Pedido ajeno (escritorio)
+# x-request-id: web-e2e-f11a408af52f, web-e2e-2c6a7b795706
+
+02:49:04.629 api-gateway     INFO  incoming request  [GET /api/v1/orders/1f95624e-739c-4a9e-b8db-5d287125e305]
+02:49:04.630 auth            INFO  incoming request  [GET /internal/tokens/096f22d3-1e99-4f96-9974-d526edaa668d]
+02:49:04.630 auth            INFO  token de servicio de "gateway" verificado
+02:49:04.633 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:49:04.633 auth            INFO  request completed  [-> 200 3 ms]
+02:49:04.634 api-gateway     INFO  S18: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:49:04.634 orders          INFO  incoming request  [GET /orders/1f95624e-739c-4a9e-b8db-5d287125e305]
+02:49:04.635 orders          INFO  token de servicio de "gateway" verificado
+02:49:04.638 orders          WARN  pedido inexistente o de otro cliente: 404 sin datos
+02:49:04.639 api-gateway     INFO  S18 enrutado a orders (GET /orders/:id) → 404
+02:49:04.639 orders          INFO  request completed  [-> 404 4 ms]
+02:49:04.640 api-gateway     INFO  request completed  [-> 404 11 ms]
+02:49:04.651 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+02:49:04.656 auth            INFO  incoming request  [GET /internal/tokens/096f22d3-1e99-4f96-9974-d526edaa668d]
+02:49:04.656 auth            INFO  token de servicio de "gateway" verificado
+02:49:04.666 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:49:04.666 auth            INFO  request completed  [-> 200 10 ms]
+02:49:04.667 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:49:04.671 graphql-gateway INFO  incoming request  [POST /graphql]
+02:49:04.671 graphql-gateway INFO  token de servicio de "gateway" verificado
+02:49:04.679 orders          INFO  incoming request  [GET /internal/orders/1f95624e-739c-4a9e-b8db-5d287125e305]
+02:49:04.680 orders          INFO  token de servicio de "graphql" verificado
+02:49:04.682 orders          INFO  request completed  [-> 200 3 ms]
+02:49:04.685 graphql-gateway INFO  consulta GraphQL resuelta con orders, inventory y clients
+02:49:04.686 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 200
+02:49:04.686 api-gateway     INFO  request completed  [-> 200 35 ms]
+02:49:04.687 graphql-gateway INFO  request completed  [-> 200 16 ms]

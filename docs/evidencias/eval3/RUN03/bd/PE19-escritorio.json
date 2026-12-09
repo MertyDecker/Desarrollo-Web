@@ -1,0 +1,12 @@
+{
+  "respuesta": {
+    "errors": [
+      {
+        "message": "La consulta supera el costo máximo (120 campos).",
+        "extensions": {
+          "code": "LIMITE_COSTO"
+        }
+      }
+    ]
+  }
+}

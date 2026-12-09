@@ -1,0 +1,36 @@
+# PE11 Mis pedidos con GraphQL (movil)
+# x-request-id: web-ecdc4b077792f1f2, web-f23caad7eb514436
+
+02:50:18.538 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+02:50:18.540 auth            INFO  incoming request  [GET /internal/tokens/38c34818-3866-4e15-9ea6-f987108fa979]
+02:50:18.540 auth            INFO  token de servicio de "gateway" verificado
+02:50:18.546 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:18.546 auth            INFO  request completed  [-> 200 6 ms]
+02:50:18.547 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:50:18.548 graphql-gateway INFO  incoming request  [POST /graphql]
+02:50:18.548 graphql-gateway INFO  token de servicio de "gateway" verificado
+02:50:18.553 orders          INFO  incoming request  [GET /internal/orders?clienteId=6b18c1d6bd9c1e81c1d4f9cf&limit=10&offset=0]
+02:50:18.553 orders          INFO  token de servicio de "graphql" verificado
+02:50:18.557 orders          INFO  consulta a orders_db: 2 pedidos del cliente (para GraphQL)
+02:50:18.558 orders          INFO  request completed  [-> 200 4 ms]
+02:50:18.560 inventory       INFO  incoming request  [GET /internal/products?ids=6b18c1a509f960ff058c7b64,6b18c17d749c1c7b4f659917,6b18c17d749c1c7b4f65990f]
+02:50:18.560 inventory       INFO  token de servicio de "graphql" verificado
+02:50:18.562 clients         INFO  incoming request  [GET /internal/clients/6b18c1d6bd9c1e81c1d4f9cf]
+02:50:18.563 clients         INFO  token de servicio de "graphql" verificado
+02:50:18.565 clients         INFO  request completed  [-> 200 3 ms]
+02:50:18.568 graphql-gateway INFO  consulta GraphQL resuelta con orders, inventory y clients
+02:50:18.569 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 200
+02:50:18.569 graphql-gateway INFO  request completed  [-> 200 20 ms]
+02:50:18.570 api-gateway     INFO  request completed  [-> 200 31 ms]
+02:50:18.570 inventory       INFO  request completed  [-> 200 10 ms]
+02:50:18.723 api-gateway     INFO  incoming request  [GET /api/v1/orders/4c936c79-e322-4630-b6c3-bc0bab239bf8/boleta?formato=html]
+02:50:18.725 auth            INFO  incoming request  [GET /internal/tokens/38c34818-3866-4e15-9ea6-f987108fa979]
+02:50:18.725 auth            INFO  token de servicio de "gateway" verificado
+02:50:18.728 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:18.729 api-gateway     INFO  S33: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:50:18.729 auth            INFO  request completed  [-> 200 4 ms]
+02:50:18.732 orders          INFO  incoming request  [GET /orders/4c936c79-e322-4630-b6c3-bc0bab239bf8/boleta?formato=html]
+02:50:18.732 orders          INFO  token de servicio de "gateway" verificado
+02:50:18.734 api-gateway     INFO  S33 enrutado a orders (GET /orders/:id/boleta) → 200
+02:50:18.734 orders          INFO  request completed  [-> 200 2 ms]
+02:50:18.735 api-gateway     INFO  request completed  [-> 200 12 ms]

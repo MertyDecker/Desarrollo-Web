@@ -1,0 +1,10 @@
+# PE01 Menú desde la API (movil)
+# x-request-id: web-fb3536fef16e2577
+
+02:49:56.259 api-gateway     INFO  incoming request  [GET /api/v1/products]
+02:49:56.260 inventory       INFO  incoming request  [GET /products]
+02:49:56.260 inventory       INFO  token de servicio de "gateway" verificado
+02:49:56.264 inventory       INFO  consulta a inventory_db: 7 productos
+02:49:56.265 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+02:49:56.265 inventory       INFO  request completed  [-> 200 4 ms]
+02:49:56.266 api-gateway     INFO  request completed  [-> 200 6 ms]

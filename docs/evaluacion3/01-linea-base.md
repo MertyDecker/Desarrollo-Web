@@ -20,7 +20,7 @@ retroalimentación y en qué entorno se valida.
 | C6/C8: frontend no conectado al backend | Todas las pantallas consumen el API Gateway (Etapa 2 de este documento) |
 | C8: ninguna pantalla consume GraphQL | "Mis pedidos" usa `POST /api/v1/graphql` (`misPedidos`, `resumenPedido`) — Parte 2 |
 | C8: eliminación de cuenta pendiente | Se implementa en la Parte 2 (anonimización conservando pedidos y boletas) |
-| C4/C5: Docker no validado, sin TLS | Se agregan frontend y pasarela a `docker-compose.yml`; la validación de esta entrega se hace con `npm run local` (mismo código, mismos secretos, MongoDB 7). TLS sigue fuera de alcance local (se declara como amenaza a la validez) |
+| C4/C5: Docker no validado, sin TLS | Se agregan frontend y pasarela a `docker-compose.yml` y `npm run docker` (prepara `.env` y secretos, construye y levanta). Las suites se ejecutan con `npm run local` (mismo código, mismos secretos, MongoDB 7). TLS sigue fuera de alcance local (amenaza a la validez) |
 
 ## 2. Ficha del entorno de validación
 

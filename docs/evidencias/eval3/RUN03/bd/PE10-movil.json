@@ -1,0 +1,17 @@
+{
+  "producto": "Gyozas RUN03 escritorio",
+  "stockAntes": 12,
+  "stockConReserva": 11,
+  "stockTrasAnular": 12,
+  "estadoTrasRechazo": "pendiente_pago",
+  "pedidoFinal": {
+    "_id": "0b05f17e-6a0b-4516-a113-0236d83f29ca",
+    "estado": "cancelado",
+    "anulacion": {
+      "motivo": "Me equivoqué de producto",
+      "por": "cliente",
+      "fecha": "2026-12-09T02:50:13.564Z",
+      "reembolso": "no_aplica"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# PE15 Cliente intenta usar el panel (movil)
+# x-request-id: web-e52adea5faea0353, web-e2e-b6e61533ea27, web-e2e-27368560a7a5
+
+02:50:20.826 api-gateway     INFO  incoming request  [GET /api/v1/products]
+02:50:20.827 inventory       INFO  incoming request  [GET /products]
+02:50:20.827 inventory       INFO  token de servicio de "gateway" verificado
+02:50:20.831 inventory       INFO  consulta a inventory_db: 7 productos
+02:50:20.832 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+02:50:20.832 inventory       INFO  request completed  [-> 200 4 ms]
+02:50:20.833 api-gateway     INFO  request completed  [-> 200 7 ms]
+02:50:21.007 api-gateway     INFO  incoming request  [GET /api/v1/users]
+02:50:21.008 auth            INFO  incoming request  [GET /internal/tokens/38c34818-3866-4e15-9ea6-f987108fa979]
+02:50:21.008 auth            INFO  token de servicio de "gateway" verificado
+02:50:21.010 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:21.010 auth            INFO  request completed  [-> 200 2 ms]
+02:50:21.011 api-gateway     WARN  S30: rol "cliente" sin permiso (403)
+02:50:21.012 api-gateway     INFO  request completed  [-> 403 5 ms]
+02:50:21.017 api-gateway     INFO  incoming request  [POST /api/v1/products]
+02:50:21.018 auth            INFO  incoming request  [GET /internal/tokens/38c34818-3866-4e15-9ea6-f987108fa979]
+02:50:21.019 auth            INFO  token de servicio de "gateway" verificado
+02:50:21.020 api-gateway     WARN  S03: rol "cliente" sin permiso (403)
+02:50:21.020 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:50:21.020 auth            INFO  request completed  [-> 200 2 ms]
+02:50:21.021 api-gateway     INFO  request completed  [-> 403 4 ms]

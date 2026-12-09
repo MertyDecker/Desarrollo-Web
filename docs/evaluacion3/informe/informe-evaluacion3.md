@@ -94,6 +94,7 @@ solicitudes sin secretos, líneas de log de cada `x-request-id` y la consulta a 
 | ENSAYO-01 | Nueva | Escritorio | 12/19 — encontró INC-03 |
 | RUN01 | Nueva | Escritorio + móvil | 35/36 — encontró INC-04 |
 | RUN02 | Nueva, cuentas distintas | Escritorio + móvil | **36/36** |
+| RUN03 | Nueva, sobre `main` integrado y con los logs para el video | Escritorio + móvil | **36/36** |
 
 | Ficha | Vista | RUN01 | RUN02 |
 |:--|:--|:-:|:-:|
@@ -236,15 +237,16 @@ rutas nuevas.
 
 # 10. Amenazas a la validez
 
-Proveedor de pagos y correo simulados (se conservó el contrato completo); validación con `npm run local` y no con
-Docker Compose (mismo código e imágenes; sintaxis verificada); sin TLS en local; un solo navegador (Chrome) y móvil
+Proveedor de pagos y correo simulados (se conservó el contrato completo); suites ejecutadas con `npm run local` y no
+con contenedores (mismo código e imágenes; `npm run docker` para la demostración); sin TLS en local; un solo navegador (Chrome) y móvil
 emulado; fallas simuladas congelando procesos; volumen de datos bajo. Detalle y mitigaciones en
 `07-resultados-conclusiones.md`.
 
 # 11. Reproducibilidad
 
 ```
-npm run local     # sistema completo: MongoDB, 7 servicios, frontend y pasarela
+npm run docker    # todo en contenedores (Docker Desktop); logs: npm run docker:logs
+npm run local     # sin Docker: MongoDB, 7 servicios, frontend y pasarela como procesos
 npm run e2e       # validación con Chrome; crea docs/evidencias/eval3/RUNxx
 npm run logs -- <x-request-id>
 npm run pruebas   # 105 pruebas unitarias

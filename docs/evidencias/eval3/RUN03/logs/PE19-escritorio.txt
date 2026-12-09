@@ -1,0 +1,15 @@
+# PE19 Consulta GraphQL que excede el límite (escritorio)
+# x-request-id: web-e2e-51565b4b3fac
+
+02:49:05.097 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+02:49:05.098 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:49:05.099 auth            INFO  token de servicio de "gateway" verificado
+02:49:05.101 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:49:05.101 auth            INFO  request completed  [-> 200 3 ms]
+02:49:05.103 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:49:05.104 graphql-gateway INFO  incoming request  [POST /graphql]
+02:49:05.104 graphql-gateway INFO  token de servicio de "gateway" verificado
+02:49:05.110 graphql-gateway WARN  consulta GraphQL rechazada antes de ejecutar (no se llamó a ningún servicio)
+02:49:05.110 graphql-gateway INFO  request completed  [-> 400 6 ms]
+02:49:05.111 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 400
+02:49:05.113 api-gateway     INFO  request completed  [-> 400 16 ms]
