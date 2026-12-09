@@ -1,0 +1,171 @@
+{
+  "pedido": {
+    "id": "532391ef-a6b2-4834-a8ed-78e05078b805",
+    "estado": "pendiente_pago",
+    "subtotal": 14980,
+    "envio": 0,
+    "empaque": 1200,
+    "total": 16180,
+    "items": [
+      {
+        "productoId": "6b179f24c14966861e8f61c8",
+        "nombre": "California Roll",
+        "precioUnitario": 5990,
+        "cantidad": 1,
+        "subtotal": 5990
+      },
+      {
+        "productoId": "6b179f24c14966861e8f61c0",
+        "nombre": "Dragon Roll",
+        "precioUnitario": 8990,
+        "cantidad": 1,
+        "subtotal": 8990
+      }
+    ]
+  },
+  "pedidosDelCliente": 1,
+  "reservas": [
+    {
+      "productoId": "6b179f24c14966861e8f61c8",
+      "pedidoId": "532391ef-a6b2-4834-a8ed-78e05078b805",
+      "cantidad": 1,
+      "estado": "activa",
+      "createdAt": {},
+      "updatedAt": {},
+      "__v": 0
+    },
+    {
+      "productoId": "6b179f24c14966861e8f61c0",
+      "pedidoId": "532391ef-a6b2-4834-a8ed-78e05078b805",
+      "cantidad": 1,
+      "estado": "activa",
+      "createdAt": {},
+      "updatedAt": {},
+      "__v": 0
+    }
+  ],
+  "stockAntes": [
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396672
+      },
+      "nombre": "Dragon Roll",
+      "stock": 30
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396674
+      },
+      "nombre": "Salmon Nigiri",
+      "stock": 40
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396676
+      },
+      "nombre": "Spicy Tuna Roll",
+      "stock": 25
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396678
+      },
+      "nombre": "Rainbow Roll",
+      "stock": 20
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396680
+      },
+      "nombre": "California Roll",
+      "stock": 50
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396682
+      },
+      "nombre": "Unagi Roll",
+      "stock": 22
+    }
+  ],
+  "stockDespues": [
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396672
+      },
+      "nombre": "Dragon Roll",
+      "stock": 29
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396674
+      },
+      "nombre": "Salmon Nigiri",
+      "stock": 40
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396676
+      },
+      "nombre": "Spicy Tuna Roll",
+      "stock": 25
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396678
+      },
+      "nombre": "Rainbow Roll",
+      "stock": 20
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396680
+      },
+      "nombre": "California Roll",
+      "stock": 49
+    },
+    {
+      "_id": {
+        "i0": 7018399,
+        "i1": 2408777,
+        "i2": 6719006,
+        "i3": 9396682
+      },
+      "nombre": "Unagi Roll",
+      "stock": 22
+    }
+  ]
+}

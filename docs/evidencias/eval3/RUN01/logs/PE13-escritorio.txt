@@ -1,0 +1,27 @@
+# PE13 Pedido ajeno (escritorio)
+# x-request-id: web-e2e-325a7d27d849, web-e2e-c41e0d741d9a
+
+06:07:10.352 api-gateway     INFO  incoming request  [GET /api/v1/orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c]
+06:07:10.353 auth            INFO  incoming request  [GET /internal/tokens/724c85a5-5ee0-4aa6-b120-eece2e28fe6e]
+06:07:10.353 auth            INFO  token de servicio de "gateway" verificado
+06:07:10.355 api-gateway     INFO  S18: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:07:10.355 auth            INFO  request completed  [-> 200 2 ms]
+06:07:10.356 orders          INFO  incoming request  [GET /orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c]
+06:07:10.356 orders          INFO  token de servicio de "gateway" verificado
+06:07:10.357 orders          INFO  request completed  [-> 404 2 ms]
+06:07:10.358 api-gateway     INFO  S18 enrutado a orders (GET /orders/:id) → 404
+06:07:10.358 api-gateway     INFO  request completed  [-> 404 6 ms]
+06:07:10.363 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+06:07:10.365 auth            INFO  incoming request  [GET /internal/tokens/724c85a5-5ee0-4aa6-b120-eece2e28fe6e]
+06:07:10.365 auth            INFO  token de servicio de "gateway" verificado
+06:07:10.366 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:07:10.366 auth            INFO  request completed  [-> 200 1 ms]
+06:07:10.367 graphql-gateway INFO  incoming request  [POST /graphql]
+06:07:10.367 graphql-gateway INFO  token de servicio de "gateway" verificado
+06:07:10.369 orders          INFO  incoming request  [GET /internal/orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c]
+06:07:10.369 orders          INFO  token de servicio de "graphql" verificado
+06:07:10.370 orders          INFO  request completed  [-> 200 2 ms]
+06:07:10.372 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 200
+06:07:10.372 api-gateway     INFO  request completed  [-> 200 9 ms]
+06:07:10.372 graphql-gateway INFO  consulta GraphQL resuelta con orders, inventory y clients
+06:07:10.372 graphql-gateway INFO  request completed  [-> 200 5 ms]

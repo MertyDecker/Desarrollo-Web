@@ -23,6 +23,9 @@ function repoMemoria() {
       c.estado = 'activo';
       return true;
     },
+    async eliminarCliente(id) {
+      if (creds.get(id)?.rol === 'cliente') creds.delete(id);
+    },
     async eliminarPendiente(id) {
       if (creds.get(id)?.estado === 'pendiente') creds.delete(id);
     },

@@ -1,0 +1,61 @@
+# PE16 Dueño: reporte de ventas; cajero: boleta y reenvío (escritorio)
+# x-request-id: web-da235eb96ee2fa70, web-952a16a8d244da61, web-f386d79b2e351f6b, web-c14acae6fe46a92b, web-a23ee95c31ccd665, web-6c4c714c3c843efb, web-e2e-6fe5d8f1f69e
+
+06:07:18.246 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+06:07:18.247 auth            INFO  incoming request  [POST /login]
+06:07:18.248 auth            INFO  token de servicio de "gateway" verificado
+06:07:18.281 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+06:07:18.281 auth            INFO  request completed  [-> 200 33 ms]
+06:07:18.282 api-gateway     INFO  request completed  [-> 200 36 ms]
+06:07:18.451 api-gateway     INFO  incoming request  [GET /api/v1/orders?limit=50]
+06:07:18.453 auth            INFO  incoming request  [GET /internal/tokens/8801da82-624a-42e4-9a25-012a4aa499a0]
+06:07:18.454 auth            INFO  token de servicio de "gateway" verificado
+06:07:18.456 api-gateway     INFO  S17: token ES256 válido, revocación consultada en auth, rol "dueno" autorizado
+06:07:18.456 auth            INFO  request completed  [-> 200 2 ms]
+06:07:18.457 orders          INFO  incoming request  [GET /orders?limit=50]
+06:07:18.457 orders          INFO  token de servicio de "gateway" verificado
+06:07:18.460 api-gateway     INFO  S17 enrutado a orders (GET /orders) → 200
+06:07:18.461 api-gateway     INFO  request completed  [-> 200 9 ms]
+06:07:18.461 orders          INFO  request completed  [-> 200 4 ms]
+06:07:18.529 api-gateway     INFO  incoming request  [GET /api/v1/reports/sales?desde=2026-12-01&hasta=2026-12-08]
+06:07:18.531 auth            INFO  incoming request  [GET /internal/tokens/8801da82-624a-42e4-9a25-012a4aa499a0]
+06:07:18.531 auth            INFO  token de servicio de "gateway" verificado
+06:07:18.533 api-gateway     INFO  S35: token ES256 válido, revocación consultada en auth, rol "dueno" autorizado
+06:07:18.534 auth            INFO  request completed  [-> 200 3 ms]
+06:07:18.535 orders          INFO  incoming request  [GET /reports/sales?desde=2026-12-01&hasta=2026-12-08]
+06:07:18.535 orders          INFO  token de servicio de "gateway" verificado
+06:07:18.540 api-gateway     INFO  S35 enrutado a orders (GET /reports/sales) → 200
+06:07:18.540 orders          INFO  request completed  [-> 200 5 ms]
+06:07:18.541 api-gateway     INFO  request completed  [-> 200 11 ms]
+06:07:18.915 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+06:07:18.916 auth            INFO  incoming request  [POST /login]
+06:07:18.916 auth            INFO  token de servicio de "gateway" verificado
+06:07:18.951 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+06:07:18.951 auth            INFO  request completed  [-> 200 35 ms]
+06:07:18.952 api-gateway     INFO  request completed  [-> 200 37 ms]
+06:07:19.038 api-gateway     INFO  incoming request  [GET /api/v1/orders?limit=50]
+06:07:19.039 auth            INFO  incoming request  [GET /internal/tokens/19f63f51-7a92-4f0c-af44-4ef3208f78c2]
+06:07:19.039 auth            INFO  token de servicio de "gateway" verificado
+06:07:19.041 auth            INFO  request completed  [-> 200 2 ms]
+06:07:19.042 api-gateway     INFO  S17: token ES256 válido, revocación consultada en auth, rol "cajero" autorizado
+06:07:19.042 orders          INFO  incoming request  [GET /orders?limit=50]
+06:07:19.042 orders          INFO  token de servicio de "gateway" verificado
+06:07:19.046 api-gateway     INFO  S17 enrutado a orders (GET /orders) → 200
+06:07:19.047 api-gateway     INFO  request completed  [-> 200 9 ms]
+06:07:19.047 orders          INFO  request completed  [-> 200 4 ms]
+06:07:19.109 api-gateway     INFO  incoming request  [POST /api/v1/orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c/boleta/resend]
+06:07:19.110 auth            INFO  incoming request  [GET /internal/tokens/19f63f51-7a92-4f0c-af44-4ef3208f78c2]
+06:07:19.110 auth            INFO  token de servicio de "gateway" verificado
+06:07:19.112 auth            INFO  request completed  [-> 200 2 ms]
+06:07:19.113 api-gateway     INFO  S34: token ES256 válido, revocación consultada en auth, rol "cajero" autorizado
+06:07:19.113 orders          INFO  incoming request  [POST /orders/17c2b0f3-084a-4515-a3f8-a6141bdf217c/boleta/resend]
+06:07:19.113 orders          INFO  token de servicio de "gateway" verificado
+06:07:19.121 api-gateway     INFO  S34 enrutado a orders (POST /orders/:id/boleta/resend) → 200
+06:07:19.121 api-gateway     INFO  request completed  [-> 200 12 ms]
+06:07:19.125 orders          INFO  request completed  [-> 200 12 ms]
+06:07:19.184 api-gateway     INFO  incoming request  [GET /api/v1/users]
+06:07:19.185 auth            INFO  incoming request  [GET /internal/tokens/19f63f51-7a92-4f0c-af44-4ef3208f78c2]
+06:07:19.185 auth            INFO  token de servicio de "gateway" verificado
+06:07:19.187 auth            INFO  request completed  [-> 200 2 ms]
+06:07:19.188 api-gateway     WARN  S30: rol "cajero" sin permiso (403)
+06:07:19.189 api-gateway     INFO  request completed  [-> 403 5 ms]

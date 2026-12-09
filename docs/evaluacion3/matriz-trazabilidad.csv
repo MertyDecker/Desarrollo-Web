@@ -1,0 +1,25 @@
+Requisito,Criterio,Descripción,Fichas,Vistas,RUN01 aprobadas,RUN02 aprobadas,Evidencia (RUN02),Conclusión
+R01,CA01,"Menú con precio, disponibilidad y ofertas",PE01,escritorio + movil,2/2,2/2,RUN02/capturas/PE01-escritorio-1-menu.png ; RUN02/logs/PE01-escritorio.txt ; RUN02/bd/PE01-escritorio.json,Cumple en ambas ejecuciones
+R01,CA02,Menú con inventario caído: aviso y recuperación,PE02,escritorio,1/1,1/1,RUN02/capturas/PE02-escritorio-2-recuperado.png ; RUN02/logs/PE02-escritorio.txt,Cumple en ambas ejecuciones
+R02,CA03,RUN inválido rechazado sin llamar a la API,PE03,escritorio + movil,2/2,2/2,RUN02/capturas/PE03-escritorio-1-run-invalido.png,Cumple en ambas ejecuciones
+R02,CA04,Registro crea cliente pendiente_validacion,PE04,escritorio + movil,2/2,2/2,RUN02/capturas/PE04-escritorio-3-cuenta-activada.png ; RUN02/logs/PE04-escritorio.txt ; RUN02/bd/PE04-escritorio.json,Cumple en ambas ejecuciones
+R02,CA24,Eliminar cuenta: anonimiza y conserva pedidos,PE18,escritorio + movil,2/2,2/2,RUN02/capturas/PE18-escritorio-4-no-puede-entrar.png ; RUN02/logs/PE18-escritorio.txt ; RUN02/bd/PE18-escritorio.json,Cumple en ambas ejecuciones
+R03,CA05,Código malo rechazado; código real activa,PE04,escritorio + movil,2/2,2/2,RUN02/capturas/PE04-escritorio-3-cuenta-activada.png ; RUN02/logs/PE04-escritorio.txt ; RUN02/bd/PE04-escritorio.json,Cumple en ambas ejecuciones
+R04,CA06,Credenciales malas: mensaje genérico,PE05,escritorio + movil,1/2,2/2,RUN02/capturas/PE05-escritorio-2-sesion-iniciada.png ; RUN02/logs/PE05-escritorio.txt,Cumple tras corregir INC-04 (falló en RUN01 móvil)
+R04,CA07,Página protegida sin sesión → login,PE06,escritorio + movil,2/2,2/2,RUN02/capturas/PE06-escritorio-2-token-alterado.png ; RUN02/logs/PE06-escritorio.txt,Cumple en ambas ejecuciones
+R04,CA08,Token alterado → 401 y nuevo login,PE06,escritorio + movil,2/2,2/2,RUN02/capturas/PE06-escritorio-2-token-alterado.png ; RUN02/logs/PE06-escritorio.txt,Cumple en ambas ejecuciones
+R05,CA09,Totales calculados por orders,PE08,escritorio + movil,2/2,2/2,RUN02/capturas/PE08-escritorio-1-pedido-confirmado.png ; RUN02/logs/PE08-escritorio.txt ; RUN02/bd/PE08-escritorio.json,Cumple en ambas ejecuciones
+R05,CA10,Reintento no duplica el pedido,PE08,escritorio + movil,2/2,2/2,RUN02/capturas/PE08-escritorio-1-pedido-confirmado.png ; RUN02/logs/PE08-escritorio.txt ; RUN02/bd/PE08-escritorio.json,Cumple en ambas ejecuciones
+R05,CA11,Stock reservado al confirmar,PE08,escritorio + movil,2/2,2/2,RUN02/capturas/PE08-escritorio-1-pedido-confirmado.png ; RUN02/logs/PE08-escritorio.txt ; RUN02/bd/PE08-escritorio.json,Cumple en ambas ejecuciones
+R06,CA12,Fuera de zona → 422 sin pedido,PE07,escritorio + movil,2/2,2/2,RUN02/capturas/PE07-escritorio-1-fuera-de-zona.png ; RUN02/logs/PE07-escritorio.txt ; RUN02/bd/PE07-escritorio.json,Cumple en ambas ejecuciones
+R07,CA13,Pagado solo por aviso firmado,PE09,escritorio + movil,2/2,2/2,RUN02/capturas/PE09-escritorio-2-pago-confirmado.png ; RUN02/logs/PE09-escritorio.txt ; RUN02/bd/PE09-escritorio.json,Cumple en ambas ejecuciones
+R07,CA14,Pago rechazado deja pendiente,PE10,escritorio + movil,2/2,2/2,RUN02/capturas/PE10-escritorio-3-anulado.png ; RUN02/logs/PE10-escritorio.txt ; RUN02/bd/PE10-escritorio.json,Cumple en ambas ejecuciones
+R08,CA15,Mis pedidos en una consulta GraphQL,"PE11, PE19",escritorio + movil,4/4,4/4,RUN02/capturas/PE11-escritorio-2-boleta.png ; RUN02/logs/PE11-escritorio.txt ; RUN02/logs/PE19-escritorio.txt ; RUN02/bd/PE19-escritorio.json,Cumple en ambas ejecuciones
+R08,CA16,Subsistema caído → parcial marcado,PE12,escritorio,1/1,1/1,RUN02/capturas/PE12-escritorio-2-recuperado.png ; RUN02/logs/PE12-escritorio.txt,Cumple en ambas ejecuciones
+R08,CA17,Pedido ajeno no visible,PE13,escritorio + movil,2/2,2/2,RUN02/logs/PE13-escritorio.txt ; RUN02/bd/PE13-escritorio.json,Cumple en ambas ejecuciones
+R09,CA20,Admin crea producto/oferta visible en menú,PE14,escritorio + movil,2/2,2/2,RUN02/capturas/PE14-escritorio-4-usuarios.png ; RUN02/logs/PE14-escritorio.txt ; RUN02/bd/PE14-escritorio.json,Cumple en ambas ejecuciones
+R10,CA18,Anular con motivo libera stock,PE10,escritorio + movil,2/2,2/2,RUN02/capturas/PE10-escritorio-3-anulado.png ; RUN02/logs/PE10-escritorio.txt ; RUN02/bd/PE10-escritorio.json,Cumple en ambas ejecuciones
+R11,CA19,Boleta con folio e IVA,PE11,escritorio + movil,2/2,2/2,RUN02/capturas/PE11-escritorio-2-boleta.png ; RUN02/logs/PE11-escritorio.txt,Cumple en ambas ejecuciones
+R12,CA22,Reporte de ventas coherente,PE16,escritorio + movil,2/2,2/2,RUN02/capturas/PE16-escritorio-2-boleta-reenviada.png ; RUN02/logs/PE16-escritorio.txt ; RUN02/bd/PE16-escritorio.json,Cumple en ambas ejecuciones
+R13,CA21,Cliente sin acceso al panel (403),PE15,escritorio + movil,2/2,2/2,RUN02/capturas/PE15-escritorio-1-redirigido.png ; RUN02/logs/PE15-escritorio.txt,Cumple en ambas ejecuciones
+R14,CA23,Cola de despacho y estados,PE17,escritorio + movil,2/2,2/2,RUN02/capturas/PE17-escritorio-4-cliente-ve-estado.png ; RUN02/logs/PE17-escritorio.txt ; RUN02/bd/PE17-escritorio.json,Cumple en ambas ejecuciones

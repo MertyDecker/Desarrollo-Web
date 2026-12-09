@@ -67,6 +67,7 @@ Los códigos de verificación de correo quedan en `local-data/correos.log` (modo
 | `npm run seguridad` | 65 pruebas de integración y ataque contra el backend en marcha; deja la evidencia en `docs/evidencias/resultado-pruebas.md` |
 | `npm run carga` | Prueba de carga (arrancar antes con `PRUEBA_CARGA=true npm run local`); reporte en `docs/evidencias/prueba-carga.md` |
 | `npm run pago -- <pagoId> <monto>` | Simula el aviso firmado del proveedor de pagos |
+| `npm run e2e` | Validación de punta a punta con Chrome (escritorio y móvil) contra el sistema en marcha; evidencias en `docs/evidencias/eval3/` |
 | `npm run logs -- <código>` | Sigue una petición (el "código de seguimiento" que muestra la página) por todos los servicios |
 
 ## Avances
@@ -78,6 +79,7 @@ Los códigos de verificación de correo quedan en `local-data/correos.log` (modo
 | 9 | `orders`, `payments`, GraphQL Gateway, arranque sin Docker, pruebas de seguridad y carga, M7–M10 y modelo C4 | `avance-9-pedidos-pagos-local` |
 | 10 | Requisitos del Caso 19 pendientes: local en Maipú y despacho solo en 3 km, perfiles dueño/cajero/despacho, mantenedores de usuarios y clientes, anulación con motivo, venta y boleta por correo, reporte de ventas, órdenes de despacho, ofertas y disponibilidad | `avance-10-requisitos-caso19` |
 | 11 | Evaluación 3, parte 1: frontend conectado (menú, registro, sesión, cuenta, carrito y pago con pasarela de prueba), logs de trazabilidad, línea base, inventario de flujos y plan de pruebas | `avance-11-integracion-frontend` |
+| 12 | Evaluación 3, parte 2: Mis pedidos con GraphQL, panel por perfil, eliminación de cuenta, suite E2E con Chrome, dos ejecuciones independientes con evidencias, bitácora, incidencias, matriz, indicadores e informe | `avance-12-validacion-e2e` |
 
 ## Documentación
 

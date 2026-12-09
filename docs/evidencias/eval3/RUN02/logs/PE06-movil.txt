@@ -1,0 +1,32 @@
+# PE06 Página protegida sin sesión y token alterado (movil)
+# x-request-id: web-13a3e468596be5f9, web-61a9d6e2789f227d, web-c53878c7008238f5, web-affa933c2007a4a1
+
+06:11:26.868 api-gateway     INFO  incoming request  [GET /api/v1/clients/me]
+06:11:26.869 api-gateway     WARN  S12: token rechazado (401)
+06:11:26.869 api-gateway     INFO  request completed  [-> 401 1 ms]
+06:11:27.271 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+06:11:27.273 auth            INFO  incoming request  [POST /login]
+06:11:27.273 auth            INFO  token de servicio de "gateway" verificado
+06:11:27.314 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+06:11:27.314 auth            INFO  request completed  [-> 200 41 ms]
+06:11:27.315 api-gateway     INFO  request completed  [-> 200 43 ms]
+06:11:27.490 api-gateway     INFO  incoming request  [GET /api/v1/clients/me]
+06:11:27.492 auth            INFO  incoming request  [GET /internal/tokens/672c91f5-2371-4512-9ce5-64a5fe7e7f3f]
+06:11:27.493 auth            INFO  token de servicio de "gateway" verificado
+06:11:27.496 api-gateway     INFO  S12: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:11:27.496 auth            INFO  request completed  [-> 200 3 ms]
+06:11:27.497 clients         INFO  incoming request  [GET /clients/me]
+06:11:27.497 clients         INFO  token de servicio de "gateway" verificado
+06:11:27.500 api-gateway     INFO  S12 enrutado a clients (GET /clients/me) → 200
+06:11:27.500 clients         INFO  request completed  [-> 200 3 ms]
+06:11:27.501 api-gateway     INFO  request completed  [-> 200 10 ms]
+06:11:27.513 api-gateway     INFO  incoming request  [GET /api/v1/clients/me/addresses]
+06:11:27.515 auth            INFO  incoming request  [GET /internal/tokens/672c91f5-2371-4512-9ce5-64a5fe7e7f3f]
+06:11:27.515 auth            INFO  token de servicio de "gateway" verificado
+06:11:27.517 auth            INFO  request completed  [-> 200 2 ms]
+06:11:27.518 api-gateway     INFO  S15: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:11:27.520 clients         INFO  incoming request  [GET /clients/me/addresses]
+06:11:27.520 clients         INFO  token de servicio de "gateway" verificado
+06:11:27.522 clients         INFO  request completed  [-> 200 3 ms]
+06:11:27.523 api-gateway     INFO  S15 enrutado a clients (GET /clients/me/addresses) → 200
+06:11:27.523 api-gateway     INFO  request completed  [-> 200 10 ms]

@@ -1,6 +1,6 @@
 // Mi cuenta — S12/S13 perfil y S14/S15 direcciones (solo el propio cliente)
-import { api } from '../api.js';
-import { montarLayout, exigirSesion, avisoError, toast, $ } from '../ui.js';
+import { api, cerrarSesionLocal } from '../api.js';
+import { montarLayout, exigirSesion, avisoError, toast, vaciarCarrito, $ } from '../ui.js';
 import { validarFormulario, REGLAS } from '../validacion.js';
 import { listarDirecciones, htmlDirecciones, agregarDireccion } from '../direcciones.js';
 
@@ -41,6 +41,25 @@ $('#form-direccion').addEventListener('submit', async (e) => {
     }
   } catch (err) {
     avisoError(msg, err, 'No se pudo agregar la dirección.');
+  }
+});
+
+// S39 Eliminar mi cuenta: clients anonimiza los datos y auth borra la credencial
+// y revoca este mismo token. Los pedidos se conservan sin datos personales.
+$('#form-eliminar').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const confirmacion = $('#e-confirmacion').value.trim();
+  if (confirmacion !== 'ELIMINAR') {
+    $('#e-confirmacion').setAttribute('aria-invalid', 'true');
+    return toast('Escribe ELIMINAR en mayúsculas para confirmar.', 'error');
+  }
+  try {
+    await api('DELETE', '/api/v1/clients/me', { body: { confirmacion } });
+    cerrarSesionLocal();
+    vaciarCarrito();
+    location.href = 'index.html?cuenta=eliminada';
+  } catch (err) {
+    avisoError(msg, err, 'No se pudo eliminar la cuenta.');
   }
 });
 

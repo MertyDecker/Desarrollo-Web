@@ -1,0 +1,4 @@
+{
+  "consulta": "inventory_db.productos.countDocuments({activo:true})",
+  "resultado": 7
+}

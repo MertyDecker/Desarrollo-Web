@@ -1,11 +1,11 @@
 // P04 Iniciar sesión — S10 POST /api/v1/auth/login
 import { api, guardarSesion, sesion } from '../api.js';
-import { montarLayout, aviso, avisoError, $ } from '../ui.js';
+import { montarLayout, aviso, avisoError, STAFF, $ } from '../ui.js';
 
 const params = new URLSearchParams(location.search);
 const volver = params.get('volver');
 // Solo se permite volver a una página propia (evita redirecciones abiertas).
-const destinoSeguro = (rol) => (volver && /^[a-z-]+\.html(\?[\w=&%.-]*)?$/i.test(volver) ? volver : 'index.html');
+const destinoSeguro = (rol) => (volver && /^[a-z-]+\.html(\?[\w=&%.-]*)?$/i.test(volver) ? volver : STAFF.includes(rol) ? 'panel.html' : 'index.html');
 
 if (sesion()) location.href = destinoSeguro(sesion().rol);
 montarLayout('login');

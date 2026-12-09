@@ -19,16 +19,12 @@ const path = require('node:path');
 const LOGS = path.join(__dirname, '..', 'local-data', 'logs');
 const ORDEN = ['frontend', 'api-gateway', 'auth', 'graphql-gateway', 'clients', 'inventory', 'orders', 'payments', 'pasarela'];
 
-if (!fs.existsSync(LOGS)) {
-  console.error('Aún no hay logs. Primero ejecuta "npm run local".');
-  process.exit(1);
-}
-
-const archivos = fs
-  .readdirSync(LOGS)
-  .filter((f) => f.endsWith('.log'))
-  .map((f) => f.slice(0, -4))
-  .sort((a, b) => (ORDEN.indexOf(a) + 99 * (ORDEN.indexOf(a) < 0)) - (ORDEN.indexOf(b) + 99 * (ORDEN.indexOf(b) < 0)));
+const archivosDeLog = () =>
+  fs
+    .readdirSync(LOGS)
+    .filter((f) => f.endsWith('.log'))
+    .map((f) => f.slice(0, -4))
+    .sort((a, b) => (ORDEN.indexOf(a) + 99 * (ORDEN.indexOf(a) < 0)) - (ORDEN.indexOf(b) + 99 * (ORDEN.indexOf(b) < 0)));
 
 function formatear(servicio, linea) {
   let j;
@@ -46,32 +42,13 @@ function formatear(servicio, linea) {
   return `${hora} ${servicio.padEnd(15)} ${nivel.padEnd(5)} ${j.msg || ''}${detalle.length ? `  [${detalle.join(' ')}]` : ''}`;
 }
 
-const args = process.argv.slice(2);
-const id = args.find((a) => !a.startsWith('--'));
-
-if (args.includes('--vivo')) {
-  console.log('Mostrando logs en vivo (Ctrl+C para salir)...');
-  for (const s of archivos) {
-    const archivo = path.join(LOGS, `${s}.log`);
-    let pos = fs.statSync(archivo).size;
-    fs.watchFile(archivo, { interval: 300 }, (actual) => {
-      if (actual.size < pos) pos = 0;
-      if (actual.size === pos) return;
-      const buf = Buffer.alloc(actual.size - pos);
-      const fd = fs.openSync(archivo, 'r');
-      fs.readSync(fd, buf, 0, buf.length, pos);
-      fs.closeSync(fd);
-      pos = actual.size;
-      for (const l of buf.toString().split('\n').filter(Boolean)) {
-        if (!id || l.includes(id)) console.log(formatear(s, l));
-      }
-    });
-  }
-} else if (id) {
+// Todas las líneas de uno o más x-request-id, en orden de tiempo (lo usa también la suite E2E).
+function lineasDe(ids) {
+  const lista = [].concat(ids).filter(Boolean);
   const lineas = [];
-  for (const s of archivos) {
+  for (const s of archivosDeLog()) {
     for (const l of fs.readFileSync(path.join(LOGS, `${s}.log`), 'utf8').split('\n')) {
-      if (!l.includes(id)) continue;
+      if (!lista.some((id) => l.includes(id))) continue;
       let t = 0;
       try {
         t = JSON.parse(l).time || 0;
@@ -81,13 +58,48 @@ if (args.includes('--vivo')) {
       lineas.push({ t, s, l });
     }
   }
-  lineas.sort((a, b) => a.t - b.t);
-  if (!lineas.length) console.log(`No hay líneas con el id ${id}.`);
-  for (const x of lineas) console.log(formatear(x.s, x.l));
-} else {
-  for (const s of archivos) {
-    const todas = fs.readFileSync(path.join(LOGS, `${s}.log`), 'utf8').split('\n').filter(Boolean);
-    console.log(`\n=== ${s} ===`);
-    for (const l of todas.slice(-40)) console.log(formatear(s, l));
+  return lineas.sort((a, b) => a.t - b.t).map((x) => formatear(x.s, x.l));
+}
+
+function main() {
+  if (!fs.existsSync(LOGS)) {
+    console.error('Aún no hay logs. Primero ejecuta "npm run local".');
+    process.exit(1);
+  }
+  const archivos = archivosDeLog();
+  const args = process.argv.slice(2);
+  const id = args.find((a) => !a.startsWith('--'));
+
+  if (args.includes('--vivo')) {
+    console.log('Mostrando logs en vivo (Ctrl+C para salir)...');
+    for (const s of archivos) {
+      const archivo = path.join(LOGS, `${s}.log`);
+      let pos = fs.statSync(archivo).size;
+      fs.watchFile(archivo, { interval: 300 }, (actual) => {
+        if (actual.size < pos) pos = 0;
+        if (actual.size === pos) return;
+        const buf = Buffer.alloc(actual.size - pos);
+        const fd = fs.openSync(archivo, 'r');
+        fs.readSync(fd, buf, 0, buf.length, pos);
+        fs.closeSync(fd);
+        pos = actual.size;
+        for (const l of buf.toString().split('\n').filter(Boolean)) {
+          if (!id || l.includes(id)) console.log(formatear(s, l));
+        }
+      });
+    }
+  } else if (id) {
+    const lineas = lineasDe(id);
+    if (!lineas.length) console.log(`No hay líneas con el id ${id}.`);
+    for (const l of lineas) console.log(l);
+  } else {
+    for (const s of archivos) {
+      const todas = fs.readFileSync(path.join(LOGS, `${s}.log`), 'utf8').split('\n').filter(Boolean);
+      console.log(`\n=== ${s} ===`);
+      for (const l of todas.slice(-40)) console.log(formatear(s, l));
+    }
   }
 }
+
+if (require.main === module) main();
+module.exports = { lineasDe, formatear };

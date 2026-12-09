@@ -1,0 +1,13 @@
+{
+  "ventasEnPantalla": 1,
+  "ventasEnOrdersDb": 1,
+  "totalOrdersDb": 16180,
+  "pestanasDueno": [
+    "Pedidos",
+    "Productos",
+    "Reporte de ventas"
+  ],
+  "pestanasCajero": [
+    "Pedidos"
+  ]
+}

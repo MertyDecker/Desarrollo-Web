@@ -1,0 +1,119 @@
+# PE14 Panel del administrador: productos, ofertas y usuarios (escritorio)
+# x-request-id: web-140009769bf0b6b6, web-8df704c1720f21b7, web-e2954a4b83d4aa45, web-51e9b57cf1d7bec9, web-50468539942e0fe2, web-65b98140ba47b924, web-a4a6873b190eab0a, web-ff0d7bb8e6a21fea, web-15d7e8d58671c26b, web-b7e6471923625c24, web-8d7eb471139c1559, web-ca5e4d618f2bd613
+
+06:07:14.197 api-gateway     INFO  incoming request  [POST /api/v1/auth/login]
+06:07:14.198 auth            INFO  incoming request  [POST /login]
+06:07:14.199 auth            INFO  token de servicio de "gateway" verificado
+06:07:14.231 api-gateway     INFO  S10 enrutado a auth (POST /login) → 200
+06:07:14.231 auth            INFO  request completed  [-> 200 32 ms]
+06:07:14.232 api-gateway     INFO  request completed  [-> 200 34 ms]
+06:07:14.381 api-gateway     INFO  incoming request  [GET /api/v1/orders?limit=50]
+06:07:14.385 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:14.385 auth            INFO  token de servicio de "gateway" verificado
+06:07:14.391 auth            INFO  request completed  [-> 200 6 ms]
+06:07:14.392 api-gateway     INFO  S17: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:14.394 orders          INFO  incoming request  [GET /orders?limit=50]
+06:07:14.394 orders          INFO  token de servicio de "gateway" verificado
+06:07:14.400 api-gateway     INFO  S17 enrutado a orders (GET /orders) → 200
+06:07:14.400 api-gateway     INFO  request completed  [-> 200 19 ms]
+06:07:14.401 orders          INFO  request completed  [-> 200 7 ms]
+06:07:14.528 api-gateway     INFO  incoming request  [GET /api/v1/admin/products]
+06:07:14.531 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:14.531 auth            INFO  token de servicio de "gateway" verificado
+06:07:14.533 auth            INFO  request completed  [-> 200 2 ms]
+06:07:14.534 api-gateway     INFO  S38: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:14.534 inventory       INFO  incoming request  [GET /admin/products]
+06:07:14.534 inventory       INFO  token de servicio de "gateway" verificado
+06:07:14.537 inventory       INFO  request completed  [-> 200 3 ms]
+06:07:14.538 api-gateway     INFO  S38 enrutado a inventory (GET /admin/products) → 200
+06:07:14.539 api-gateway     INFO  request completed  [-> 200 11 ms]
+06:07:14.647 api-gateway     INFO  incoming request  [POST /api/v1/products]
+06:07:14.650 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:14.650 auth            INFO  token de servicio de "gateway" verificado
+06:07:14.652 api-gateway     INFO  S03: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:14.652 auth            INFO  request completed  [-> 200 2 ms]
+06:07:14.654 inventory       INFO  incoming request  [POST /products]
+06:07:14.654 inventory       INFO  token de servicio de "gateway" verificado
+06:07:14.659 api-gateway     INFO  S03 enrutado a inventory (POST /products) → 201
+06:07:14.659 inventory       INFO  request completed  [-> 201 5 ms]
+06:07:14.660 api-gateway     INFO  request completed  [-> 201 12 ms]
+06:07:14.664 api-gateway     INFO  incoming request  [GET /api/v1/admin/products]
+06:07:14.665 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:14.665 auth            INFO  token de servicio de "gateway" verificado
+06:07:14.667 api-gateway     INFO  S38: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:14.667 auth            INFO  request completed  [-> 200 2 ms]
+06:07:14.667 inventory       INFO  incoming request  [GET /admin/products]
+06:07:14.667 inventory       INFO  token de servicio de "gateway" verificado
+06:07:14.673 inventory       INFO  request completed  [-> 200 6 ms]
+06:07:14.674 api-gateway     INFO  S38 enrutado a inventory (GET /admin/products) → 200
+06:07:14.676 api-gateway     INFO  request completed  [-> 200 12 ms]
+06:07:15.398 api-gateway     INFO  incoming request  [GET /api/v1/users]
+06:07:15.399 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:15.400 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.401 auth            INFO  request completed  [-> 200 2 ms]
+06:07:15.403 api-gateway     INFO  S30: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:15.404 auth            INFO  incoming request  [GET /users]
+06:07:15.404 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.409 api-gateway     INFO  S30 enrutado a auth (GET /users) → 200
+06:07:15.410 api-gateway     INFO  request completed  [-> 200 11 ms]
+06:07:15.410 auth            INFO  request completed  [-> 200 6 ms]
+06:07:15.494 api-gateway     INFO  incoming request  [POST /api/v1/users]
+06:07:15.499 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:15.499 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.503 api-gateway     INFO  S29: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:15.503 auth            INFO  request completed  [-> 200 4 ms]
+06:07:15.504 auth            INFO  incoming request  [POST /users]
+06:07:15.505 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.545 auth            INFO  request completed  [-> 201 40 ms]
+06:07:15.546 api-gateway     INFO  S29 enrutado a auth (POST /users) → 201
+06:07:15.546 api-gateway     INFO  request completed  [-> 201 52 ms]
+06:07:15.551 api-gateway     INFO  incoming request  [GET /api/v1/users]
+06:07:15.552 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:15.552 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.554 auth            INFO  request completed  [-> 200 2 ms]
+06:07:15.555 api-gateway     INFO  S30: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:15.555 auth            INFO  incoming request  [GET /users]
+06:07:15.556 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.557 auth            INFO  request completed  [-> 200 1 ms]
+06:07:15.558 api-gateway     INFO  S30 enrutado a auth (GET /users) → 200
+06:07:15.558 api-gateway     INFO  request completed  [-> 200 7 ms]
+06:07:15.693 api-gateway     INFO  incoming request  [POST /api/v1/users]
+06:07:15.695 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:15.695 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.698 auth            INFO  request completed  [-> 200 3 ms]
+06:07:15.699 api-gateway     INFO  S29: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:15.699 auth            INFO  incoming request  [POST /users]
+06:07:15.700 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.734 auth            INFO  request completed  [-> 201 35 ms]
+06:07:15.735 api-gateway     INFO  S29 enrutado a auth (POST /users) → 201
+06:07:15.736 api-gateway     INFO  request completed  [-> 201 43 ms]
+06:07:15.741 api-gateway     INFO  incoming request  [GET /api/v1/users]
+06:07:15.742 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:15.743 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.744 api-gateway     INFO  S30: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:15.744 auth            INFO  request completed  [-> 200 1 ms]
+06:07:15.745 auth            INFO  incoming request  [GET /users]
+06:07:15.745 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.747 api-gateway     INFO  S30 enrutado a auth (GET /users) → 200
+06:07:15.747 auth            INFO  request completed  [-> 200 1 ms]
+06:07:15.748 api-gateway     INFO  request completed  [-> 200 6 ms]
+06:07:15.845 api-gateway     INFO  incoming request  [POST /api/v1/users]
+06:07:15.846 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:15.846 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.849 api-gateway     INFO  S29: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:15.849 auth            INFO  request completed  [-> 200 3 ms]
+06:07:15.850 auth            INFO  incoming request  [POST /users]
+06:07:15.850 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.881 api-gateway     INFO  S29 enrutado a auth (POST /users) → 201
+06:07:15.881 api-gateway     INFO  request completed  [-> 201 36 ms]
+06:07:15.881 auth            INFO  request completed  [-> 201 31 ms]
+06:07:15.888 api-gateway     INFO  incoming request  [GET /api/v1/users]
+06:07:15.889 auth            INFO  incoming request  [GET /internal/tokens/b8fd252d-c6b6-483b-bf7d-68f619c939af]
+06:07:15.890 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.891 auth            INFO  request completed  [-> 200 1 ms]
+06:07:15.892 api-gateway     INFO  S30: token ES256 válido, revocación consultada en auth, rol "admin" autorizado
+06:07:15.893 auth            INFO  incoming request  [GET /users]
+06:07:15.893 auth            INFO  token de servicio de "gateway" verificado
+06:07:15.894 auth            INFO  request completed  [-> 200 1 ms]
+06:07:15.895 api-gateway     INFO  S30 enrutado a auth (GET /users) → 200
+06:07:15.895 api-gateway     INFO  request completed  [-> 200 8 ms]

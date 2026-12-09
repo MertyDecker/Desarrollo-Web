@@ -59,7 +59,7 @@ function anotar(t) {
  * respuesta no es 2xx. Si la ruta es protegida y el gateway responde 401, la
  * sesión local se borra y se envía al usuario a iniciar sesión.
  */
-export async function api(metodo, ruta, { body, headers = {}, auth = true, redirigir401 = true, crudo = false } = {}) {
+export async function api(metodo, ruta, { body, headers = {}, auth = true, redirigir401 = true, crudo = false, meta = false } = {}) {
   const requestId = nuevoRequestId();
   const h = { 'x-request-id': requestId, ...headers };
   const s = sesion();
@@ -88,7 +88,7 @@ export async function api(metodo, ruta, { body, headers = {}, auth = true, redir
   if (res.status !== 204) cuerpo = tipo.includes('json') && !crudo ? await res.json().catch(() => null) : await res.text();
   anotar({ requestId: rid, metodo, ruta, status: res.status, ms: Math.round(performance.now() - inicio), replay: res.headers.get('idempotent-replay') === 'true' });
 
-  if (res.ok) return cuerpo;
+  if (res.ok) return meta ? { cuerpo, requestId: rid } : cuerpo;
 
   if (res.status === 401 && auth && s && redirigir401) {
     cerrarSesionLocal();
@@ -118,4 +118,6 @@ export function mensajeDeError(status, cuerpo) {
   }
 }
 
-export const graphql = (query, variables) => api('POST', '/api/v1/graphql', { body: { query, variables } });
+// GraphQL: devuelve { cuerpo: { data, errors, extensions }, requestId } para que la
+// pantalla pueda mostrar resultados parciales sin presentarlos como completos.
+export const graphql = (query, variables) => api('POST', '/api/v1/graphql', { body: { query, variables }, meta: true });

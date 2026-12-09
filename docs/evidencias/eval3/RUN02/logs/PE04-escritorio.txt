@@ -1,0 +1,22 @@
+# PE04 Registro y validación de correo (escritorio)
+# x-request-id: web-18a8e04969b9c25b, web-4e80f504e819f4ce, web-017e49235a7f8811
+
+06:09:52.676 api-gateway     INFO  incoming request  [POST /api/v1/clients]
+06:09:52.682 clients         INFO  incoming request  [POST /clients]
+06:09:52.682 clients         INFO  token de servicio de "gateway" verificado
+06:09:52.764 clients         INFO  cliente 6b179f305dd8b3257237930b guardado en clients_db (pendiente_validacion)
+06:09:52.765 api-gateway     INFO  S08 enrutado a clients (POST /clients) → 201
+06:09:52.765 clients         INFO  request completed  [-> 201 83 ms]
+06:09:52.766 api-gateway     INFO  request completed  [-> 201 90 ms]
+06:09:53.074 api-gateway     INFO  incoming request  [POST /api/v1/clients/verify-email]
+06:09:53.079 clients         INFO  incoming request  [POST /clients/verify-email]
+06:09:53.079 clients         INFO  token de servicio de "gateway" verificado
+06:09:53.087 clients         INFO  request completed  [-> 400 8 ms]
+06:09:53.088 api-gateway     INFO  S09 enrutado a clients (POST /clients/verify-email) → 400
+06:09:53.088 api-gateway     INFO  request completed  [-> 400 14 ms]
+06:09:53.573 api-gateway     INFO  incoming request  [POST /api/v1/clients/verify-email]
+06:09:53.578 clients         INFO  incoming request  [POST /clients/verify-email]
+06:09:53.579 clients         INFO  token de servicio de "gateway" verificado
+06:09:53.593 clients         INFO  request completed  [-> 200 15 ms]
+06:09:53.594 api-gateway     INFO  S09 enrutado a clients (POST /clients/verify-email) → 200
+06:09:53.595 api-gateway     INFO  request completed  [-> 200 21 ms]

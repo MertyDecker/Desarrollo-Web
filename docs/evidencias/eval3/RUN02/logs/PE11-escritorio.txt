@@ -1,0 +1,33 @@
+# PE11 Mis pedidos con GraphQL (escritorio)
+# x-request-id: web-b65dedd595e2cb53, web-fc5caba6dee91a5b
+
+06:10:05.357 api-gateway     INFO  incoming request  [POST /api/v1/graphql]
+06:10:05.361 auth            INFO  incoming request  [GET /internal/tokens/aa9ed4d6-91c9-4a70-941f-5eff65cb8a47]
+06:10:05.362 auth            INFO  token de servicio de "gateway" verificado
+06:10:05.367 auth            INFO  request completed  [-> 200 6 ms]
+06:10:05.368 api-gateway     INFO  S24: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:10:05.373 graphql-gateway INFO  incoming request  [POST /graphql]
+06:10:05.375 graphql-gateway INFO  token de servicio de "gateway" verificado
+06:10:05.424 orders          INFO  incoming request  [GET /internal/orders?clienteId=6b179f305dd8b3257237930b&limit=10&offset=0]
+06:10:05.426 orders          INFO  token de servicio de "graphql" verificado
+06:10:05.436 orders          INFO  request completed  [-> 200 10 ms]
+06:10:05.448 inventory       INFO  incoming request  [GET /internal/products?ids=6b179f24c14966861e8f61c6,6b179f24c14966861e8f61c8,6b179f24c14966861e8f61c0]
+06:10:05.449 inventory       INFO  token de servicio de "graphql" verificado
+06:10:05.450 clients         INFO  incoming request  [GET /internal/clients/6b179f305dd8b3257237930b]
+06:10:05.450 clients         INFO  token de servicio de "graphql" verificado
+06:10:05.453 inventory       INFO  request completed  [-> 200 4 ms]
+06:10:05.455 clients         INFO  request completed  [-> 200 4 ms]
+06:10:05.460 graphql-gateway INFO  consulta GraphQL resuelta con orders, inventory y clients
+06:10:05.462 api-gateway     INFO  S24 enrutado a graphql (POST /graphql) → 200
+06:10:05.463 graphql-gateway INFO  request completed  [-> 200 89 ms]
+06:10:05.470 api-gateway     INFO  request completed  [-> 200 112 ms]
+06:10:05.659 api-gateway     INFO  incoming request  [GET /api/v1/orders/532391ef-a6b2-4834-a8ed-78e05078b805/boleta?formato=html]
+06:10:05.662 auth            INFO  incoming request  [GET /internal/tokens/aa9ed4d6-91c9-4a70-941f-5eff65cb8a47]
+06:10:05.663 auth            INFO  token de servicio de "gateway" verificado
+06:10:05.670 auth            INFO  request completed  [-> 200 7 ms]
+06:10:05.671 api-gateway     INFO  S33: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+06:10:05.672 orders          INFO  incoming request  [GET /orders/532391ef-a6b2-4834-a8ed-78e05078b805/boleta?formato=html]
+06:10:05.672 orders          INFO  token de servicio de "gateway" verificado
+06:10:05.688 orders          INFO  request completed  [-> 200 17 ms]
+06:10:05.689 api-gateway     INFO  S33 enrutado a orders (GET /orders/:id/boleta) → 200
+06:10:05.690 api-gateway     INFO  request completed  [-> 200 31 ms]

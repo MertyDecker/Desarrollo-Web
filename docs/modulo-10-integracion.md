@@ -142,10 +142,10 @@ obtenido y su `x-request-id`.
 
 ## 8. Brechas y limitaciones declaradas
 
-- **Frontend sin conectar:** fuera del alcance de esta evaluación según el docente; se hace en la Evaluación 3.
+- **Frontend sin conectar:** resuelto en la Evaluación 3 (`docs/evaluacion3/`).
 - **Proveedores externos:** Webpay/Servipag y el correo no son accesibles desde el entorno local. Se usan
   adaptadores de prueba que conservan el contrato, la autenticación (firma HMAC) y las transiciones.
 - **TLS:** no se usa en local (Módulo 6).
-- **Eliminación de cuenta por el titular:** diseñada, no implementada (Módulo 7 §4).
+- **Eliminación de cuenta por el titular:** implementada en la Evaluación 3 (S39, `DELETE /api/v1/clients/me`).
 - **Docker Compose:** el archivo incluye los 12 contenedores. La verificación de ejecución de esta entrega se
   hizo con `npm run local`, que usa el mismo código, los mismos secretos y MongoDB 7.

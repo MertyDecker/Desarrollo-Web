@@ -1,0 +1,17 @@
+{
+  "producto": "Rainbow Roll",
+  "stockAntes": 20,
+  "stockConReserva": 19,
+  "stockTrasAnular": 20,
+  "estadoTrasRechazo": "pendiente_pago",
+  "pedidoFinal": {
+    "_id": "27b12e92-be84-4408-9977-59162c7cc6e6",
+    "estado": "cancelado",
+    "anulacion": {
+      "motivo": "Me equivoqué de producto",
+      "por": "cliente",
+      "fecha": "2026-12-08T06:10:00.523Z",
+      "reembolso": "no_aplica"
+    }
+  }
+}

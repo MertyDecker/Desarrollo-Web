@@ -1,0 +1,4 @@
+{
+  "consulta": "orders_db.pedidos.countDocuments({clienteId})",
+  "resultado": 0
+}

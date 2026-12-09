@@ -20,7 +20,7 @@ const clienteSchema = new mongoose.Schema(
     nombre: { type: String, required: true },
     correo: { type: String, required: true, unique: true, lowercase: true },
     telefono: { type: String, required: true },
-    estado: { type: String, required: true, enum: ['pendiente_validacion', 'activo', 'bloqueado'] },
+    estado: { type: String, required: true, enum: ['pendiente_validacion', 'activo', 'bloqueado', 'eliminado'] },
     registradoPor: { type: String, enum: ['web', 'admin'], default: 'web' },
     direcciones: { type: [direccionSchema], default: [] },
     // Solo se guarda el hash del código, nunca el código.
@@ -87,6 +87,21 @@ const repoMongo = {
     }
     const docs = await Cliente.find(filtro, { codigoVerificacion: 0 }).sort({ createdAt: -1 }).skip(offset).limit(limit).lean();
     return docs.map(normalizar);
+  },
+  // Eliminación de la cuenta: se borran los datos personales y se conserva un
+  // registro anónimo para que los pedidos y boletas sigan siendo consistentes.
+  async anonimizar(id) {
+    if (!mongoose.isValidObjectId(id)) return null;
+    return normalizar(
+      await Cliente.findByIdAndUpdate(
+        id,
+        {
+          $set: { run: `eliminado-${id}`, nombre: 'Cliente eliminado', correo: `eliminado-${id}@anonimo.invalid`, telefono: '-', estado: 'eliminado', direcciones: [], eliminadoEn: new Date() },
+          $unset: { codigoVerificacion: 1 }
+        },
+        { new: true, strict: false }
+      ).lean()
+    );
   },
   async cambiarEstado(id, estado) {
     return normalizar(await Cliente.findByIdAndUpdate(id, { $set: { estado } }, { new: true }).lean());

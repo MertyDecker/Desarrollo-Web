@@ -73,3 +73,5 @@ document.querySelectorAll('.filtro').forEach((b) =>
 );
 
 cargar();
+
+if (new URLSearchParams(location.search).get('cuenta') === 'eliminada') toast('Tu cuenta fue eliminada y se cerró la sesión.', 'ok');

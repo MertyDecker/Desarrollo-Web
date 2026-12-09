@@ -1,0 +1,26 @@
+{
+  "producto": {
+    "nombre": "Gyozas RUN02 escritorio",
+    "precio": 4500,
+    "precioOferta": 3990,
+    "stock": 12,
+    "activo": true
+  },
+  "usuariosInternos": [
+    {
+      "correo": "cajero.run02.7e284f@fukusuke-prueba.cl",
+      "rol": "cajero",
+      "estado": "activo"
+    },
+    {
+      "correo": "despacho.run02.7e284f@fukusuke-prueba.cl",
+      "rol": "despacho",
+      "estado": "activo"
+    },
+    {
+      "correo": "dueno.run02.7e284f@fukusuke-prueba.cl",
+      "rol": "dueno",
+      "estado": "activo"
+    }
+  ]
+}

@@ -222,9 +222,37 @@ function buildApp({ repo, authClient, mailer, serviceTokens, ahora = () => Date.
   // ---- S12 Mi perfil -------------------------------------------------------
   app.get('/clients/me', { preHandler: [soloGateway, requiereUsuario] }, async (request, reply) => {
     const c = await repo.buscarPorId(request.usuarioId);
-    if (!c) return reply.code(404).send({ error: 'Perfil no encontrado' });
+    if (!c || c.estado === 'eliminado') return reply.code(404).send({ error: 'Perfil no encontrado' });
     return aPerfil(c);
   });
+
+  // ---- S39 Eliminar mi cuenta ------------------------------------------------
+  // Primero auth (credencial y token); si falla, no se toca nada y se puede
+  // reintentar. Luego se anonimizan los datos personales. Los pedidos y boletas
+  // se conservan en orders (obligación tributaria) sin el RUN ni el teléfono.
+  app.delete(
+    '/clients/me',
+    {
+      preHandler: [soloGateway, requiereUsuario],
+      schema: {
+        body: { type: 'object', required: ['confirmacion'], additionalProperties: false, properties: { confirmacion: { type: 'string', const: 'ELIMINAR' } } }
+      }
+    },
+    async (request, reply) => {
+      const c = await repo.buscarPorId(request.usuarioId);
+      if (!c || c.estado === 'eliminado') return reply.code(404).send({ error: 'Perfil no encontrado' });
+      const exp = Number(request.headers['x-token-exp']);
+      try {
+        await authClient.eliminarCuenta(c.id, { jti: request.headers['x-token-jti'], exp: Number.isFinite(exp) ? exp : undefined });
+      } catch (err) {
+        request.log.error({ err: err.message }, 'auth no pudo eliminar la credencial');
+        return reply.code(503).send({ error: 'No se pudo eliminar la cuenta. Intenta de nuevo.' });
+      }
+      await repo.anonimizar(c.id);
+      request.log.info({ evento: 'persistencia', db: 'clients_db', clienteId: c.id }, `datos personales del cliente ${c.id} anonimizados en clients_db`);
+      return reply.code(204).send();
+    }
+  );
 
   // ---- S13 Editar mi perfil (solo campos editables) -------------------------
   app.put(

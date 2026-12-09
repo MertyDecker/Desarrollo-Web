@@ -19,6 +19,13 @@ function repoMemoria() {
     async eliminar(id) {
       items.delete(id);
     },
+    async anonimizar(id) {
+      const c = items.get(id);
+      if (!c) return null;
+      Object.assign(c, { run: `eliminado-${id}`, nombre: 'Cliente eliminado', correo: `eliminado-${id}@anonimo.invalid`, telefono: '-', estado: 'eliminado', direcciones: [] });
+      delete c.codigoVerificacion;
+      return c;
+    },
     async buscarPorId(id) {
       return items.get(id) || null;
     },

@@ -234,3 +234,18 @@ test('Bloquear un usuario interno o un cliente impide iniciar sesión; el admin 
   await s.repo.crearCredencial({ clienteId: 'admin-1', correo: 'admin@fukusuke.cl', passwordHash: 'x', rol: 'admin', estado: 'activo' });
   assert.equal((await s.gateway({ method: 'PATCH', url: '/users/admin-1', headers: ADMIN, payload: { estado: 'bloqueado' } })).statusCode, 409);
 });
+
+test('Eliminación de cuenta: solo clients la pide; borra la credencial del cliente y revoca su token', async () => {
+  const s = nueva();
+  await crearActiva(s);
+  const exp = Math.floor(Date.now() / 1000) + 600;
+  const desdeGateway = await s.gateway({ method: 'POST', url: '/internal/credentials/c-1/eliminar', payload: {} });
+  assert.equal(desdeGateway.statusCode, 403, 'el gateway no puede borrar credenciales');
+  const r = await s.clients({ method: 'POST', url: '/internal/credentials/c-1/eliminar', payload: { jti: 'jti-borrado', exp } });
+  assert.equal(r.statusCode, 204);
+  assert.ok(!s.repo.creds.has('c-1'), 'la credencial ya no existe');
+  const rev = await s.gateway({ method: 'GET', url: '/internal/tokens/jti-borrado' });
+  assert.deepEqual(rev.json(), { revoked: true });
+  const login = await s.gateway({ method: 'POST', url: '/login', payload: { correo: CRED.correo, password: CRED.password } });
+  assert.equal(login.statusCode, 401, 'no puede volver a iniciar sesión');
+});

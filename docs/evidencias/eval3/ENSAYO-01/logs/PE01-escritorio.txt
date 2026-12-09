@@ -1,0 +1,9 @@
+# PE01 Menú desde la API (escritorio)
+# x-request-id: web-c519a7a25e87ed69
+
+06:01:23.241 api-gateway     INFO  incoming request  [GET /api/v1/products]
+06:01:23.264 inventory       INFO  incoming request  [GET /products]
+06:01:23.265 inventory       INFO  token de servicio de "gateway" verificado
+06:01:23.274 inventory       INFO  request completed  [-> 200 10 ms]
+06:01:23.275 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+06:01:23.280 api-gateway     INFO  request completed  [-> 200 39 ms]
