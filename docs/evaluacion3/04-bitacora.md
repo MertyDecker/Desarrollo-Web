@@ -19,6 +19,9 @@ Registro en orden cronológico de lo que se hizo, lo que se observó y lo que se
 | 03:06 | **RUN01** (base nueva, escritorio + móvil) | 35/36. Falla PE05 en móvil: la cabecera no muestra con qué cuenta se inició sesión | **INC-04**: bajo 760 px se ocultaba el correo y el perfil. Se muestran en el menú desplegable |
 | 03:09 | **RUN02** (base nueva, cuentas nuevas, escritorio + móvil) | 36/36. PE05 móvil aprobada tras la corrección | Ejecución de confirmación |
 | 03:13 | `npm run seguridad` contra el sistema con las rutas nuevas | 65/65 | Las rutas S38 y S39 no abren accesos nuevos |
+| 23:26 | Verificación sobre `main` con los PR #12 y #13 integrados (base nueva) | `npm run pruebas` 105/105, `npm run e2e` 36/36, `npm run seguridad` 65/65 | Sin regresiones tras el merge |
+| 23:45 | Revisión de lo pedido para el video (evidencia por contenedor: frontend, gateway, auth, backend, persistencia) | Las lecturas a la base (por ejemplo, el menú) no dejaban línea de persistencia, y auth registraba la consulta del gateway pero no su resultado | Se agregan logs "consulta a <base>: …" en inventory, orders y clients, y "validación de sesión: token vigente / revocado" en auth. `npm run docker` y `npm run docker:logs` para grabar con contenedores |
+| 23:48 | **RUN03** (base nueva, escritorio + móvil), regresión tras los logs nuevos | 36/36 | Los logs nuevos aparecen en las evidencias (`RUN03/logs/PE11-escritorio.txt`) |
 
 ## Ejecuciones de la suite
 
@@ -27,6 +30,7 @@ Registro en orden cronológico de lo que se hizo, lo que se observó y lo que se
 | ENSAYO-01 | Nueva | Escritorio | 12/19 (7 fallas en cascada por INC-03) | [resultados](../evidencias/eval3/ENSAYO-01/resultados.md) |
 | RUN01 | Nueva (`local-data/` borrada) | Escritorio + móvil | 35/36 | [resultados](../evidencias/eval3/RUN01/resultados.md) |
 | RUN02 | Nueva (`local-data/` borrada), cuentas distintas | Escritorio + móvil | 36/36 | [resultados](../evidencias/eval3/RUN02/resultados.md) |
+| RUN03 | Nueva, sobre `main` integrado y con los logs para el video | Escritorio + móvil | 36/36 | [resultados](../evidencias/eval3/RUN03/resultados.md) |
 
 RUN01 y RUN02 son independientes: cada una partió con la base vacía, creó sus propios clientes, usuarios internos
 y productos, y no reutilizó datos de la otra.

@@ -7,6 +7,10 @@
  *   npm run logs                        últimas 40 líneas de cada servicio
  *   npm run logs -- --vivo              muestra en vivo lo que van escribiendo
  *
+ * Con Docker (cada servicio en su contenedor), los logs salen por la consola de
+ * cada contenedor. Para verlos legibles, con el nombre del contenedor:
+ *   docker compose logs -f --tail 0 | node scripts/logs.js --stdin [x-request-id]
+ *
  * El navegador manda un x-request-id ("web-...") en cada llamada; el API Gateway
  * lo reenvía a cada microservicio, así que con ese id se ve la cadena completa:
  * gateway (validación del token y ruteo) -> auth -> servicio -> base de datos.
@@ -61,7 +65,19 @@ function lineasDe(ids) {
   return lineas.sort((a, b) => a.t - b.t).map((x) => formatear(x.s, x.l));
 }
 
+// Lee "docker compose logs" por la entrada estándar: "api-gateway-1  | {json}".
+function desdeDocker(id) {
+  const rl = require('node:readline').createInterface({ input: process.stdin });
+  rl.on('line', (linea) => {
+    const m = linea.match(/^\s*([\w.-]+?)(?:-\d+)?\s+\|\s?(.*)$/);
+    const [contenedor, resto] = m ? [m[1], m[2]] : ['', linea];
+    if (id && !resto.includes(id)) return;
+    console.log(formatear(contenedor, resto));
+  });
+}
+
 function main() {
+  if (process.argv.includes('--stdin')) return desdeDocker(process.argv.slice(2).find((a) => !a.startsWith('--')));
   if (!fs.existsSync(LOGS)) {
     console.error('Aún no hay logs. Primero ejecuta "npm run local".');
     process.exit(1);

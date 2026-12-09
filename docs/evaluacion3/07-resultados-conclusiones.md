@@ -44,7 +44,7 @@ datos incompletos como completos.
 | Amenaza | Efecto posible | Mitigación / estado |
 |---|---|---|
 | Proveedor de pagos y correo son dobles de prueba | Un proveedor real puede responder con otros tiempos o formatos | Se conservó el contrato completo: redirección, firma HMAC, ventana de tiempo e idempotencia por evento. Pendiente probar con el sandbox oficial del proveedor |
-| Validación en un solo equipo y con `npm run local` | Docker Compose no se ejecutó en esta validación | El compose usa el mismo código, secretos e imágenes `node:22-alpine`/`mongo:7` y se validó su sintaxis (`docker compose config`). La ejecución con contenedores queda como verificación pendiente |
+| Validación en un solo equipo y con `npm run local` | Las suites se ejecutaron con los servicios como procesos, no como contenedores | El compose usa el mismo código, secretos e imágenes `node:22-alpine`/`mongo:7`; su sintaxis se validó con `docker compose config` y `npm run docker` automatiza `.env`, secretos y arranque. La demostración en video se graba con los contenedores |
 | Sin TLS en local | Tokens viajan en claro dentro del equipo | Aceptado para desarrollo (Módulo 6). En producción el gateway va detrás de HTTPS |
 | Un solo navegador (Chrome 158) | Diferencias en Safari o Firefox | Se usan solo APIs estándar (fetch, módulos ES, `<dialog>`). La suite acepta Edge (`E2E_NAVEGADOR=msedge`) |
 | Móvil emulado (390×844, táctil) y no un teléfono físico | Diferencias de teclado y rendimiento | Se probó la disposición y la interacción táctil; queda pendiente una prueba en un teléfono real |

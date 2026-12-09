@@ -326,6 +326,7 @@ function buildApp({
       const filtro = { estado: request.query.estado };
       if (u.rol === 'cliente') filtro.clienteId = u.id; // el filtro por dueño lo pone el servidor
       const pedidos = await repo.listar(filtro, request.query);
+      request.log.info({ evento: 'consulta', db: 'orders_db', cantidad: pedidos.length }, `consulta a orders_db: ${pedidos.length} pedidos (${u.rol})`);
       return pedidos.map((p) => aDto(p, u.rol));
     }
   );
@@ -336,7 +337,11 @@ function buildApp({
     { preHandler: [soloGateway, requiereRol('cliente', ...STAFF)], schema: { params: paramsId, response: { 404: errorSchema } } },
     async (request, reply) => {
       const p = await repo.buscarPorId(request.params.id);
-      if (!puedeVer(p, request.usuario)) return noEncontrado(reply);
+      if (!puedeVer(p, request.usuario)) {
+        request.log.warn({ evento: 'acceso_denegado', pedidoId: request.params.id }, 'pedido inexistente o de otro cliente: 404 sin datos');
+        return noEncontrado(reply);
+      }
+      request.log.info({ evento: 'consulta', db: 'orders_db', pedidoId: p.id }, `consulta a orders_db: pedido ${p.id} (${p.estado})`);
       return aDto(p, request.usuario.rol);
     }
   );
@@ -580,7 +585,9 @@ function buildApp({
     },
     async (request) => {
       const { clienteId, limit, offset } = request.query;
-      return (await repo.listar({ clienteId }, { limit, offset })).map((p) => aDto(p, 'admin'));
+      const pedidos = await repo.listar({ clienteId }, { limit, offset });
+      request.log.info({ evento: 'consulta', db: 'orders_db', cantidad: pedidos.length }, `consulta a orders_db: ${pedidos.length} pedidos del cliente (para GraphQL)`);
+      return pedidos.map((p) => aDto(p, 'admin'));
     }
   );
 

@@ -241,7 +241,13 @@ function buildApp({ repo, serviceTokens, privateKeyPem, ahora = () => Date.now()
   app.get(
     '/internal/tokens/:jti',
     { preHandler: soloLlamadores('gateway') },
-    async (request) => ({ revoked: await repo.estaRevocado(request.params.jti) })
+    async (request) => {
+      const revoked = await repo.estaRevocado(request.params.jti);
+      // Validación de sesión que pide el gateway antes de enrutar cada llamada protegida.
+      if (revoked) request.log.warn({ evento: 'sesion_revocada' }, 'validación de sesión: token REVOCADO (el gateway responderá 401)');
+      else request.log.info({ evento: 'sesion_valida' }, 'validación de sesión: token vigente, no revocado (auth_db)');
+      return { revoked };
+    }
   );
 
   // ---- Mantenedor de usuarios internos (RF10, RF12): solo el administrador ----

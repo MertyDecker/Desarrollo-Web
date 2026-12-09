@@ -1,13 +1,16 @@
 # Fukusuke Sushi - entorno local reproducible.
 #
-# Antes del primer arranque:
+# Forma corta (crea .env y secretos si faltan, construye y levanta):  npm run docker
+#
+# A mano:
 #   1) cp .env.example .env          (y cambiar las contraseñas)
 #   2) generar los secretos:
 #      docker run --rm -v "${PWD}:/work" -w /work node:22-alpine node scripts/generar-secretos.js
-# Arranque:  docker compose up --build
+#   3) docker compose up --build
 #
 # Redes:
-#   public  -> solo el API Gateway. Es lo único publicado en el equipo (puerto 8080).
+#   public  -> frontend (5500), API Gateway (8080) y pasarela de pago de prueba (8090).
+#              Son los únicos puertos publicados, y solo en 127.0.0.1.
 #   private -> servicios internos y bases de datos. Es "internal": no tiene salida
 #              a Internet y ningún contenedor de esta red publica puertos.
 

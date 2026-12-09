@@ -172,6 +172,7 @@ function buildApp({ repo, serviceTokens, logger = false }) {
     async (request) => {
       const { available, category, oferta } = request.query;
       const productos = await repo.list({ available, category, oferta });
+      request.log.info({ evento: 'consulta', db: 'inventory_db', cantidad: productos.length }, `consulta a inventory_db: ${productos.length} productos`);
       return productos.map(aPublico);
     }
   );

@@ -279,9 +279,21 @@ confirma el cambio.
 \hypertarget{etapa-3-ejecuciuxf3n}{%
 \section{5. Etapa 3: ejecución}\label{etapa-3-ejecuciuxf3n}}
 
-\begin{longtable}[]{@{}llll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
 \toprule\noalign{}
-Ejecución & Base & Vistas & Resultado \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Ejecución
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Base
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vistas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
@@ -290,6 +302,8 @@ ENSAYO-01 & Nueva & Escritorio & 12/19 --- encontró INC-03 \\
 RUN01 & Nueva & Escritorio + móvil & 35/36 --- encontró INC-04 \\
 RUN02 & Nueva, cuentas distintas & Escritorio + móvil &
 \textbf{36/36} \\
+RUN03 & Nueva, sobre \texttt{main} integrado y con los logs para el
+video & Escritorio + móvil & \textbf{36/36} \\
 \end{longtable}
 
 \begin{longtable}[]{@{}
@@ -596,17 +610,18 @@ con las rutas nuevas.
 \section{10. Amenazas a la validez}\label{amenazas-a-la-validez}}
 
 Proveedor de pagos y correo simulados (se conservó el contrato
-completo); validación con \texttt{npm\ run\ local} y no con Docker
-Compose (mismo código e imágenes; sintaxis verificada); sin TLS en
-local; un solo navegador (Chrome) y móvil emulado; fallas simuladas
-congelando procesos; volumen de datos bajo. Detalle y mitigaciones en
-\texttt{07-resultados-conclusiones.md}.
+completo); suites ejecutadas con \texttt{npm\ run\ local} y no con
+contenedores (mismo código e imágenes; \texttt{npm\ run\ docker} para la
+demostración); sin TLS en local; un solo navegador (Chrome) y móvil
+emulado; fallas simuladas congelando procesos; volumen de datos bajo.
+Detalle y mitigaciones en \texttt{07-resultados-conclusiones.md}.
 
 \hypertarget{reproducibilidad}{%
 \section{11. Reproducibilidad}\label{reproducibilidad}}
 
 \begin{verbatim}
-npm run local     # sistema completo: MongoDB, 7 servicios, frontend y pasarela
+npm run docker    # todo en contenedores (Docker Desktop); logs: npm run docker:logs
+npm run local     # sin Docker: MongoDB, 7 servicios, frontend y pasarela como procesos
 npm run e2e       # validación con Chrome; crea docs/evidencias/eval3/RUNxx
 npm run logs -- <x-request-id>
 npm run pruebas   # 105 pruebas unitarias

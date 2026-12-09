@@ -1,0 +1,71 @@
+# PE10 Pago rechazado y anulación con motivo (escritorio)
+# x-request-id: web-d98208189c5d4d79, web-fefdb9706b2c9442, web-ce093fcb7fed17a0, web-809e80db31fd405d, web-e9900a1a09cd4f23, web-fbf302204a338550
+
+02:48:55.038 api-gateway     INFO  incoming request  [GET /api/v1/products]
+02:48:55.039 inventory       INFO  incoming request  [GET /products]
+02:48:55.040 inventory       INFO  token de servicio de "gateway" verificado
+02:48:55.043 inventory       INFO  consulta a inventory_db: 6 productos
+02:48:55.044 api-gateway     INFO  S01 enrutado a inventory (GET /products) → 200
+02:48:55.044 inventory       INFO  request completed  [-> 200 5 ms]
+02:48:55.045 api-gateway     INFO  request completed  [-> 200 7 ms]
+02:48:55.338 api-gateway     INFO  incoming request  [GET /api/v1/clients/me/addresses]
+02:48:55.340 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:48:55.340 auth            INFO  token de servicio de "gateway" verificado
+02:48:55.344 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:48:55.345 api-gateway     INFO  S15: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:48:55.345 auth            INFO  request completed  [-> 200 5 ms]
+02:48:55.346 clients         INFO  incoming request  [GET /clients/me/addresses]
+02:48:55.346 clients         INFO  token de servicio de "gateway" verificado
+02:48:55.348 clients         INFO  request completed  [-> 200 2 ms]
+02:48:55.349 api-gateway     INFO  S15 enrutado a clients (GET /clients/me/addresses) → 200
+02:48:55.349 api-gateway     INFO  request completed  [-> 200 11 ms]
+02:48:55.423 api-gateway     INFO  incoming request  [POST /api/v1/orders]
+02:48:55.424 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:48:55.425 auth            INFO  token de servicio de "gateway" verificado
+02:48:55.426 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:48:55.427 api-gateway     INFO  S16: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:48:55.427 auth            INFO  request completed  [-> 200 2 ms]
+02:48:55.428 orders          INFO  incoming request  [POST /orders]
+02:48:55.428 orders          INFO  token de servicio de "gateway" verificado
+02:48:55.448 orders          INFO  pedido 6545f327-986f-40cf-aa66-1ff8dc9490f9 guardado en orders_db (pendiente_pago, total 10690)
+02:48:55.451 orders          INFO  request completed  [-> 201 23 ms]
+02:48:55.452 api-gateway     INFO  S16 enrutado a orders (POST /orders) → 201
+02:48:55.452 api-gateway     INFO  request completed  [-> 201 29 ms]
+02:48:55.576 api-gateway     INFO  incoming request  [POST /api/v1/orders/6545f327-986f-40cf-aa66-1ff8dc9490f9/payments]
+02:48:55.580 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:48:55.581 auth            INFO  token de servicio de "gateway" verificado
+02:48:55.584 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:48:55.585 auth            INFO  request completed  [-> 200 4 ms]
+02:48:55.586 api-gateway     INFO  S21: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:48:55.589 payments        INFO  incoming request  [POST /orders/6545f327-986f-40cf-aa66-1ff8dc9490f9/payments]
+02:48:55.589 payments        INFO  token de servicio de "gateway" verificado
+02:48:55.592 orders          INFO  incoming request  [GET /internal/orders/6545f327-986f-40cf-aa66-1ff8dc9490f9]
+02:48:55.592 orders          INFO  token de servicio de "payments" verificado
+02:48:55.595 orders          INFO  request completed  [-> 200 3 ms]
+02:48:55.603 payments        INFO  cobro 0e6fc065-9bd5-4c41-a58e-24cc784f72aa creado en payments_db (pendiente)
+02:48:55.604 api-gateway     INFO  S21 enrutado a payments (POST /orders/:id/payments) → 201
+02:48:55.604 payments        INFO  request completed  [-> 201 14 ms]
+02:48:55.606 api-gateway     INFO  request completed  [-> 201 30 ms]
+02:48:55.971 api-gateway     INFO  incoming request  [GET /api/v1/orders/6545f327-986f-40cf-aa66-1ff8dc9490f9]
+02:48:55.973 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:48:55.973 auth            INFO  token de servicio de "gateway" verificado
+02:48:55.976 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:48:55.978 api-gateway     INFO  S18: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:48:55.978 auth            INFO  request completed  [-> 200 5 ms]
+02:48:55.983 orders          INFO  incoming request  [GET /orders/6545f327-986f-40cf-aa66-1ff8dc9490f9]
+02:48:55.986 orders          INFO  token de servicio de "gateway" verificado
+02:48:55.988 orders          INFO  consulta a orders_db: pedido 6545f327-986f-40cf-aa66-1ff8dc9490f9 (pendiente_pago)
+02:48:55.995 api-gateway     INFO  S18 enrutado a orders (GET /orders/:id) → 200
+02:48:55.995 api-gateway     INFO  request completed  [-> 200 24 ms]
+02:48:55.996 orders          INFO  request completed  [-> 200 10 ms]
+02:48:56.151 api-gateway     INFO  incoming request  [POST /api/v1/orders/6545f327-986f-40cf-aa66-1ff8dc9490f9/cancel]
+02:48:56.153 auth            INFO  incoming request  [GET /internal/tokens/63096d51-9f71-4d9d-af8a-66c1a91a185f]
+02:48:56.154 auth            INFO  token de servicio de "gateway" verificado
+02:48:56.160 auth            INFO  validación de sesión: token vigente, no revocado (auth_db)
+02:48:56.161 api-gateway     INFO  S19: token ES256 válido, revocación consultada en auth, rol "cliente" autorizado
+02:48:56.161 auth            INFO  request completed  [-> 200 7 ms]
+02:48:56.163 orders          INFO  incoming request  [POST /orders/6545f327-986f-40cf-aa66-1ff8dc9490f9/cancel]
+02:48:56.163 orders          INFO  token de servicio de "gateway" verificado
+02:48:56.178 api-gateway     INFO  S19 enrutado a orders (POST /orders/:id/cancel) → 200
+02:48:56.178 orders          INFO  request completed  [-> 200 15 ms]
+02:48:56.180 api-gateway     INFO  request completed  [-> 200 29 ms]

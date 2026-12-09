@@ -3,6 +3,65 @@
 Backend seguro de microservicios (Evaluación 2) y frontend conectado a la API a través del API Gateway
 (Evaluación 3). Documentación de la integración y su validación: [`docs/evaluacion3/`](docs/evaluacion3/README.md).
 
+**Entrega de la Evaluación 3:** código (este repositorio), informe
+([PDF](docs/evaluacion3/informe/informe-evaluacion3.pdf) y [`docs/evaluacion3/`](docs/evaluacion3/README.md)) y video
+(guía: [`08-guia-video.md`](docs/evaluacion3/08-guia-video.md)).
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+  subgraph navegador[Navegador]
+    web[Frontend<br/>localhost:5500]
+  end
+  pasarela[Pasarela de pago<br/>de prueba :8090]
+  subgraph publica[Red pública]
+    gw[API Gateway :8080<br/>verifica JWT ES256,<br/>rol y revocación]
+  end
+  subgraph privada[Red privada: sin puertos publicados]
+    auth[auth]
+    clients[clients]
+    inventory[inventory]
+    orders[orders]
+    payments[payments]
+    gql[graphql-gateway]
+    m1[(auth_db)]
+    m2[(clients_db)]
+    m3[(inventory_db)]
+    m4[(orders_db)]
+    m5[(payments_db)]
+  end
+  web -- "HTTP/JSON + Bearer" --> gw
+  web -. "redirección al pagar" .-> pasarela
+  pasarela -- "aviso firmado HMAC" --> gw
+  gw -- "¿sesión revocada?" --> auth
+  gw -- "x-service-token" --> clients & inventory & orders & payments & gql
+  clients --> auth
+  orders --> inventory & clients
+  payments --> orders
+  gql --> orders & inventory & clients
+  auth --- m1
+  clients --- m2
+  inventory --- m3
+  orders --- m4
+  payments --- m5
+```
+
+Cada flecha entre servicios usa un token propio de ese tramo (secreto montado como archivo); cada servicio solo
+tiene las credenciales de su base. El detalle está en `docs/modulo-3-sistemas.md` y `docs/modulo-5-gateway.md`.
+
+## Capturas (validación E2E en Chrome, ejecución RUN02)
+
+| Menú desde la API | Pago confirmado por aviso firmado |
+|---|---|
+| ![Menú](docs/evidencias/eval3/RUN02/capturas/PE01-escritorio-1-menu.png) | ![Pago confirmado](docs/evidencias/eval3/RUN02/capturas/PE09-escritorio-2-pago-confirmado.png) |
+| **Mis pedidos (una consulta GraphQL)** | **Panel del administrador** |
+| ![Mis pedidos](docs/evidencias/eval3/RUN02/capturas/PE11-escritorio-1-mis-pedidos.png) | ![Panel](docs/evidencias/eval3/RUN02/capturas/PE14-escritorio-1-panel-admin.png) |
+
+| Móvil: sesión en el menú | Móvil: cola de despacho |
+|---|---|
+| <img src="docs/evidencias/eval3/RUN02/capturas/PE05-movil-2-sesion-iniciada.png" width="260"> | <img src="docs/evidencias/eval3/RUN02/capturas/PE17-movil-1-cola.png" width="260"> |
+
 ## Estructura
 
 ```
@@ -22,7 +81,8 @@ docker-compose.yml        Despliegue reproducible con redes pública y privada
 
 ## Cómo ejecutarlo
 
-Requisito: **Node.js 20 o superior** (https://nodejs.org, versión LTS). Docker es opcional.
+Requisito: **Node.js 20 o superior** (https://nodejs.org, versión LTS). Para la opción con contenedores, además
+Docker Desktop.
 
 ### Opción A: sin Docker
 
@@ -40,13 +100,16 @@ el frontend y la pasarela de pago de prueba.
 
 Detener: `Ctrl+C`.
 
-### Opción B: con Docker
+### Opción B: con Docker (cada servicio en su contenedor)
 
 ```bash
-cp .env.example .env        # en PowerShell: Copy-Item .env.example .env  (y cambiar las contraseñas)
-docker run --rm -v "${PWD}:/work" -w /work node:22-alpine node scripts/generar-secretos.js
-docker compose up --build
+npm run docker          # crea .env (contraseñas al azar) y ./secrets si faltan, construye y levanta todo
+npm run docker:logs     # logs legibles de todos los contenedores, en vivo (o: -- <código de seguimiento>)
+npm run docker:down     # detener
 ```
+
+A mano: `cp .env.example .env` (cambiar las contraseñas), `node scripts/generar-secretos.js` y
+`docker compose up --build`.
 
 Quedan publicados solo el frontend (`127.0.0.1:5500`), el API Gateway (`127.0.0.1:8080`) y la pasarela de
 prueba (`127.0.0.1:8090`). Los servicios y las bases están en una red interna.

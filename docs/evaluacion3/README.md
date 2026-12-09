@@ -20,6 +20,7 @@ frontend y la pasarela de pago de prueba (http://localhost:8090). Detener con `C
 | Seguir una petición por todos los servicios | `npm run logs -- <código de seguimiento>` |
 | Ejecutar la validación E2E (Chrome) | `npm run e2e` (con `npm run local` en otra terminal) |
 | Ver los logs en vivo | `npm run logs -- --vivo` |
+| Levantar todo en contenedores (Docker) | `npm run docker`, logs con `npm run docker:logs` |
 
 ## Pantallas conectadas
 
@@ -55,6 +56,7 @@ manejo de 401 y mensajes por código), `ui.js` (cabecera según perfil, carrito,
 
 ## Resultado
 
-Dos ejecuciones independientes con navegador real en escritorio y móvil: **RUN01 35/36** y **RUN02 36/36**.
+Ejecuciones independientes con navegador real en escritorio y móvil: **RUN01 35/36**, **RUN02 36/36** y
+**RUN03 36/36** (regresión sobre `main` integrado).
 6 incidencias encontradas y corregidas. 24 de 24 criterios de aceptación demostrados con captura, log y, cuando hay
 cambio persistente, consulta a la base de datos.

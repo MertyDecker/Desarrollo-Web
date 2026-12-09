@@ -7,6 +7,7 @@ Generado por `npm run e2e` (ver `scripts/e2e.js`). Cada carpeta es una ejecució
 | [ENSAYO-01](ENSAYO-01/resultados.md) | Primera ejecución de la suite, solo escritorio. Se conserva porque encontró INC-03 | 12/19 |
 | [RUN01](RUN01/resultados.md) | Primera ejecución independiente (base vacía), escritorio + móvil | 35/36 (INC-04) |
 | [RUN02](RUN02/resultados.md) | Segunda ejecución independiente (base vacía, cuentas nuevas), escritorio + móvil | 36/36 |
+| [RUN03](RUN03/resultados.md) | Regresión sobre `main` integrado, con los logs de consulta y de validación de sesión | 36/36 |
 
 ## Contenido de cada ejecución
 

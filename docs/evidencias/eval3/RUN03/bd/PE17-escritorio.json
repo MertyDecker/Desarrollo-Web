@@ -1,0 +1,23 @@
+{
+  "pedido": {
+    "_id": "1f95624e-739c-4a9e-b8db-5d287125e305",
+    "estado": "en_preparacion",
+    "historial": [
+      {
+        "estado": "pendiente_pago",
+        "fecha": "2026-12-09T02:48:53.308Z",
+        "por": "cliente"
+      },
+      {
+        "estado": "pagado",
+        "fecha": "2026-12-09T02:48:54.170Z",
+        "por": "payments"
+      },
+      {
+        "estado": "en_preparacion",
+        "fecha": "2026-12-09T02:49:12.353Z",
+        "por": "despacho"
+      }
+    ]
+  }
+}
