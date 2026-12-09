@@ -223,6 +223,7 @@ function buildApp({ repo, authClient, mailer, serviceTokens, ahora = () => Date.
   app.get('/clients/me', { preHandler: [soloGateway, requiereUsuario] }, async (request, reply) => {
     const c = await repo.buscarPorId(request.usuarioId);
     if (!c || c.estado === 'eliminado') return reply.code(404).send({ error: 'Perfil no encontrado' });
+    request.log.info({ evento: 'consulta', db: 'clients_db', clienteId: c.id }, `consulta a clients_db: perfil del cliente ${c.id}`);
     return aPerfil(c);
   });
 

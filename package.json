@@ -12,7 +12,10 @@
     "logs": "node scripts/logs.js",
     "frontend": "node scripts/servidor-frontend.js",
     "pasarela": "node scripts/pasarela-sandbox.js",
-    "e2e": "node scripts/e2e.js"
+    "e2e": "node scripts/e2e.js",
+    "docker": "node scripts/docker.js up",
+    "docker:logs": "node scripts/docker.js logs",
+    "docker:down": "node scripts/docker.js down"
   },
   "engines": {
     "node": ">=20"
